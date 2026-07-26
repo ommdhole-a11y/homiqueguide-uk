@@ -1,101 +1,221 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Calculator,
+  MapPin,
+  BookOpen,
+  TrendingUp,
+} from "lucide-react";
+import PageHero from "@/components/ui/PageHero";
+import FeatureGrid from "@/components/ui/FeatureGrid";
+import { ukCities } from "@/data/cities";
+import { calculators } from "@/data/calculators";
+import { getAllPosts } from "@/data/blog";
+import { formatCurrency, formatDate } from "@/lib/utils";
 
-export default function Home() {
+export const metadata = {
+  title: "Home",
+  description:
+    "Your trusted guide to UK property. Expert advice on buying, selling, renting, and investing, plus calculators and city guides.",
+};
+
+const homeFeatures = [
+  {
+    title: "Expert Property Advice",
+    description:
+      "Step-by-step guides for every stage of your property journey across England, Scotland, Wales, and Northern Ireland.",
+    icon: "BookOpen",
+  },
+  {
+    title: "Free Calculators",
+    description:
+      "Estimate income tax, mortgage repayments, and rental ROI with our easy-to-use UK property tools.",
+    icon: "Calculator",
+  },
+  {
+    title: "City Guides",
+    description:
+      "Compare living costs, average prices, and neighbourhood highlights across the UK's top cities.",
+    icon: "MapPin",
+  },
+  {
+    title: "Market Insights",
+    description:
+      "Stay informed with the latest UK property market news, trends, and expert analysis.",
+    icon: "TrendingUp",
+  },
+];
+
+export default function HomePage() {
+  const latestPosts = getAllPosts().slice(0, 3);
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <>
+      <PageHero
+        subtitle="UK Property Guide"
+        title="Navigate the UK Property Market with Confidence"
+        description="Whether you're buying your first home, selling up, renting, or building a portfolio — HomiqueGuide gives you the tools and knowledge to make informed decisions."
+        cta={{ label: "Explore Our Advisor", href: "/advisor" }}
+      />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      <section className="container-site py-16 lg:py-20">
+        <div className="mb-10 text-center">
+          <h2 className="font-display text-2xl font-bold text-heading sm:text-3xl">
+            Everything You Need for UK Property
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-body">
+            From first-time buyers to seasoned investors, we provide practical
+            guidance tailored to the British market.
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        <FeatureGrid features={homeFeatures} columns={2} />
+      </section>
+
+      <section className="bg-slate-50 py-16 lg:py-20">
+        <div className="container-site">
+          <div className="mb-10 flex items-end justify-between">
+            <div>
+              <h2 className="font-display text-2xl font-bold text-heading sm:text-3xl">
+                Top UK Cities
+              </h2>
+              <p className="mt-2 text-body">
+                Explore property prices and living costs across Britain.
+              </p>
+            </div>
+            <Link
+              href="/top-uk-cities"
+              className="hidden items-center gap-1 text-sm font-medium text-primary hover:text-primary-hover sm:flex"
+            >
+              View all cities
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {ukCities.slice(0, 4).map((city) => (
+              <Link
+                key={city.slug}
+                href={`/top-uk-cities/${city.slug}`}
+                className="card group"
+              >
+                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary-light">
+                  <MapPin className="h-5 w-5 text-secondary" />
+                </div>
+                <h3 className="text-lg font-semibold text-heading group-hover:text-primary">
+                  {city.name}
+                </h3>
+                <p className="mt-1 text-sm text-muted">{city.region}</p>
+                <p className="mt-3 text-sm font-medium text-primary">
+                  Avg. {formatCurrency(city.avgPrice)}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="container-site py-16 lg:py-20">
+        <div className="mb-10 flex items-end justify-between">
+          <div>
+            <h2 className="font-display text-2xl font-bold text-heading sm:text-3xl">
+              Property Calculators
+            </h2>
+            <p className="mt-2 text-body">
+              Free tools to help you plan your finances.
+            </p>
+          </div>
+          <Link
+            href="/calculators"
+            className="hidden items-center gap-1 text-sm font-medium text-primary hover:text-primary-hover sm:flex"
+          >
+            All calculators
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="grid gap-6 sm:grid-cols-3">
+          {calculators.map((calc) => (
+            <Link
+              key={calc.slug}
+              href={`/calculators/${calc.slug}`}
+              className="card group"
+            >
+              <Calculator className="mb-3 h-8 w-8 text-primary" />
+              <h3 className="text-lg font-semibold text-heading group-hover:text-primary">
+                {calc.title}
+              </h3>
+              <p className="mt-2 text-sm text-body">{calc.description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-primary-light py-16 lg:py-20">
+        <div className="container-site">
+          <div className="mb-10 flex items-end justify-between">
+            <div>
+              <h2 className="font-display text-2xl font-bold text-heading sm:text-3xl">
+                Latest from the Blog
+              </h2>
+              <p className="mt-2 text-body">
+                Tips, guides, and market updates for UK property.
+              </p>
+            </div>
+            <Link
+              href="/blog"
+              className="hidden items-center gap-1 text-sm font-medium text-primary hover:text-primary-hover sm:flex"
+            >
+              Read all articles
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-3">
+            {latestPosts.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.category}/${post.slug}`}
+                className="card group bg-white"
+              >
+                <BookOpen className="mb-3 h-6 w-6 text-secondary" />
+                <p className="text-xs font-medium text-muted">
+                  {formatDate(post.date)} · {post.readTime}
+                </p>
+                <h3 className="mt-2 text-lg font-semibold text-heading group-hover:text-primary">
+                  {post.title}
+                </h3>
+                <p className="mt-2 line-clamp-2 text-sm text-body">
+                  {post.excerpt}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="container-site py-16 lg:py-20">
+        <div className="rounded-2xl bg-gradient-to-r from-primary to-secondary px-8 py-12 text-center text-white lg:px-16">
+          <TrendingUp className="mx-auto mb-4 h-10 w-10" />
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">
+            Ready to Start Your Property Journey?
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-white/90">
+            Browse our advisor guides or get in touch for personalised guidance
+            on your next move in the UK property market.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
+            <Link
+              href="/advisor"
+              className="inline-flex items-center rounded-lg bg-white px-5 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-primary-light"
+            >
+              Browse Advisor
+            </Link>
+            <Link
+              href="/contact-us"
+              className="inline-flex items-center rounded-lg border border-white/30 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
+            >
+              Contact Us
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
