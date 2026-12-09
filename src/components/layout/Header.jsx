@@ -25,13 +25,13 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-1 xl:flex">
           {mainNav.map((item) =>
             item.children ? (
               <div key={item.href} className="relative group">
                 <Link
                   href={item.href}
-                  className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-body transition-colors hover:bg-primary-light hover:text-primary"
+                  className="flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-body transition-colors hover:bg-primary-light hover:text-primary"
                 >
                   {item.label}
                   <ChevronDown className="h-4 w-4" />
@@ -60,7 +60,7 @@ export default function Header() {
           )}
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden xl:block">
           <Link href="/contact-us" className="btn-primary">
             Get in Touch
           </Link>
@@ -68,7 +68,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="rounded-lg p-2 text-body hover:bg-slate-100 lg:hidden"
+          className="rounded-lg p-2 text-body hover:bg-slate-100 xl:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
         >
@@ -78,7 +78,7 @@ export default function Header() {
 
       <div
         className={cn(
-          "border-t border-slate-200 bg-white lg:hidden",
+          "border-t border-slate-200 bg-white xl:hidden",
           mobileOpen ? "block" : "hidden"
         )}
       >
