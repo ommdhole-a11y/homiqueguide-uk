@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Home, Mail, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { footerNav } from "@/data/navigation";
 
 export default function Footer() {
@@ -10,13 +10,9 @@ export default function Footer() {
       <div className="container-site py-12 lg:py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Link href="/" className="mb-4 flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-                <Home className="h-5 w-5 text-white" />
-              </div>
-              <span className="font-display text-lg font-semibold text-heading">
-                HomiqueGuide
-              </span>
+            <Link href="/" className="inline-flex items-center gap-2" aria-label="Homique UK home">
+              <img src="/logo.svg" alt="Homique" width="172" height="56" className="h-12 w-auto" loading="lazy" />
+              <span className="rounded-md bg-primary-light px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary">UK</span>
             </Link>
             <p className="text-sm leading-relaxed text-muted">
               Your trusted guide to buying, selling, renting, and investing in
