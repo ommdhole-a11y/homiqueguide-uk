@@ -1,70 +1,38 @@
-import Link from "next/link";
-import PageHero from "@/components/ui/PageHero";
-import { blogCategories } from "@/data/blog-categories";
-import { getAllPosts } from "@/data/blog";
-import { getCategoryName } from "@/data/blog";
-import { formatDate } from "@/lib/utils";
+import { BlogResources, BlogSearchHero, FeaturedPost, PostCard, categoryName } from "@/components/blog/BlogParts";
+import BlogExplorer from "@/components/blog/BlogExplorer";
+import { blogSite } from "@/data/blogSite";
 
 export const metadata = {
-  title: "Blog",
-  description:
-    "UK property blog covering home buying, selling, renting, investing, mortgages, and more.",
+  title: "Property Blog: Guides on Buying, Renting, Selling & Mortgages",
+  description: blogSite.heroSubtitle,
 };
 
 export default function BlogPage() {
-  const posts = getAllPosts();
+  const posts = blogSite.posts;
+  const [latest] = posts;
+  const index = posts.map((p) => `${p.title} ${p.excerpt} ${categoryName(p.category)}`.toLowerCase());
 
   return (
-    <>
-      <PageHero
-        subtitle="Blog"
-        title="UK Property Blog"
-        description="Guides, tips, and insights to help you navigate every aspect of the British property market."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Blog", href: "/blog" },
-        ]}
-      />
+    <div className="w-full overflow-x-clip bg-white">
+      <BlogSearchHero crumbs={[["Blog"]]} title={blogSite.heroTitle} subtitle={blogSite.heroSubtitle} />
 
-      <section className="container-site py-12">
-        <h2 className="mb-6 text-lg font-semibold text-heading">Categories</h2>
-        <div className="flex flex-wrap gap-2">
-          {blogCategories.map((cat) => (
-            <Link
-              key={cat.slug}
-              href={`/blog/${cat.slug}`}
-              className="rounded-full border border-slate-200 px-4 py-1.5 text-sm text-body transition-colors hover:border-primary hover:bg-primary-light hover:text-primary"
-            >
-              {cat.name}
-            </Link>
-          ))}
+      {latest && (
+        <section className="px-4 pt-12 sm:px-6 sm:pt-14">
+          <div className="mx-auto max-w-6xl"><FeaturedPost post={latest} /></div>
+        </section>
+      )}
+
+      <section id="guides" className="scroll-mt-24 px-4 py-14 sm:px-6 sm:py-16">
+        <div className="mx-auto max-w-6xl">
+          <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary">All guides</span>
+          <h2 className="mb-6 mt-2 text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">Find the answer you need</h2>
+          <BlogExplorer index={index}>
+            {posts.map((post) => <PostCard key={post.slug} post={post} as="h2" />)}
+          </BlogExplorer>
         </div>
       </section>
 
-      <section className="container-site pb-16 lg:pb-20">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post) => (
-            <Link
-              key={post.slug}
-              href={`/blog/${post.category}/${post.slug}`}
-              className="card group"
-            >
-              <span className="text-xs font-medium text-primary">
-                {getCategoryName(post.category)}
-              </span>
-              <h2 className="mt-2 text-lg font-semibold text-heading group-hover:text-primary">
-                {post.title}
-              </h2>
-              <p className="mt-2 line-clamp-3 text-sm text-body">
-                {post.excerpt}
-              </p>
-              <p className="mt-3 text-xs text-muted">
-                {formatDate(post.date)} · {post.readTime}
-              </p>
-            </Link>
-          ))}
-        </div>
-      </section>
-    </>
+      <BlogResources />
+    </div>
   );
 }

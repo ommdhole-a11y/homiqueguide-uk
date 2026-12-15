@@ -1,69 +1,54 @@
-import { notFound } from "next/navigation";
 import Link from "next/link";
-import PageHero from "@/components/ui/PageHero";
-import { blogCategories, getCategoryBySlug } from "@/data/blog-categories";
-import { getPostsByCategory } from "@/data/blog";
-import { formatDate } from "@/lib/utils";
+import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
+import { BlogResources, BlogSearchHero, PostCard } from "@/components/blog/BlogParts";
+import { blogSite } from "@/data/blogSite";
+
+const findCategory = (slug) => blogSite.categories.find((c) => c.slug === slug);
 
 export function generateStaticParams() {
-  return blogCategories.map((cat) => ({ category: cat.slug }));
+  return blogSite.categories.map((cat) => ({ category: cat.slug }));
 }
 
 export function generateMetadata({ params }) {
-  const category = getCategoryBySlug(params.category);
+  const category = findCategory(params.category);
   if (!category) return {};
   return {
-    title: `${category.name} — Blog`,
-    description: `Articles and guides about ${category.name.toLowerCase()} in the UK property market.`,
+    title: `${category.name} Guides`,
+    description: `Practical ${category.name.toLowerCase()} guides for the ${blogSite.country} property market from the HomiqueGuide blog.`,
   };
 }
 
 export default function BlogCategoryPage({ params }) {
-  const category = getCategoryBySlug(params.category);
+  const category = findCategory(params.category);
   if (!category) notFound();
-
-  const posts = getPostsByCategory(params.category);
+  const posts = blogSite.posts.filter((p) => p.category === category.slug);
 
   return (
-    <>
-      <PageHero
-        subtitle="Blog"
-        title={category.name}
-        description={`Expert articles and guides on ${category.name.toLowerCase()} for the UK property market.`}
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Blog", href: "/blog" },
-          { label: category.name, href: `/blog/${category.slug}` },
-        ]}
+    <div className="w-full overflow-x-clip bg-white">
+      <BlogSearchHero
+        crumbs={[["Blog", "/blog"], [category.name]]}
+        title={`${category.name} Guides`}
+        subtitle={`Clear, practical articles about ${category.name.toLowerCase()} in the ${blogSite.country} property market.`}
+        active={category.slug}
       />
 
-      <section className="container-site py-16 lg:py-20">
-        {posts.length === 0 ? (
-          <p className="text-center text-body">
-            No articles in this category yet. Check back soon.
-          </p>
-        ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {posts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.category}/${post.slug}`}
-                className="card group"
-              >
-                <h2 className="text-lg font-semibold text-heading group-hover:text-primary">
-                  {post.title}
-                </h2>
-                <p className="mt-2 line-clamp-3 text-sm text-body">
-                  {post.excerpt}
-                </p>
-                <p className="mt-3 text-xs text-muted">
-                  {formatDate(post.date)} · {post.readTime}
-                </p>
-              </Link>
-            ))}
-          </div>
-        )}
+      <section className="px-4 py-14 sm:px-6">
+        <div className="mx-auto max-w-6xl">
+          {posts.length ? (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {posts.map((post) => <PostCard key={post.slug} post={post} as="h2" />)}
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-10 text-center">
+              <p className="font-semibold text-heading">No articles in this topic yet.</p>
+              <Link href="/blog" className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-primary">Read all guides <ArrowRight className="h-4 w-4" /></Link>
+            </div>
+          )}
+        </div>
       </section>
-    </>
+
+      <BlogResources />
+    </div>
   );
 }
