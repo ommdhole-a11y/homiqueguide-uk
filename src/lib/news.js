@@ -1,3 +1,5 @@
+import { blogSite } from "@/data/blogSite";
+
 // News & Insights: dated news stories written in the admin panel (News &
 // Insights section), served by /api/public/:region/news. Kept separate from
 // the blog, which holds evergreen guides.
@@ -9,19 +11,12 @@ export const NEWS = {
   timeZone: "Europe/London",
   heroLead: "UK property news",
   heroHighlight: "that moves your money",
-  heroText:
-    "Bank of England decisions, house price indices, Budget measures and renting law, reported from the source and explained in plain English so you know what they mean for your mortgage, rent or move.",
-  snapshot: [
-    { label: "Bank Rate", value: "4.00%", change: "+0.25 pts", trend: "up", note: "Bank of England, 5 Nov 2026", icon: "Landmark" },
-    { label: "Average house price", value: "£273,104", change: "0.0% a year", trend: "flat", note: "Nationwide, Nov 2026", icon: "Building2" },
-    { label: "Lloyds house price index", value: "−0.7%", change: "year on year", trend: "down", note: "Lloyds, Nov 2026", icon: "TrendingDown" },
-    { label: "Official house prices", value: "+2.6%", change: "year on year", trend: "up", note: "HM Land Registry, Sep 2026", icon: "TrendingUp" },
-  ],
+  heroShort: "Bank of England, house prices, tax and renting updates, from the source and in plain English.",
   explainers: [
-    { title: "Fixed vs variable mortgages", href: "/blog/mortgages/fixed-vs-variable-mortgages" },
-    { title: "Stamp duty guide 2026", href: "/blog/property-laws-taxes/stamp-duty-guide-2026" },
-    { title: "Tenant rights in England", href: "/blog/renting/tenant-rights-england" },
-    { title: "UK property market outlook", href: "/blog/property-market/uk-property-market-outlook-2026" },
+    { title: "Fixed vs variable mortgages", href: "/blog/mortgages/fixed-vs-variable-mortgages", topic: "rates" },
+    { title: "Stamp duty guide 2026", href: "/blog/property-laws-taxes/stamp-duty-guide-2026", topic: "policy" },
+    { title: "Tenant rights in England", href: "/blog/renting/tenant-rights-england", topic: "rentals" },
+    { title: "UK property market outlook", href: "/blog/property-market/uk-property-market-outlook-2026", topic: "market" },
   ],
   tools: [
     { title: "Mortgage calculator", href: "/calculators/mortgage" },
@@ -30,6 +25,14 @@ export const NEWS = {
   ],
   email: "contact@homiqueguide.com",
 };
+
+// Blog explainers for the sidebar, with a topic illustration as the picture.
+export async function explainerCards() {
+  return NEWS.explainers.map((e) => {
+    const p = blogSite.posts.find((x) => `/blog/${x.category}/${x.slug}` === e.href);
+    return { ...e, image: `/news/${e.topic}.svg`, excerpt: p?.excerpt || "" };
+  });
+}
 
 // ---- Shared below this line (same on the India, UK and US sites) ----
 
