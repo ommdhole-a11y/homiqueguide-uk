@@ -1,17 +1,18 @@
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 
-export const metadata = {
+export const metadata = withSeo("/terms-of-service", {
   title: "Terms of Service",
   description:
     "Terms of Service for HomiqueGuide UK — rules governing your use of our property guides, tools, and website.",
-};
+});
 
 const sections = [
   {
     title: "1. About these terms",
     content: [
-      "These Terms of Service (“Terms”) govern your access to and use of the HomiqueGuide UK website at homiqueguide.co.uk and any related tools, calculators, guides, and content (together, the “Service”).",
+      "These Terms of Service (“Terms”) govern your access to and use of the HomiqueGuide UK website at uk.homiqueguide.com and any related tools, calculators, guides, and content (together, the “Service”).",
       "By accessing or using the Service, you agree to be bound by these Terms. If you do not agree, please do not use the Service.",
       "HomiqueGuide UK is operated from the United Kingdom. These Terms are governed by the laws of England and Wales, without prejudice to mandatory consumer protections that may apply in Scotland, Northern Ireland, or your place of residence.",
     ],
@@ -19,7 +20,7 @@ const sections = [
   {
     title: "2. Who we are",
     content: [
-      "References to “HomiqueGuide”, “we”, “us”, or “our” mean HomiqueGuide UK. For questions about these Terms, contact us at hello@homiqueguide.co.uk or +44 20 7123 4567.",
+      "References to “HomiqueGuide”, “we”, “us”, or “our” mean HomiqueGuide UK. For questions about these Terms, contact us at contact@homiqueguide.com or +44 20 7123 4567.",
     ],
   },
   {
@@ -80,7 +81,7 @@ const sections = [
   {
     title: "11. Contact",
     content: [
-      "For questions about these Terms, email hello@homiqueguide.co.uk or write via our Contact Us page.",
+      "For questions about these Terms, email contact@homiqueguide.com or write via our Contact Us page.",
     ],
   },
 ];

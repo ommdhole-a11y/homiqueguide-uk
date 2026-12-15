@@ -1,18 +1,20 @@
+import { withSeo, JsonLd, breadcrumbLd } from "@/lib/seo";
 import Link from "next/link";
 import { MapPin, Users, PoundSterling } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import { ukCities } from "@/data/cities";
 import { formatCurrency } from "@/lib/utils";
 
-export const metadata = {
+export const metadata = withSeo("/top-uk-cities", {
   title: "Top UK Cities",
   description:
     "Explore property prices, rental costs, and living guides for the UK's top cities.",
-};
+});
 
 export default function TopUkCitiesPage() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([["Top UK Cities", "/top-uk-cities"]])} />
       <PageHero
         subtitle="City Guides"
         title="Top UK Cities"

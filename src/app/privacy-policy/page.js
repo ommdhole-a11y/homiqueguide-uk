@@ -1,19 +1,20 @@
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 
-export const metadata = {
+export const metadata = withSeo("/privacy-policy", {
   title: "Privacy Policy",
   description:
     "Privacy Policy for HomiqueGuide UK — how we collect, use, and protect your personal data under UK GDPR.",
-};
+});
 
 const sections = [
   {
     title: "1. Introduction",
     content: [
-      "This Privacy Policy explains how HomiqueGuide UK (“we”, “us”, or “our”) collects, uses, stores, and shares personal data when you visit homiqueguide.co.uk or contact us.",
+      "This Privacy Policy explains how HomiqueGuide UK (“we”, “us”, or “our”) collects, uses, stores, and shares personal data when you visit uk.homiqueguide.com or contact us.",
       "We process personal data in accordance with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.",
-      "For privacy questions or to exercise your rights, contact hello@homiqueguide.co.uk.",
+      "For privacy questions or to exercise your rights, contact contact@homiqueguide.com.",
     ],
   },
   {
@@ -21,7 +22,7 @@ const sections = [
     content: [
       "Information you provide: name, email address, phone number, and message content when you use our contact forms or email us.",
       "Technical data: IP address, browser type, device information, referring pages, and usage data collected automatically when you browse the Service.",
-      "Cookies and similar technologies: we may use cookies or local storage to remember preferences and understand how the site is used. You can control cookies through your browser settings.",
+      "Cookies and similar technologies: we use one necessary cookie (hq_consent) to remember your cookie choice for 6 months. With your consent we use Google Analytics 4 cookies (_ga and _ga_*, kept for up to 2 years) to understand, in aggregate, which pages are visited and how the site is used; Google Analytics 4 does not store IP addresses. If you are in the UK, the EEA or Switzerland, analytics cookies are only set after you accept them. You can accept, reject or change your choice at any time with the “Cookie settings” link at the bottom of every page, or through your browser settings.",
     ],
   },
   {
@@ -55,7 +56,7 @@ const sections = [
     title: "7. Your rights",
     content: [
       "Under UK GDPR you may have the right to: access your personal data; rectify inaccurate data; erase data in certain circumstances; restrict or object to processing; data portability; and withdraw consent where processing is based on consent.",
-      "To exercise these rights, email hello@homiqueguide.co.uk. You also have the right to lodge a complaint with the Information Commissioner’s Office (ICO) at ico.org.uk.",
+      "To exercise these rights, email contact@homiqueguide.com. You also have the right to lodge a complaint with the Information Commissioner’s Office (ICO) at ico.org.uk.",
     ],
   },
   {
@@ -79,7 +80,7 @@ const sections = [
   {
     title: "11. Contact",
     content: [
-      "HomiqueGuide UK — hello@homiqueguide.co.uk — +44 20 7123 4567. You can also reach us via our Contact Us page.",
+      "HomiqueGuide UK — contact@homiqueguide.com — +44 20 7123 4567. You can also reach us via our Contact Us page.",
     ],
   },
 ];

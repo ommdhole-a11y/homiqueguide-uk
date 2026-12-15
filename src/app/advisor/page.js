@@ -1,19 +1,21 @@
+import { withSeo, JsonLd, breadcrumbLd } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import { advisorPages } from "@/data/advisor";
 
-export const metadata = {
+export const metadata = withSeo("/advisor", {
   title: "Property Advisor",
   description:
     "Expert guides for buying, selling, renting, and investing in UK property.",
-};
+});
 
 export default function AdvisorPage() {
   const pages = Object.values(advisorPages);
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([["Advisor", "/advisor"]])} />
       <PageHero
         subtitle="Property Advisor"
         title="Your UK Property Journey Starts Here"

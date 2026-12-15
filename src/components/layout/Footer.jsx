@@ -1,5 +1,6 @@
 import Link from "next/link";
 import RegionLinks from "./RegionLinks";
+import { CookieSettingsButton } from "@/components/consent/CookieConsent";
 import { Mail, Phone } from "lucide-react";
 import { footerNav } from "@/data/navigation";
 
@@ -64,11 +65,11 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="mailto:hello@homiqueguide.co.uk"
+                  href="mailto:contact@homiqueguide.com"
                   className="flex items-center gap-2 text-sm text-muted transition-colors hover:text-primary"
                 >
                   <Mail className="h-4 w-4" />
-                  hello@homiqueguide.co.uk
+                  contact@homiqueguide.com
                 </a>
               </li>
               <li>
@@ -113,6 +114,7 @@ export default function Footer() {
             >
               Privacy Policy
             </Link>
+            <CookieSettingsButton className="text-sm text-muted transition-colors hover:text-primary" />
           </div>
         </div>
       </div>

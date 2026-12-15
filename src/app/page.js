@@ -1,3 +1,4 @@
+import { withSeo, REGION_HOMES } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -13,11 +14,13 @@ import { calculators } from "@/data/calculators";
 import { getAllPosts } from "@/data/blog";
 import { formatCurrency, formatDate } from "@/lib/utils";
 
-export const metadata = {
-  title: "Home",
+export const metadata = withSeo("/", {
+  absoluteTitle: true,
+  title: "HomiqueGuide UK | UK Property Advice, Guides & Calculators",
   description:
     "Your trusted guide to UK property. Expert advice on buying, selling, renting, and investing, plus calculators and city guides.",
-};
+  languages: REGION_HOMES,
+});
 
 const homeFeatures = [
   {

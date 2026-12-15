@@ -1,4 +1,9 @@
 import { DM_Sans, Fraunces } from "next/font/google";
+import Script from "next/script";
+import { SITE_URL } from "@/lib/site";
+import { GA_ID, GSC_VERIFICATION, BING_VERIFICATION, CONSENT_DEFAULT_SCRIPT } from "@/lib/analytics";
+import { JsonLd, organizationLd, websiteLd, DEFAULT_DESCRIPTION, SITE_TITLE, LOCALE, LANG } from "@/lib/seo";
+import CookieConsent from "@/components/consent/CookieConsent";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -16,29 +21,40 @@ const fraunces = Fraunces({
 });
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "HomiqueGuide UK — Property Advice & Tools",
-    template: "%s | HomiqueGuide UK",
+    default: "HomiqueGuide UK | UK Property Advice, Guides & Calculators",
+    template: `%s | ${SITE_TITLE}`,
   },
-  description:
-    "Expert UK property advice for buying, selling, renting, and investing. Calculators, city guides, and insights for the British property market.",
-  metadataBase: new URL("https://homiqueguide.co.uk"),
-  openGraph: {
-    locale: "en_GB",
-    type: "website",
-    siteName: "HomiqueGuide UK",
-  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: "HomiqueGuide",
+  openGraph: { siteName: SITE_TITLE, locale: LOCALE, type: "website" },
+  twitter: { card: "summary" },
+  verification: { google: GSC_VERIFICATION, ...(BING_VERIFICATION ? { other: { "msvalidate.01": BING_VERIFICATION } } : {}) },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-GB">
+    <html lang={LANG}>
+      <head>
+        <script id="consent-default" dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }} />
+      </head>
       <body
         className={`${dmSans.variable} ${fraunces.variable} font-sans antialiased`}
       >
+        <JsonLd data={[organizationLd(), websiteLd()]} />
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />
+        <CookieConsent />
+        {GA_ID && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

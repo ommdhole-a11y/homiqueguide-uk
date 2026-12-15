@@ -1,13 +1,14 @@
+import { absUrl, withSeo, JsonLd, breadcrumbLd } from "@/lib/seo";
 import Link from "next/link";
 import { Users } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import FeatureGrid from "@/components/ui/FeatureGrid";
 
-export const metadata = {
+export const metadata = withSeo("/about-us", {
   title: "About Us",
   description:
     "Learn about HomiqueGuide UK — your trusted source for property advice, tools, and insights across Britain.",
-};
+});
 
 const values = [
   {
@@ -39,6 +40,7 @@ const values = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={[{ "@type": "AboutPage", name: "About HomiqueGuide", url: absUrl("/about-us"), about: { "@id": "https://homiqueguide.com/#organization" } }, breadcrumbLd([["About Us", "/about-us"]])]} />
       <PageHero
         subtitle="About HomiqueGuide"
         title="Making UK Property Simple"

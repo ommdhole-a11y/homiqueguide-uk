@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbLd, pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { MapPin, CheckCircle } from "lucide-react";
@@ -12,10 +13,10 @@ export function generateStaticParams() {
 export function generateMetadata({ params }) {
   const city = getCityBySlug(params.slug);
   if (!city) return {};
-  return {
+  return pageMeta(`/top-uk-cities/${city.slug}`, {
     title: `${city.name} — City Guide`,
     description: city.description,
-  };
+  });
 }
 
 export default function CityDetailPage({ params }) {
@@ -26,6 +27,7 @@ export default function CityDetailPage({ params }) {
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([["Top UK Cities", "/top-uk-cities"], [city.name, `/top-uk-cities/${city.slug}`]])} />
       <PageHero
         subtitle="City Guide"
         title={city.name}

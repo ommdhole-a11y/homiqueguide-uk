@@ -1,19 +1,20 @@
+import { absUrl, withSeo, JsonLd, breadcrumbLd } from "@/lib/seo";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import ContactForm from "@/components/forms/ContactForm";
 
-export const metadata = {
+export const metadata = withSeo("/contact-us", {
   title: "Contact Us",
   description:
     "Get in touch with the HomiqueGuide UK team for property advice and enquiries.",
-};
+});
 
 const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "hello@homiqueguide.co.uk",
-    href: "mailto:hello@homiqueguide.co.uk",
+    value: "contact@homiqueguide.com",
+    href: "mailto:contact@homiqueguide.com",
   },
   {
     icon: Phone,
@@ -36,6 +37,7 @@ const contactInfo = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={[{ "@type": "ContactPage", name: "Contact HomiqueGuide", url: absUrl("/contact-us"), about: { "@id": "https://homiqueguide.com/#organization" } }, breadcrumbLd([["Contact Us", "/contact-us"]])]} />
       <PageHero
         subtitle="Contact"
         title="Get in Touch"

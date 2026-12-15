@@ -1,3 +1,4 @@
+import { withSeo, JsonLd, breadcrumbLd } from "@/lib/seo";
 import Link from "next/link";
 import { Newspaper } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
@@ -5,17 +6,18 @@ import { getAllPosts } from "@/data/blog";
 import { getCategoryName } from "@/data/blog";
 import { formatDate } from "@/lib/utils";
 
-export const metadata = {
+export const metadata = withSeo("/news-insights", {
   title: "News & Insights",
   description:
     "Latest UK property market news, trends, and expert insights from HomiqueGuide.",
-};
+});
 
 export default function NewsInsightsPage() {
   const posts = getAllPosts();
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([["News & Insights", "/news-insights"]])} />
       <PageHero
         subtitle="News & Insights"
         title="UK Property Market News"
