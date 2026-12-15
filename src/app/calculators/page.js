@@ -3,6 +3,8 @@ import Link from "next/link";
 import * as Icons from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import { calculators } from "@/data/calculators";
+import FaqWithGuide from "@/components/faq/FaqWithGuide";
+import { indexFaqs } from "@/data/pageFaqs";
 
 export const metadata = withSeo("/calculators", {
   title: "Calculators",
@@ -44,6 +46,7 @@ export default function CalculatorsPage() {
           })}
         </div>
       </section>
+      <FaqWithGuide faqs={indexFaqs.calculators()} />
     </>
   );
 }

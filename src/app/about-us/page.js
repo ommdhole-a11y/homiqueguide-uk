@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Users } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import FeatureGrid from "@/components/ui/FeatureGrid";
+import FaqWithGuide from "@/components/faq/FaqWithGuide";
+import { pageFaqs } from "@/data/pageFaqs";
 
 export const metadata = withSeo("/about-us", {
   title: "About Us",
@@ -98,6 +100,7 @@ export default function AboutPage() {
           Contact Us
         </Link>
       </section>
+      <FaqWithGuide faqs={pageFaqs.about} />
     </>
   );
 }

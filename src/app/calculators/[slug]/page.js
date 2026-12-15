@@ -4,6 +4,8 @@ import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import CalculatorWidget from "@/components/calculators/CalculatorWidget";
 import { calculators, getCalculatorBySlug } from "@/data/calculators";
+import FaqWithGuide from "@/components/faq/FaqWithGuide";
+import { calculatorFaqs } from "@/data/pageFaqs";
 
 export function generateStaticParams() {
   return calculators.map((calc) => ({ slug: calc.slug }));
@@ -62,6 +64,7 @@ export default function CalculatorPage({ params }) {
           </div>
         </div>
       </section>
+      <FaqWithGuide faqs={calculatorFaqs(calc)} />
     </>
   );
 }

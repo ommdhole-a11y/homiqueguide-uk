@@ -13,6 +13,8 @@ import { ukCities } from "@/data/cities";
 import { calculators } from "@/data/calculators";
 import { getAllPosts } from "@/data/blog";
 import { formatCurrency, formatDate } from "@/lib/utils";
+import FaqWithGuide from "@/components/faq/FaqWithGuide";
+import { pageFaqs } from "@/data/pageFaqs";
 
 export const metadata = withSeo("/", {
   absoluteTitle: true,
@@ -219,6 +221,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <FaqWithGuide faqs={pageFaqs.home} />
     </>
   );
 }

@@ -4,6 +4,8 @@ import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import FeatureGrid from "@/components/ui/FeatureGrid";
 import { advisorPages } from "@/data/advisor";
+import FaqWithGuide from "@/components/faq/FaqWithGuide";
+import { advisorFaqs } from "@/data/pageFaqs";
 
 export function generateStaticParams() {
   return Object.keys(advisorPages).map((slug) => ({ slug }));
@@ -65,6 +67,7 @@ export default function AdvisorDetailPage({ params }) {
           </div>
         </div>
       </section>
+      <FaqWithGuide faqs={advisorFaqs(page)} />
     </>
   );
 }

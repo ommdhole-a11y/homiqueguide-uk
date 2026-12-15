@@ -5,6 +5,8 @@ import { MapPin, CheckCircle } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import { ukCities, getCityBySlug } from "@/data/cities";
 import { formatCurrency } from "@/lib/utils";
+import FaqWithGuide from "@/components/faq/FaqWithGuide";
+import { cityFaqs } from "@/data/pageFaqs";
 
 export function generateStaticParams() {
   return ukCities.map((city) => ({ slug: city.slug }));
@@ -128,6 +130,7 @@ export default function CityDetailPage({ params }) {
           </div>
         </div>
       </section>
+      <FaqWithGuide faqs={cityFaqs(city)} />
     </>
   );
 }

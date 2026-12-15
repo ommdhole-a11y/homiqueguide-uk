@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import { advisorPages } from "@/data/advisor";
+import FaqWithGuide from "@/components/faq/FaqWithGuide";
+import { pageFaqs } from "@/data/pageFaqs";
 
 export const metadata = withSeo("/advisor", {
   title: "Property Advisor",
@@ -48,6 +50,7 @@ export default function AdvisorPage() {
           ))}
         </div>
       </section>
+      <FaqWithGuide faqs={pageFaqs.advisor} />
     </>
   );
 }

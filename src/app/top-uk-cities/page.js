@@ -4,6 +4,8 @@ import { MapPin, Users, PoundSterling } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import { ukCities } from "@/data/cities";
 import { formatCurrency } from "@/lib/utils";
+import FaqWithGuide from "@/components/faq/FaqWithGuide";
+import { indexFaqs } from "@/data/pageFaqs";
 
 export const metadata = withSeo("/top-uk-cities", {
   title: "Top UK Cities",
@@ -57,6 +59,7 @@ export default function TopUkCitiesPage() {
           ))}
         </div>
       </section>
+      <FaqWithGuide faqs={indexFaqs.cities()} />
     </>
   );
 }
