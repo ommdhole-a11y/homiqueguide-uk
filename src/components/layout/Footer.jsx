@@ -1,7 +1,7 @@
 import Link from "next/link";
 import RegionLinks from "./RegionLinks";
 import { CookieSettingsButton } from "@/components/consent/CookieConsent";
-import { Mail, Phone } from "lucide-react";
+import { Mail } from "lucide-react";
 import { footerNav } from "@/data/navigation";
 
 export default function Footer() {
@@ -70,15 +70,6 @@ export default function Footer() {
                 >
                   <Mail className="h-4 w-4" />
                   contact@homiqueguide.com
-                </a>
-              </li>
-              <li>
-                <a
-                  href="tel:+442071234567"
-                  className="flex items-center gap-2 text-sm text-muted transition-colors hover:text-primary"
-                >
-                  <Phone className="h-4 w-4" />
-                  +44 20 7123 4567
                 </a>
               </li>
               {footerNav.company.map((link) => (

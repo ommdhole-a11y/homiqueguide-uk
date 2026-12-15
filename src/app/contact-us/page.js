@@ -1,5 +1,5 @@
 import { absUrl, withSeo, JsonLd, breadcrumbLd } from "@/lib/seo";
-import { Mail, Phone, MapPin, Clock } from "lucide-react";
+import { Mail, Clock } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import ContactForm from "@/components/forms/ContactForm";
 
@@ -15,17 +15,6 @@ const contactInfo = [
     label: "Email",
     value: "contact@homiqueguide.com",
     href: "mailto:contact@homiqueguide.com",
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: "+44 20 7123 4567",
-    href: "tel:+442071234567",
-  },
-  {
-    icon: MapPin,
-    label: "Office",
-    value: "London, United Kingdom",
   },
   {
     icon: Clock,

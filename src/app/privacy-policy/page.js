@@ -80,7 +80,7 @@ const sections = [
   {
     title: "11. Contact",
     content: [
-      "HomiqueGuide UK — contact@homiqueguide.com — +44 20 7123 4567. You can also reach us via our Contact Us page.",
+      "HomiqueGuide UK — contact@homiqueguide.com. You can also reach us via our Contact Us page.",
     ],
   },
 ];

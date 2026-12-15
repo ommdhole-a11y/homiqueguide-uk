@@ -20,7 +20,7 @@ const sections = [
   {
     title: "2. Who we are",
     content: [
-      "References to “HomiqueGuide”, “we”, “us”, or “our” mean HomiqueGuide UK. For questions about these Terms, contact us at contact@homiqueguide.com or +44 20 7123 4567.",
+      "References to “HomiqueGuide”, “we”, “us”, or “our” mean HomiqueGuide UK. For questions about these Terms, contact us at contact@homiqueguide.com.",
     ],
   },
   {
