@@ -1,66 +1,58 @@
-import { withSeo, JsonLd, breadcrumbLd } from "@/lib/seo";
 import Link from "next/link";
-import { Newspaper } from "lucide-react";
-import PageHero from "@/components/ui/PageHero";
-import { getAllPosts } from "@/data/blog";
-import { getCategoryName } from "@/data/blog";
-import { formatDate } from "@/lib/utils";
+import { ArrowRight, BookOpen, Newspaper } from "lucide-react";
+import { JsonLd, breadcrumbLd, itemListLd, pageMeta } from "@/lib/seo";
+import { NEWS, agoLabel, arrangeNews, getNewsList, newsUrl } from "@/lib/news";
+import NewsHero from "@/components/news/NewsHero";
+import NewsTicker from "@/components/news/NewsTicker";
+import NewsExplorer from "@/components/news/NewsExplorer";
+import { NewsSidebar } from "@/components/news/NewsParts";
 
-export const metadata = withSeo("/news-insights", {
-  title: "News & Insights",
-  description:
-    "Latest UK property market news, trends, and expert insights from HomiqueGuide.",
-});
+const title = `${NEWS.heroLead}: rates, prices, policy and renting`;
+const description = `The latest ${NEWS.country} property news, from interest rate decisions and house prices to tax and renting rules, with the source named on every story and what it means for you.`;
 
-export default function NewsInsightsPage() {
-  const posts = getAllPosts();
+export const metadata = pageMeta("/news-insights", { title: title.charAt(0).toUpperCase() + title.slice(1), description });
+
+export const revalidate = 60;
+
+export default async function NewsInsightsPage() {
+  const list = (await getNewsList()).map((n) => ({ ...n, ago: agoLabel(n.date) }));
+  const { lead, rest, all } = arrangeNews(list);
 
   return (
-    <>
-      <JsonLd data={breadcrumbLd([["News & Insights", "/news-insights"]])} />
-      <PageHero
-        subtitle="News & Insights"
-        title="UK Property Market News"
-        description="Stay up to date with the latest developments in the British property market, from price trends to policy changes."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "News & Insights", href: "/news-insights" },
-        ]}
-      />
+    <div className="w-full overflow-x-clip bg-slate-50/60">
+      <JsonLd data={[breadcrumbLd([["News & Insights", "/news-insights"]]), all.length ? itemListLd(all.map((n) => [n.title, newsUrl(n)])) : null]} />
+      <NewsHero count={all.length} lead={lead} />
+      <NewsTicker stories={all} />
 
-      <section className="container-site py-16 lg:py-20">
-        <div className="grid gap-8 lg:grid-cols-2">
-          {posts.map((post, i) => (
-            <Link
-              key={post.slug}
-              href={`/blog/${post.category}/${post.slug}`}
-              className={`card group ${i === 0 ? "lg:col-span-2 lg:flex lg:gap-8" : ""}`}
-            >
-              <div className={i === 0 ? "lg:flex-1" : ""}>
-                <div className="mb-3 flex items-center gap-2">
-                  <Newspaper className="h-4 w-4 text-primary" />
-                  <span className="text-xs font-medium text-primary">
-                    {getCategoryName(post.category)}
-                  </span>
-                </div>
-                <h2
-                  className={`font-semibold text-heading group-hover:text-primary ${
-                    i === 0 ? "text-2xl" : "text-lg"
-                  }`}
-                >
-                  {post.title}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-body">
-                  {post.excerpt}
-                </p>
-                <p className="mt-3 text-xs text-muted">
-                  {formatDate(post.date)} · {post.author} · {post.readTime}
-                </p>
-              </div>
-            </Link>
-          ))}
+      {all.length ? (
+        <NewsExplorer lead={lead} stories={rest} sidebar={<NewsSidebar />} />
+      ) : (
+        <section className="mx-auto max-w-3xl px-4 py-20 text-center">
+          <Newspaper className="mx-auto mb-4 h-10 w-10 text-primary" />
+          <h2 className="text-2xl font-bold text-heading">News is on its way</h2>
+          <p className="mt-2 text-body">We could not load the latest stories just now. In the meantime, our guides explain the rules and costs in detail.</p>
+          <Link href="/blog" className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-white">
+            Read the guides <ArrowRight className="h-4 w-4" />
+          </Link>
+        </section>
+      )}
+
+      <section className="px-4 pb-16 sm:px-6 lg:px-8">
+        <div className="news-shine mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 overflow-hidden rounded-3xl bg-gradient-to-r from-[#0a0f24] via-primary to-secondary p-6 text-white sm:flex-row sm:items-center sm:p-10">
+          <div className="flex items-start gap-4">
+            <span className="news-float flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
+              <BookOpen className="h-6 w-6" />
+            </span>
+            <div>
+              <p className="text-xl font-extrabold sm:text-2xl">News tells you what changed. Guides tell you what to do.</p>
+              <p className="mt-1 text-sm text-white/80">Step-by-step guides on buying, renting, loans and tax, written for {NEWS.country === "UK" ? "the UK" : NEWS.country === "US" ? "the US" : "India"}.</p>
+            </div>
+          </div>
+          <Link href="/blog" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-heading transition hover:-translate-y-0.5">
+            Explore the blog <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }
