@@ -1,135 +1,50 @@
-import { JsonLd, breadcrumbLd, pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
-import Link from "next/link";
-import { MapPin, CheckCircle } from "lucide-react";
-import PageHero from "@/components/ui/PageHero";
-import { ukCities, getCityBySlug } from "@/data/cities";
-import { formatCurrency } from "@/lib/utils";
+import { JsonLd, breadcrumbLd, guideLd, pageMeta } from "@/lib/seo";
+import { GuideBody, GuideHero } from "@/components/guide/Guide";
 import FaqWithGuide from "@/components/faq/FaqWithGuide";
-import { cityFaqs } from "@/data/pageFaqs";
+import { ukCities, getCityBySlug } from "@/data/cities";
+import { cityFaqs, citySections, citySources, cityStatsCards, UPDATED, UPDATED_LABEL } from "@/data/cityGuide";
 
-export function generateStaticParams() {
-  return ukCities.map((city) => ({ slug: city.slug }));
-}
+export const dynamicParams = false;
+export const generateStaticParams = () => ukCities.map(({ slug }) => ({ slug }));
+
+const titleOf = (city) => `${city.name} House Prices, Rents and Areas (2026)`;
 
 export function generateMetadata({ params }) {
   const city = getCityBySlug(params.slug);
-  if (!city) return {};
-  return pageMeta(`/top-uk-cities/${city.slug}`, {
-    title: `${city.name} — City Guide`,
-    description: city.description,
-  });
+  return pageMeta(`/top-uk-cities/${city.slug}`, { title: titleOf(city), description: city.description });
 }
 
 export default function CityDetailPage({ params }) {
   const city = getCityBySlug(params.slug);
   if (!city) notFound();
-
-  const otherCities = ukCities.filter((c) => c.slug !== city.slug);
+  const path = `/top-uk-cities/${city.slug}`;
+  const sources = citySources(city);
+  const i = ukCities.indexOf(city);
+  const others = [1, 2, 3].map((n) => ukCities[(i + n) % ukCities.length]);
 
   return (
     <>
-      <JsonLd data={breadcrumbLd([["Top UK Cities", "/top-uk-cities"], [city.name, `/top-uk-cities/${city.slug}`]])} />
-      <PageHero
-        subtitle="City Guide"
+      <JsonLd data={[breadcrumbLd([["Top UK Cities", "/top-uk-cities"], [city.name, path]]), guideLd({ path, title: titleOf(city), description: city.description, updated: UPDATED, place: city.full || city.name, sources })]} />
+      <GuideHero
+        crumbs={[["Top UK Cities", "/top-uk-cities"], [city.name, path]]}
+        eyebrow={city.region}
         title={city.name}
-        description={city.description}
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Top UK Cities", href: "/top-uk-cities" },
-          { label: city.name, href: `/top-uk-cities/${city.slug}` },
+        accent="property guide"
+        lead={`${city.summary} See what homes cost, what tenants pay and which local rules to check.`}
+        stats={cityStatsCards(city)}
+        statsNote="Sources: ONS, HM Land Registry and Nomis. House prices are provisional."
+        ctas={[["See house prices", "#prices"], ["Work out a mortgage", "/calculators/mortgage"]]}
+        updated={UPDATED_LABEL}
+      />
+      <GuideBody
+        sections={citySections(city)}
+        sources={sources}
+        related={[
+          ...others.map((c) => [`${c.name} property guide`, c.summary, `/top-uk-cities/${c.slug}`]),
+          ["Stamp duty guide", "Rates and worked examples for England, Scotland and Wales.", "/blog/property-laws-taxes/stamp-duty-guide-2026"],
         ]}
       />
-
-      <section className="container-site py-12 lg:py-16">
-        <div className="grid gap-12 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            <h2 className="mb-6 text-xl font-semibold text-heading">
-              Why {city.name}?
-            </h2>
-            <ul className="space-y-4">
-              {city.highlights.map((highlight) => (
-                <li key={highlight} className="flex gap-3">
-                  <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                  <span className="text-body">{highlight}</span>
-                </li>
-              ))}
-            </ul>
-
-            <h2 className="mb-4 mt-10 text-xl font-semibold text-heading">
-              Popular Areas
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {city.areas.map((area) => (
-                <span
-                  key={area}
-                  className="rounded-full bg-primary-light px-4 py-1.5 text-sm font-medium text-primary"
-                >
-                  {area}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <div className="card sticky top-24">
-              <MapPin className="mb-4 h-8 w-8 text-secondary" />
-              <h3 className="text-lg font-semibold text-heading">
-                At a Glance
-              </h3>
-              <dl className="mt-4 space-y-4">
-                <div>
-                  <dt className="text-xs font-medium uppercase text-muted">
-                    Region
-                  </dt>
-                  <dd className="text-body">{city.region}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-medium uppercase text-muted">
-                    Population
-                  </dt>
-                  <dd className="text-body">{city.population}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-medium uppercase text-muted">
-                    Avg. Property Price
-                  </dt>
-                  <dd className="text-lg font-semibold text-primary">
-                    {formatCurrency(city.avgPrice)}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-medium uppercase text-muted">
-                    Avg. Monthly Rent
-                  </dt>
-                  <dd className="text-lg font-semibold text-primary">
-                    {formatCurrency(city.avgRent)}
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-slate-50 py-12 lg:py-16">
-        <div className="container-site">
-          <h2 className="mb-6 text-lg font-semibold text-heading">
-            Explore Other Cities
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {otherCities.slice(0, 4).map((c) => (
-              <Link
-                key={c.slug}
-                href={`/top-uk-cities/${c.slug}`}
-                className="card text-sm font-medium text-primary hover:bg-primary-light"
-              >
-                {c.name}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
       <FaqWithGuide faqs={cityFaqs(city)} />
     </>
   );

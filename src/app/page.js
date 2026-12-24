@@ -20,13 +20,13 @@ export const metadata = withSeo("/", {
   absoluteTitle: true,
   title: "HomiqueGuide UK | UK Property Advice, Guides & Calculators",
   description:
-    "Your trusted guide to UK property. Expert advice on buying, selling, renting, and investing, plus calculators and city guides.",
+    "Free guides to buying, selling, renting and investing in UK property, with official prices and rents for eight cities and simple calculators.",
   languages: REGION_HOMES,
 });
 
 const homeFeatures = [
   {
-    title: "Expert Property Advice",
+    title: "Step-by-Step Advice",
     description:
       "Step-by-step guides for every stage of your property journey across England, Scotland, Wales, and Northern Ireland.",
     icon: "BookOpen",
@@ -40,13 +40,13 @@ const homeFeatures = [
   {
     title: "City Guides",
     description:
-      "Compare living costs, average prices, and neighbourhood highlights across the UK's top cities.",
+      "Compare official house prices, rents and pay in eight UK cities.",
     icon: "MapPin",
   },
   {
     title: "Market Insights",
     description:
-      "Stay informed with the latest UK property market news, trends, and expert analysis.",
+      "Stay informed with the latest UK property market news and trends.",
     icon: "TrendingUp",
   },
 ];

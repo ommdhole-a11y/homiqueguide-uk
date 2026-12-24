@@ -51,26 +51,10 @@ export const pageFaqs = {
   ],
   cities: (names) => [
     { q: "Which UK cities do you cover?", a: `We have city guides for ${names.join(", ")}.` },
-    { q: "Where do the average prices and rents come from?", a: "They are indicative figures to help you compare cities. Prices vary by area and property type, so check current listings and official house price data before you decide." },
+    { q: "Where do the average prices and rents come from?", a: "House prices come from the UK House Price Index (ONS and HM Land Registry, October 2026) and rents from the ONS Price Index of Private Rents (November 2026). Each city guide links to its sources." },
     { q: "How do I choose the right city?", a: "Compare average prices and rents, transport links, jobs and the areas listed in each city guide, then visit before you commit." },
   ],
 };
-
-export function cityFaqs(city) {
-  return [
-    { q: `What is the average house price in ${city.name}?`, a: `Our guide shows an indicative average of ${gbp(city.avgPrice)}. Prices vary by area and property type, so check current listings before you decide.` },
-    { q: `How much is rent in ${city.name}?`, a: `Average rent is around ${gbp(city.avgRent)} a month. Rents vary by area, size and condition.` },
-    { q: `Which areas of ${city.name} are popular?`, a: `Popular areas include ${city.areas.join(", ")}.` },
-    { q: `Why live in ${city.name}?`, a: `${city.highlights.join(". ")}.` },
-  ];
-}
-
-export function advisorFaqs(page) {
-  return [
-    ...page.features.map((f) => ({ q: `${f.title}: what do I need to know?`, a: f.description })),
-    { q: "Is this financial or legal advice?", a: NOT_ADVICE },
-  ];
-}
 
 export function calculatorFaqs(calc) {
   return [

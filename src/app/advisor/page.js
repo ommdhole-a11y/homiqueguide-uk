@@ -1,53 +1,46 @@
-import { withSeo, JsonLd, breadcrumbLd } from "@/lib/seo";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import PageHero from "@/components/ui/PageHero";
-import { advisorPages } from "@/data/advisor";
+import { ArrowRight, Home, KeyRound, Tag, TrendingUp } from "lucide-react";
+import { withSeo, JsonLd, breadcrumbLd, itemListLd } from "@/lib/seo";
+import { GuideHero } from "@/components/guide/Guide";
+import { ADVISOR_UPDATED_LABEL, advisorPages } from "@/data/advisor";
 import FaqWithGuide from "@/components/faq/FaqWithGuide";
 import { pageFaqs } from "@/data/pageFaqs";
 
 export const metadata = withSeo("/advisor", {
-  title: "Property Advisor",
-  description:
-    "Expert guides for buying, selling, renting, and investing in UK property.",
+  title: "UK Property Advice: Buying, Selling, Renting, Buy-to-Let",
+  description: "Free step-by-step guides to buying, selling, renting and buy-to-let in the UK, with current tax rates and tenancy rules checked against GOV.UK.",
 });
 
-export default function AdvisorPage() {
-  const pages = Object.values(advisorPages);
+const ICONS = { buying: Home, selling: Tag, renting: KeyRound, investing: TrendingUp };
+const PAGES = Object.keys(ICONS).map((slug) => ({ slug, ...advisorPages[slug] }));
 
+export default function AdvisorPage() {
   return (
     <>
-      <JsonLd data={breadcrumbLd([["Advisor", "/advisor"]])} />
-      <PageHero
-        subtitle="Property Advisor"
-        title="Your UK Property Journey Starts Here"
-        description="Choose your path — whether you're buying your first home, selling up, finding a rental, or building an investment portfolio."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Advisor", href: "/advisor" },
-        ]}
+      <JsonLd data={[breadcrumbLd([["Advisor", "/advisor"]]), itemListLd(PAGES.map((p) => [p.title, `/advisor/${p.slug}`]))]} />
+      <GuideHero
+        crumbs={[["Advisor", "/advisor"]]}
+        eyebrow="Free guides"
+        title="Property advice"
+        accent="for your next move"
+        lead="Pick what you want to do. Each guide gives the steps, the costs and the current rules, with links to the official source."
+        ctas={[["Choose a guide", "#guides"], ["Open calculators", "/calculators"]]}
+        updated={ADVISOR_UPDATED_LABEL}
       />
-
-      <section className="container-site py-16 lg:py-20">
-        <div className="grid gap-8 sm:grid-cols-2">
-          {pages.map((page) => (
-            <Link
-              key={page.slug}
-              href={`/advisor/${page.slug}`}
-              className="card group flex flex-col"
-            >
-              <h2 className="text-xl font-semibold text-heading group-hover:text-primary">
-                {page.title}
-              </h2>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-body">
-                {page.description}
-              </p>
-              <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
-                Read guide
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </Link>
-          ))}
+      <section id="guides" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 lg:py-16">
+        <h2 className="text-2xl font-bold tracking-tight text-heading sm:text-3xl">What do you want to do?</h2>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2">
+          {PAGES.map((p) => {
+            const Icon = ICONS[p.slug];
+            return (
+              <Link key={p.slug} href={`/advisor/${p.slug}`} className="group flex flex-col rounded-3xl bg-white p-7 ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 hover:ring-primary/40">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-secondary text-white"><Icon className="h-6 w-6" /></span>
+                <h3 className="mt-5 text-xl font-bold text-heading group-hover:text-primary">{p.title}</h3>
+                <p className="mt-2 flex-1 leading-7 text-body">{p.lead}</p>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">Read the guide <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+              </Link>
+            );
+          })}
         </div>
       </section>
       <FaqWithGuide faqs={pageFaqs.advisor} />

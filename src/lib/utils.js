@@ -27,31 +27,16 @@ export function slugify(text) {
     .replace(/(^-|-$)/g, "");
 }
 
+// 2026 to 2027 rates for England, Wales and Northern Ireland. The personal
+// allowance falls by £1 for every £2 of income above £100,000.
 export function calculateUkIncomeTax(annualIncome) {
   const income = Math.max(0, Number(annualIncome) || 0);
-  const personalAllowance = 12570;
-  const basicRateLimit = 50270;
-  const higherRateLimit = 125140;
-
-  let taxable = Math.max(0, income - personalAllowance);
-  let tax = 0;
-
-  if (taxable > 0) {
-    const basicBand = Math.min(taxable, basicRateLimit - personalAllowance);
-    tax += basicBand * 0.2;
-    taxable -= basicBand;
-  }
-
-  if (taxable > 0) {
-    const higherBand = Math.min(taxable, higherRateLimit - basicRateLimit);
-    tax += higherBand * 0.4;
-    taxable -= higherBand;
-  }
-
-  if (taxable > 0) {
-    tax += taxable * 0.45;
-  }
-
+  const allowance = Math.max(0, 12570 - Math.max(0, income - 100000) / 2);
+  const taxable = Math.max(0, income - allowance);
+  const basic = Math.min(taxable, 37700);
+  const higher = Math.min(Math.max(0, taxable - 37700), 125140 - 37700);
+  const additional = Math.max(0, taxable - 125140);
+  const tax = basic * 0.2 + higher * 0.4 + additional * 0.45;
   return {
     gross: income,
     tax: Math.round(tax),

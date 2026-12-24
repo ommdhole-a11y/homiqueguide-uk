@@ -9,26 +9,26 @@ import { pageFaqs } from "@/data/pageFaqs";
 export const metadata = withSeo("/about-us", {
   title: "About Us",
   description:
-    "Learn about HomiqueGuide UK — your trusted source for property advice, tools, and insights across Britain.",
+    "Learn about HomiqueGuide UK — free property guides and calculators for the UK, built on official figures.",
 });
 
 const values = [
   {
-    title: "Expert Guidance",
+    title: "Official Sources",
     description:
-      "Our content is researched and written by property professionals with deep knowledge of the UK market.",
+      "Prices, rents, tax rates and tenancy rules come from ONS, HM Land Registry, GOV.UK and Revenue Scotland. City and advisor guides link to each source.",
     icon: "Award",
   },
   {
-    title: "Independent Advice",
+    title: "No Sales Pressure",
     description:
-      "We provide unbiased information to help you make the best decisions for your circumstances.",
+      "We do not sell property or take commission. The guides are information to help you decide.",
     icon: "Target",
   },
   {
-    title: "Community Focus",
+    title: "Four Nations",
     description:
-      "We cover cities and regions across England, Scotland, Wales, and Northern Ireland.",
+      "Tax and renting rules differ between nations, so our guides say which nation a rule applies to.",
     icon: "Users",
   },
   {
@@ -70,7 +70,7 @@ export default function AboutPage() {
               what matters for your situation.
             </p>
             <p>
-              From Help to Buy schemes and stamp duty to buy-to-let yields and
+              From deposits and stamp duty to buy-to-let yields and
               tenant rights, HomiqueGuide covers the full spectrum of property
               topics relevant to the British market.
             </p>

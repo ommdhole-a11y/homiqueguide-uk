@@ -1,0 +1,193 @@
+{
+  "london": {
+    "code": "E12000007",
+    "price": 536000,
+    "pricePrev": 557000,
+    "change": -3.8,
+    "rent": 2351,
+    "byType": {
+      "detached": 1128000,
+      "semi": 707000,
+      "terraced": 625000,
+      "flat": 414000
+    },
+    "rentBeds": null,
+    "ftb": 459000,
+    "mover": 670000,
+    "population": 9122909,
+    "pay": 49789
+  },
+  "manchester": {
+    "code": "E08000003",
+    "price": 252000,
+    "pricePrev": 250000,
+    "change": 0.8,
+    "rent": 1393,
+    "rentPrev": 1330,
+    "byType": {
+      "detached": 480000,
+      "semi": 329000,
+      "terraced": 254000,
+      "flat": 195000
+    },
+    "rentBeds": [
+      1015,
+      1250,
+      1455,
+      2041
+    ],
+    "ftb": 237000,
+    "mover": 291000,
+    "population": 588256,
+    "pay": 36860,
+    "bandD": 2312.04
+  },
+  "leeds": {
+    "code": "E08000035",
+    "price": 248000,
+    "pricePrev": 242000,
+    "change": 2.7,
+    "rent": 1154,
+    "rentPrev": 1111,
+    "byType": {
+      "detached": 457000,
+      "semi": 272000,
+      "terraced": 206000,
+      "flat": 151000
+    },
+    "rentBeds": [
+      786,
+      982,
+      1149,
+      1701
+    ],
+    "ftb": 216000,
+    "mover": 300000,
+    "population": 840550,
+    "pay": 39190,
+    "bandD": 2283.73
+  },
+  "newcastle": {
+    "code": "E08000021",
+    "price": 214000,
+    "pricePrev": 198000,
+    "change": 7.9,
+    "rent": 1231,
+    "rentPrev": 1169,
+    "byType": {
+      "detached": 412000,
+      "semi": 246000,
+      "terraced": 214000,
+      "flat": 131000
+    },
+    "rentBeds": [
+      823,
+      1019,
+      1211,
+      1860
+    ],
+    "ftb": 187000,
+    "mover": 260000,
+    "population": 320838,
+    "pay": 38520,
+    "bandD": 2542.19
+  },
+  "nottingham": {
+    "code": "E06000018",
+    "price": 193000,
+    "pricePrev": 194000,
+    "change": -0.9,
+    "rent": 1018,
+    "rentPrev": 1001,
+    "byType": {
+      "detached": 322000,
+      "semi": 216000,
+      "terraced": 171000,
+      "flat": 125000
+    },
+    "rentBeds": [
+      736,
+      918,
+      1058,
+      1466
+    ],
+    "ftb": 177000,
+    "mover": 229000,
+    "population": 325765,
+    "pay": 32391,
+    "bandD": 2755.39
+  },
+  "glasgow": {
+    "code": "S12000049",
+    "price": 198000,
+    "pricePrev": 193000,
+    "change": 2.7,
+    "rent": 1265,
+    "rentPrev": 1262,
+    "byType": {
+      "detached": 522000,
+      "semi": 313000,
+      "terraced": 256000,
+      "flat": 166000
+    },
+    "rentBeds": [
+      848,
+      1092,
+      1334,
+      2281
+    ],
+    "ftb": 178000,
+    "mover": 248000,
+    "population": 654330,
+    "pay": 39817
+  },
+  "edinburgh": {
+    "code": "S12000036",
+    "price": 305000,
+    "pricePrev": 296000,
+    "change": 3.1,
+    "rent": 1408,
+    "rentPrev": 1411,
+    "byType": {
+      "detached": 719000,
+      "semi": 465000,
+      "terraced": 388000,
+      "flat": 246000
+    },
+    "rentBeds": [
+      1038,
+      1325,
+      1691,
+      2767
+    ],
+    "ftb": 255000,
+    "mover": 378000,
+    "population": 531370,
+    "pay": 43272
+  },
+  "bristol": {
+    "code": "E06000023",
+    "price": 351000,
+    "pricePrev": 351000,
+    "change": 0.2,
+    "rent": 1916,
+    "rentPrev": 1858,
+    "byType": {
+      "detached": 690000,
+      "semi": 447000,
+      "terraced": 383000,
+      "flat": 240000
+    },
+    "rentBeds": [
+      1244,
+      1570,
+      1792,
+      2589
+    ],
+    "ftb": 312000,
+    "mover": 424000,
+    "population": 495260,
+    "pay": 41565,
+    "bandD": 2713.68
+  }
+}

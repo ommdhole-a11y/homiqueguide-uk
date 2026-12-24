@@ -9,7 +9,7 @@ import {
 } from "@/lib/utils";
 
 function IncomeTaxCalculator() {
-  const [income, setIncome] = useState(45000);
+  const [income, setIncome] = useState("");
   const result = useMemo(() => calculateUkIncomeTax(income), [income]);
 
   return (
@@ -25,7 +25,7 @@ function IncomeTaxCalculator() {
           step="1000"
           className="input-field"
           value={income}
-          onChange={(e) => setIncome(Number(e.target.value))}
+          onChange={(e) => setIncome(e.target.value === "" ? "" : Number(e.target.value))}
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
@@ -37,7 +37,7 @@ function IncomeTaxCalculator() {
         />
       </div>
       <p className="text-xs text-muted">
-        Based on 2024/25 UK income tax bands. Excludes National Insurance and
+        Uses the 2026 to 2027 rates for England, Wales and Northern Ireland. Scotland has its own bands. Excludes National Insurance and
         other deductions.
       </p>
     </div>
@@ -45,7 +45,7 @@ function IncomeTaxCalculator() {
 }
 
 function MortgageCalculator() {
-  const [loanAmount, setLoanAmount] = useState(250000);
+  const [loanAmount, setLoanAmount] = useState("");
   const [interestRate, setInterestRate] = useState(4.5);
   const [termYears, setTermYears] = useState(25);
   const result = useMemo(
@@ -67,7 +67,7 @@ function MortgageCalculator() {
             step="5000"
             className="input-field"
             value={loanAmount}
-            onChange={(e) => setLoanAmount(Number(e.target.value))}
+            onChange={(e) => setLoanAmount(e.target.value === "" ? "" : Number(e.target.value))}
           />
         </div>
         <div>
@@ -82,7 +82,7 @@ function MortgageCalculator() {
             step="0.1"
             className="input-field"
             value={interestRate}
-            onChange={(e) => setInterestRate(Number(e.target.value))}
+            onChange={(e) => setInterestRate(e.target.value === "" ? "" : Number(e.target.value))}
           />
         </div>
         <div>
@@ -96,7 +96,7 @@ function MortgageCalculator() {
             max="40"
             className="input-field"
             value={termYears}
-            onChange={(e) => setTermYears(Number(e.target.value))}
+            onChange={(e) => setTermYears(e.target.value === "" ? "" : Number(e.target.value))}
           />
         </div>
       </div>
@@ -120,9 +120,9 @@ function MortgageCalculator() {
 }
 
 function RoiCalculator() {
-  const [purchasePrice, setPurchasePrice] = useState(200000);
-  const [monthlyRent, setMonthlyRent] = useState(950);
-  const [annualExpenses, setAnnualExpenses] = useState(2400);
+  const [purchasePrice, setPurchasePrice] = useState("");
+  const [monthlyRent, setMonthlyRent] = useState("");
+  const [annualExpenses, setAnnualExpenses] = useState("");
   const result = useMemo(
     () => calculateRoi({ purchasePrice, monthlyRent, annualExpenses }),
     [purchasePrice, monthlyRent, annualExpenses]
@@ -142,7 +142,7 @@ function RoiCalculator() {
             step="5000"
             className="input-field"
             value={purchasePrice}
-            onChange={(e) => setPurchasePrice(Number(e.target.value))}
+            onChange={(e) => setPurchasePrice(e.target.value === "" ? "" : Number(e.target.value))}
           />
         </div>
         <div>
@@ -156,7 +156,7 @@ function RoiCalculator() {
             step="50"
             className="input-field"
             value={monthlyRent}
-            onChange={(e) => setMonthlyRent(Number(e.target.value))}
+            onChange={(e) => setMonthlyRent(e.target.value === "" ? "" : Number(e.target.value))}
           />
         </div>
         <div>
@@ -170,7 +170,7 @@ function RoiCalculator() {
             step="100"
             className="input-field"
             value={annualExpenses}
-            onChange={(e) => setAnnualExpenses(Number(e.target.value))}
+            onChange={(e) => setAnnualExpenses(e.target.value === "" ? "" : Number(e.target.value))}
           />
         </div>
       </div>
