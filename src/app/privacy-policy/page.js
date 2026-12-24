@@ -23,6 +23,7 @@ const sections = [
       "Information you provide: name, email address, phone number, and message content when you use our contact forms or email us.",
       "Technical data: IP address, browser type, device information, referring pages, and usage data collected automatically when you browse the Service.",
       "Cookies and similar technologies: we use one necessary cookie (hq_consent) to remember your cookie choice for 6 months. With your consent we use Google Analytics 4 cookies (_ga and _ga_*, kept for up to 2 years) to understand, in aggregate, which pages are visited and how the site is used; Google Analytics 4 does not store IP addresses. If you are in the UK, the EEA or Switzerland, analytics cookies are only set after you accept them. You can accept, reject or change your choice at any time with the “Cookie settings” link at the bottom of every page, or through your browser settings.",
+      "Advertising: we may show ads from Google AdSense. Google and other third-party vendors use cookies to serve ads based on your earlier visits to this and other websites. These cookies are used only if you accept marketing cookies. You can turn off personalised ads at adssettings.google.com, or opt out of many vendors at www.aboutads.info.",
     ],
   },
   {
