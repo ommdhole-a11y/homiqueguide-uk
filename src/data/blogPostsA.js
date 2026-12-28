@@ -61,8 +61,8 @@ export const ukPostsA = [
 <h2>The costs on top of your deposit</h2>
 <p>Budget for these before you start viewing:</p>
 <ul>
-  <li><strong>Conveyancing:</strong> solicitor or licensed conveyancer fees plus searches and Land Registry fees.</li>
-  <li><strong>Survey:</strong> a RICS Level 2 survey suits most modern homes; choose Level 3 for older or altered properties.</li>
+  <li><strong><a href="/blog/home-buying/how-long-does-conveyancing-take">Conveyancing</a>:</strong> solicitor or licensed conveyancer fees plus searches and Land Registry fees.</li>
+  <li><strong>Survey:</strong> a RICS Level 2 survey suits most modern homes; choose Level 3 for older or altered properties. See <a href="/blog/home-buying/what-house-survey-do-i-need">which house survey you need</a>.</li>
   <li><strong>Mortgage fees:</strong> arrangement fees can be added to the loan, but you then pay interest on them.</li>
   <li><strong>Moving costs:</strong> removals, basic furniture, and buildings insurance from exchange of contracts.</li>
   <li><strong>Leasehold costs:</strong> on flats, service charges and ground rent can change what is affordable.</li>
@@ -91,7 +91,7 @@ export const ukPostsA = [
 </ul>
 
 <h2>Leasehold, new builds and other things to check</h2>
-<p>Many first homes are flats, and most flats in England and Wales are leasehold. Ask for the lease length early: lenders can be cautious below about 80 to 85 years, and extending a short lease costs money. Check the service charge history and any planned major works, which can mean large one-off bills.</p>
+<p>Many first homes are flats, and most flats in England and Wales are leasehold. Ask for the lease length early: lenders can be cautious below about 80 to 85 years, and extending a short lease costs money. Check the service charge history and any planned major works, which can mean large one-off bills. Our <a href="/blog/property-laws-taxes/leasehold-vs-freehold">leasehold vs freehold guide</a> lists the questions to ask. If you are the only buyer, read <a href="/blog/home-buying/buying-a-house-on-your-own">buying a house on your own</a> too.</p>
 <p>New-build homes can come with incentives such as paid legal fees, but compare the price with resales nearby, and check the warranty and the timescale for completion before you commit.</p>
 
 <h2>Where to go next</h2>

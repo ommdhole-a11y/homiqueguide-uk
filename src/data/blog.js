@@ -1,9 +1,10 @@
 import { blogCategories } from "./blog-categories";
 import { ukPostsA } from "./blogPostsA";
 import { ukPostsB } from "./blogPostsB";
+import { ukPostsC } from "./blogPostsC";
 
-// Full articles live in blogPostsA.js and blogPostsB.js (rewritten December 2026).
-export const blogPosts = [...ukPostsA, ...ukPostsB];
+// Full articles live in blogPostsA.js, blogPostsB.js and blogPostsC.js (rewritten December 2026).
+export const blogPosts = [...ukPostsA, ...ukPostsB, ...ukPostsC];
 
 export function getAllPosts() {
   return blogPosts;
