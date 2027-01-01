@@ -44,7 +44,7 @@ export const ukPostsA = [
 <h2>Schemes that can help first-time buyers</h2>
 <h3>Lifetime ISA</h3>
 <p>If you are aged 18 to 39 you can open a Lifetime ISA and pay in up to £4,000 a year. The government adds a 25% bonus, worth up to £1,000 a year. The account must be open for at least 12 months before you use it, and the home must cost £450,000 or less. Buying above that cap triggers a withdrawal charge, which the government reduced from October 2026.</p>
-<p>The government has also confirmed that a new First Time Buyer ISA will replace the Lifetime ISA for new savers from April 2029, keeping the £450,000 cap and removing the upper age limit. Existing accounts are not affected yet. Check <a href="https://www.gov.uk/lifetime-isa" rel="noopener" target="_blank">GOV.UK</a> for the current rules.</p>
+<p>The government has also confirmed that a new First Time Buyer ISA will replace the Lifetime ISA for new savers from April 2029, keeping the £450,000 cap and removing the upper age limit. Existing accounts are not affected yet. Check GOV.UK for the current rules.</p>
 <h3>Shared Ownership</h3>
 <p>You buy a share of a home, typically between 10% and 75%, and pay rent to a housing association on the rest. You can buy more shares later, a process called staircasing. It lowers the deposit and mortgage you need, but you pay rent, service charges and ground rent on top, so compare the total monthly cost with buying outright on a smaller home.</p>
 <h3>Help to Buy</h3>
@@ -265,7 +265,7 @@ export const ukPostsA = [
 <p>You can ask to keep a pet, and the landlord must not unreasonably refuse. They must respond in writing within a set period and can require insurance covering pet damage. Make the request in writing and keep the reply.</p>
 
 <h2>What is still coming</h2>
-<p>Later phases of the Act include a national private rented sector database for landlords and a landlord ombudsman, expected to roll out from late 2026 into 2028, and a Decent Homes Standard for private rentals on a longer timetable. Check the <a href="https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants" rel="noopener" target="_blank">GOV.UK overview for tenants</a> for current dates.</p>
+<p>Later phases of the Act include a national private rented sector database for landlords and a landlord ombudsman, expected to roll out from late 2026 into 2028, and a Decent Homes Standard for private rentals on a longer timetable. Check the GOV.UK overview for tenants for current dates.</p>
 
 <h2>Before you sign: checks that protect you</h2>
 <ul>

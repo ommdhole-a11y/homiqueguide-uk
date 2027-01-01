@@ -11,7 +11,8 @@ import PageHero from "@/components/ui/PageHero";
 import FeatureGrid from "@/components/ui/FeatureGrid";
 import { ukCities } from "@/data/cities";
 import { calculators } from "@/data/calculators";
-import { getAllPosts } from "@/data/blog";
+import { getPosts } from "@/lib/blog";
+import { readTime } from "@/components/blog/BlogParts";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import FaqWithGuide from "@/components/faq/FaqWithGuide";
 import { pageFaqs } from "@/data/pageFaqs";
@@ -51,8 +52,8 @@ const homeFeatures = [
   },
 ];
 
-export default function HomePage() {
-  const latestPosts = getAllPosts().slice(0, 3);
+export default async function HomePage() {
+  const latestPosts = (await getPosts()).slice(0, 3);
 
   return (
     <>
@@ -181,7 +182,7 @@ export default function HomePage() {
               >
                 <BookOpen className="mb-3 h-6 w-6 text-secondary" />
                 <p className="text-xs font-medium text-muted">
-                  {formatDate(post.date)} · {post.readTime}
+                  {formatDate(post.date)} · {readTime(post)}
                 </p>
                 <h3 className="mt-2 text-lg font-semibold text-heading group-hover:text-primary">
                   {post.title}
