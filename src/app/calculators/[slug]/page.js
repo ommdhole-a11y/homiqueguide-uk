@@ -11,7 +11,8 @@ export function generateStaticParams() {
   return calculators.map((calc) => ({ slug: calc.slug }));
 }
 
-export function generateMetadata({ params }) {
+export async function generateMetadata({ params: paramsPromise }) {
+  const params = await paramsPromise;
   const calc = getCalculatorBySlug(params.slug);
   if (!calc) return {};
   return pageMeta(`/calculators/${calc.slug}`, {
@@ -20,7 +21,8 @@ export function generateMetadata({ params }) {
   });
 }
 
-export default function CalculatorPage({ params }) {
+export default async function CalculatorPage({ params: paramsPromise }) {
+  const params = await paramsPromise;
   const calc = getCalculatorBySlug(params.slug);
   if (!calc) notFound();
 

@@ -1,8 +1,9 @@
 import { absUrl, withSeo, JsonLd, breadcrumbLd } from "@/lib/seo";
-import { Mail, Clock } from "lucide-react";
+import { Mail, Clock, MapPin, Phone } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import ContactForm from "@/components/forms/ContactForm";
 import FaqWithGuide from "@/components/faq/FaqWithGuide";
+import { getContact, withAdminFaqs } from "@/lib/siteContent";
 import { pageFaqs } from "@/data/pageFaqs";
 
 export const metadata = withSeo("/contact-us", {
@@ -11,13 +12,15 @@ export const metadata = withSeo("/contact-us", {
     "Get in touch with the HomiqueGuide UK team for property advice and enquiries.",
 });
 
-const contactInfo = [
+const contactInfo = ({ email, phone, tel, address }) => [
   {
     icon: Mail,
     label: "Email",
-    value: "contact@homiqueguide.com",
-    href: "mailto:contact@homiqueguide.com",
+    value: email,
+    href: `mailto:${email}`,
   },
+  ...(phone ? [{ icon: Phone, label: "Phone", value: phone, href: `tel:${tel}` }] : []),
+  ...(address ? [{ icon: MapPin, label: "Address", value: address }] : []),
   {
     icon: Clock,
     label: "Hours",
@@ -25,7 +28,8 @@ const contactInfo = [
   },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const [contact, faqs] = await Promise.all([getContact(), withAdminFaqs(pageFaqs.contact)]);
   return (
     <>
       <JsonLd data={[{ "@type": "ContactPage", name: "Contact HomiqueGuide", url: absUrl("/contact-us"), about: { "@id": "https://homiqueguide.com/#organization" } }, breadcrumbLd([["Contact Us", "/contact-us"]])]} />
@@ -46,7 +50,7 @@ export default function ContactPage() {
               Contact Information
             </h2>
             <ul className="space-y-6">
-              {contactInfo.map((item) => (
+              {contactInfo(contact).map((item) => (
                 <li key={item.label} className="flex gap-4">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-light">
                     <item.icon className="h-5 w-5 text-primary" />
@@ -75,7 +79,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-      <FaqWithGuide faqs={pageFaqs.contact} />
+      <FaqWithGuide faqs={faqs} />
     </>
   );
 }

@@ -3,6 +3,7 @@ import { JsonLd, breadcrumbLd, guideLd, pageMeta } from "@/lib/seo";
 import { GuideBody, GuideHero } from "@/components/guide/Guide";
 import FaqWithGuide from "@/components/faq/FaqWithGuide";
 import { ukCities, getCityBySlug } from "@/data/cities";
+import { citySeo } from "@/lib/siteContent";
 import { cityFaqs, citySections, citySources, cityStatsCards, UPDATED, UPDATED_LABEL } from "@/data/cityGuide";
 
 export const dynamicParams = false;
@@ -10,14 +11,18 @@ export const generateStaticParams = () => ukCities.map(({ slug }) => ({ slug }))
 
 const titleOf = (city) => `${city.name} House Prices, Rents and Areas (2026)`;
 
-export function generateMetadata({ params }) {
+export async function generateMetadata({ params: paramsPromise }) {
+  const params = await paramsPromise;
   const city = getCityBySlug(params.slug);
-  return pageMeta(`/top-uk-cities/${city.slug}`, { title: titleOf(city), description: city.description });
+  const seo = await citySeo(city.name);
+  return pageMeta(`/top-uk-cities/${city.slug}`, { title: seo.title || titleOf(city), description: seo.description || city.description });
 }
 
-export default function CityDetailPage({ params }) {
+export default async function CityDetailPage({ params: paramsPromise }) {
+  const params = await paramsPromise;
   const city = getCityBySlug(params.slug);
   if (!city) notFound();
+  const seo = await citySeo(city.name);
   const path = `/top-uk-cities/${city.slug}`;
   const sources = citySources(city);
   const i = ukCities.indexOf(city);
@@ -31,7 +36,7 @@ export default function CityDetailPage({ params }) {
         eyebrow={city.region}
         title={city.name}
         accent="property guide"
-        lead={`${city.summary} See what homes cost, what tenants pay and which local rules to check.`}
+        lead={seo.lead || `${city.summary} See what homes cost, what tenants pay and which local rules to check.`}
         stats={cityStatsCards(city)}
         statsNote="Sources: ONS, HM Land Registry and Nomis. House prices are provisional."
         ctas={[["See house prices", "#prices"], ["Work out a mortgage", "/calculators/mortgage"]]}
