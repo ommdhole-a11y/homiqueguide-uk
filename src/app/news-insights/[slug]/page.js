@@ -1,11 +1,19 @@
+import { getNewsStory } from "@/lib/newsCache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CalendarDays, CheckCircle2, ChevronRight, Clock, ExternalLink, Home, Radio, RefreshCw, ShieldCheck } from "lucide-react";
+import { ArrowLeft, CalendarDays, CheckCircle2, ChevronRight, Clock, Home, Radio, RefreshCw, ShieldCheck } from "lucide-react";
 import { BRAND, JsonLd, absUrl, breadcrumbLd, pageMeta } from "@/lib/seo";
-import { NEWS, agoLabel, blogCards, explainerCards, formatNewsDate, getNewsList, getNewsStory, newsCategory, newsImage, newsUrl, readMins } from "@/lib/news";
-import { BlogShelf, BreakingBadge, CategoryBadge, NewsCard, NewsCover, NewsSidebar } from "@/components/news/NewsParts";
+import { NEWS, agoLabel, explainerCards, formatNewsDate, getNewsList, newsCategory, newsImage, newsUrl, readMins } from "@/lib/news";
+import { noOutsideLinks } from "@/lib/blog";
+import BlogSection from "@/components/blog/BlogSection";
+import FaqWithGuide from "@/components/faq/FaqWithGuide";
+import { NEWS_FAQS } from "@/data/topicGuides";
+import "@/components/guide/guide.css";
+import { BreakingBadge, CategoryBadge, NewsCover, NewsSidebar } from "@/components/news/NewsParts";
 
 export const revalidate = 60;
+
+const GUIDES_FOR = { market: ["property-market", "home-selling", "home-buying"], rates: ["mortgages", "property-market", "home-buying"], policy: ["property-laws-taxes", "home-buying", "property-investing"], rentals: ["renting", "property-investing", "cost-of-living"], development: ["city-guides", "home-buying", "property-market"] };
 
 export async function generateMetadata({ params: paramsPromise }) {
   const params = await paramsPromise;
@@ -37,7 +45,6 @@ function newsArticleLd(story) {
     mainEntityOfPage: url,
     articleSection: newsCategory(story.category).name,
     inLanguage: NEWS.locale,
-    ...(story.sourceUrl ? { isBasedOn: story.sourceUrl } : {}),
   };
 }
 
@@ -46,9 +53,8 @@ export default async function NewsStoryPage({ params: paramsPromise }) {
   const story = await getNewsStory(params.slug);
   if (!story) notFound();
   const others = (await getNewsList()).filter((n) => n.slug !== story.slug).map((n) => ({ ...n, ago: agoLabel(n.date) }));
-  const related = [...others.filter((n) => n.category === story.category), ...others.filter((n) => n.category !== story.category)].slice(0, 3);
   const cat = newsCategory(story.category);
-  const [explainers, guides] = await Promise.all([explainerCards(), blogCards(4)]);
+  const explainers = await explainerCards();
   const updated = String(story.updatedAt || "").slice(0, 10);
   const showUpdated = updated && updated > story.date;
 
@@ -123,8 +129,8 @@ export default async function NewsStoryPage({ params: paramsPromise }) {
           )}
 
           <div
-            className="mt-8 text-[17px] leading-8 text-body [&_a]:font-semibold [&_a]:text-primary [&_a]:underline [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:text-heading [&_h3]:mb-2 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-heading [&_li]:mt-2 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_p:first-child]:mt-0 [&_p:first-child]:text-lg [&_p:first-child]:text-heading [&_p]:mt-5 [&_strong]:text-heading [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_table]:mt-6 [&_table]:block [&_table]:w-full [&_table]:overflow-x-auto [&_table]:rounded-2xl [&_table]:border [&_table]:border-slate-200 [&_table]:text-left [&_table]:text-[15px] [&_table]:leading-6 [&_th]:bg-slate-50 [&_th]:px-4 [&_th]:py-3 [&_th]:font-bold [&_th]:text-heading [&_td]:border-t [&_td]:border-slate-200 [&_td]:px-4 [&_td]:py-3 [&_td]:align-top"
-            dangerouslySetInnerHTML={{ __html: String(story.content || "").trim() }}
+            className="gd-prose mt-8"
+            dangerouslySetInnerHTML={{ __html: noOutsideLinks(String(story.content || "").trim()) }}
           />
 
           {story.sourceName && (
@@ -135,12 +141,7 @@ export default async function NewsStoryPage({ params: paramsPromise }) {
               <div className="min-w-0">
                 <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">Source</p>
                 <p className="mt-1 font-semibold text-heading">{story.sourceName}</p>
-                {story.sourceUrl && (
-                  <a href={story.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex max-w-full items-center gap-1 truncate text-sm font-semibold text-emerald-700 underline">
-                    Read the original <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                  </a>
-                )}
-                <p className="mt-2 text-xs leading-5 text-body">This story reports what the source published on the date shown. Figures can be revised, so check the original before making a decision.</p>
+                <p className="mt-2 text-xs leading-5 text-body">This story reports what the source published on the date shown. Figures can be revised, so check the latest ones before making a decision.</p>
               </div>
             </aside>
           )}
@@ -155,20 +156,8 @@ export default async function NewsStoryPage({ params: paramsPromise }) {
         </aside>
       </div>
 
-      {related.length > 0 && (
-        <section className="border-t border-slate-100 bg-slate-50 px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-primary">Keep reading</p>
-            <h2 className="mb-6 font-[family-name:var(--font-fraunces)] text-3xl font-bold text-heading">More news</h2>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((n) => (
-                <NewsCard key={n.slug} story={n} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-      <BlogShelf posts={guides} title="Understand the background" />
+      <BlogSection title="Understand the background" lead="Guides that explain this story, and more property news." topics={GUIDES_FOR[story.category] || GUIDES_FOR.market} news={[story.category]} skip={[story.slug]} />
+      <FaqWithGuide faqs={NEWS_FAQS[story.category] || NEWS_FAQS.market} />
     </div>
   );
 }

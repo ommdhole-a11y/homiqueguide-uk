@@ -14,6 +14,8 @@ export const pageFaqs = {
     { q: "What is HomiqueGuide UK?", a: "HomiqueGuide UK is a free guide to UK property: step-by-step advice on buying, selling, renting and investing, plus calculators, city guides and property news." },
     { q: "Does HomiqueGuide UK list homes for sale or rent?", a: "No. We do not list properties. We publish guides and tools to help you make informed decisions." },
     { q: "Which parts of the UK do you cover?", a: "England, Scotland, Wales and Northern Ireland. Some rules, such as stamp duty and the legal process, differ between nations, and our guides point this out." },
+    { q: "Do first-time buyers pay stamp duty?", a: "In England and Northern Ireland you pay nothing up to £300,000, then 5% on the part up to £500,000. Above a £500,000 price the normal rates apply. In Scotland the first £175,000 is tax free. Wales has no separate first-time buyer relief, but nobody replacing or buying their only home pays tax below £225,000." },
+    { q: "When is buying a home legally binding?", a: "When contracts are exchanged in England, Wales and Northern Ireland, and when missives are concluded in Scotland. Before that, either side can walk away." },
     { q: "Is HomiqueGuide UK free?", a: "Yes. All guides, calculators and city guides are free to use." },
     { q: "Is this financial advice?", a: NOT_ADVICE },
   ],
@@ -32,6 +34,9 @@ export const pageFaqs = {
   advisor: [
     { q: "What is the HomiqueGuide UK Advisor?", a: "Free step-by-step guides for buying, selling, renting and investing in UK property." },
     { q: "Where should a first-time buyer start?", a: "Start with the Home Buying Advisor, then use the Mortgage Calculator to check what your monthly repayments could be." },
+    { q: "Does the advice cover Scotland, Wales and Northern Ireland?", a: "Yes. Each guide says where the rules differ. Purchase tax, the legal steps and tenancy law are not the same in all four nations, so check the part for yours." },
+    { q: "Who works for the buyer when you buy a home?", a: "Your own solicitor or conveyancer and your surveyor work for you. The estate agent works for the seller, so get your legal and building advice from people you have hired yourself." },
+    { q: "Where can I get free personal help?", a: "MoneyHelper gives free guidance on mortgages and moving costs. Citizens Advice can help with renting problems and complaints about agents or solicitors." },
     { q: "Is the Advisor financial or legal advice?", a: NOT_ADVICE },
   ],
   calculators: (names) => [
@@ -44,41 +49,12 @@ export const pageFaqs = {
     { q: "Is the blog financial or legal advice?", a: NOT_ADVICE },
     { q: "How do I find a guide on a specific topic?", a: "Open a category on the blog page, or use the guides linked in the sidebar." },
   ],
-  news: [
-    { q: "What does HomiqueGuide UK News cover?", a: "UK property news on market and prices, rates and loans, policy and tax, renting, and development and infrastructure." },
-    { q: "How is news different from your guides?", a: "News tells you what changed. Our guides and calculators help you decide what to do about it." },
-    { q: "Is the news financial advice?", a: NOT_ADVICE },
-  ],
   cities: (names) => [
     { q: "Which UK cities do you cover?", a: `We have city guides for ${names.join(", ")}.` },
-    { q: "Where do the average prices and rents come from?", a: "House prices come from the UK House Price Index (ONS and HM Land Registry, October 2026) and rents from the ONS Price Index of Private Rents (November 2026). Each city guide links to its sources." },
+    { q: "Where do the average prices and rents come from?", a: "House prices come from the UK House Price Index (ONS and HM Land Registry, October 2026) and rents from the ONS Price Index of Private Rents (November 2026)." },
     { q: "How do I choose the right city?", a: "Compare average prices and rents, transport links, jobs and the areas listed in each city guide, then visit before you commit." },
   ],
 };
-
-export function calculatorFaqs(calc) {
-  return [
-    { q: `What does the ${calc.title} do?`, a: calc.description },
-    { q: `Is the ${calc.title} free?`, a: "Yes. It is free and you do not need to sign up." },
-    { q: "Are the results exact?", a: "No. They are estimates based on the figures you enter. Lenders, HMRC and your own circumstances decide the final numbers." },
-  ];
-}
-
-export function blogCategoryFaqs(category, count) {
-  return [
-    { q: `What will I find in ${category.name} guides?`, a: `${count} practical ${category.name.toLowerCase()} guides for UK buyers, renters, sellers and landlords.` },
-    { q: "Are these guides financial or legal advice?", a: NOT_ADVICE },
-    { q: "How do I find a guide on another topic?", a: "Go back to the blog page and open another category." },
-  ];
-}
-
-export function newsStoryFaqs(categoryName) {
-  return [
-    { q: "What does this news mean for me?", a: "It depends on your situation. Our Advisor guides and calculators help you work out what to do next." },
-    { q: `Where can I read more ${categoryName} news?`, a: `Open the ${categoryName} category on the News page for related stories.` },
-    { q: "Is this article financial advice?", a: NOT_ADVICE },
-  ];
-}
 
 export const indexFaqs = {
   cities: () => pageFaqs.cities(CITIES.map((c) => c.name)),

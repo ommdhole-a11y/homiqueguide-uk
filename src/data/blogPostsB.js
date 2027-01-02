@@ -165,7 +165,7 @@ export const ukPostsB = [
   <li>12% above £750,000</li>
 </ul>
 <p>First-time buyers get relief that raises the nil-rate band to £175,000, saving up to £600. On a £250,000 flat, LBTT is £2,100, or £1,500 for a first-time buyer.</p>
-<p>If you buy an additional home, such as a buy-to-let or second home, the Additional Dwelling Supplement adds 8% of the full price. On a £250,000 flat, that is £20,000 on top of LBTT. Check current rates with <a href="https://revenue.scot/taxes/land-buildings-transaction-tax" rel="noopener" target="_blank">Revenue Scotland</a>, and see our <a href="/blog/property-laws-taxes/stamp-duty-guide-2026">stamp duty guide</a> for how this compares with England and Wales.</p>
+<p>If you buy an additional home, such as a buy-to-let or second home, the Additional Dwelling Supplement adds 8% of the full price. On a £250,000 flat, that is £20,000 on top of LBTT. Check current rates with Revenue Scotland, and see our <a href="/blog/property-laws-taxes/stamp-duty-guide-2026">stamp duty guide</a> for how this compares with England and Wales.</p>
 
 <h2>Renting in Edinburgh</h2>
 <p>Private tenancies in Scotland created since December 2017 are private residential tenancies. They are open-ended, there is no no-fault eviction, and the landlord must use one of the legal grounds to end the tenancy. Landlords must be registered with the council, and deposits must be protected in an approved scheme.</p>
@@ -389,7 +389,7 @@ export const ukPostsB = [
 </ul>
 
 <h2>Next steps</h2>
-<p>Add stamp duty to your budget before you make an offer, alongside fees and moving costs. Check monthly costs with the <a href="/calculators/mortgage">mortgage calculator</a>, and confirm your figure with the official <a href="https://www.gov.uk/stamp-duty-land-tax" rel="noopener" target="_blank">GOV.UK stamp duty pages</a> or your conveyancer, especially for unusual cases such as mixed-use property or shared ownership.</p>
+<p>Add stamp duty to your budget before you make an offer, alongside fees and moving costs. Check monthly costs with the <a href="/calculators/mortgage">mortgage calculator</a>, and confirm your figure with the official GOV.UK stamp duty pages or your conveyancer, especially for unusual cases such as mixed-use property or shared ownership.</p>
 `,
     faqs: [
       { q: "What are the current stamp duty rates in England?", a: "0% up to £125,000, 2% to £250,000, 5% to £925,000, 10% to £1.5 million and 12% above, charged on each portion of the price." },

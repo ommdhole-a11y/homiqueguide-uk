@@ -3,10 +3,14 @@ import FaqWithGuide from "@/components/faq/FaqWithGuide";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarDays, ChevronRight, Clock, UserRound } from "lucide-react";
-import { ARTICLE_CLASS, BlogSidebar, PostCard, PostCover, categoryName, formatDate, readTime } from "@/components/blog/BlogParts";
+import { BlogSidebar, PostCover, categoryName, formatDate, readTime } from "@/components/blog/BlogParts";
 import { blogSite } from "@/data/blogSite";
-import { liveLinks } from "@/lib/blog";
+import { liveLinks, noOutsideLinks } from "@/lib/blog";
+import { NEWS_FOR, NEXT, TOPICS } from "@/data/topicGuides";
+import BlogSection from "@/components/blog/BlogSection";
+import "@/components/guide/guide.css";
 import { getPost, getPosts } from "@/lib/blogCache";
+
 
 // Made on each visit (the post itself is cached for a minute, see lib/blogCache.js). There is no
 // generateStaticParams on purpose: with it, Next.js keeps answering 404 for a post
@@ -24,8 +28,8 @@ export default async function BlogPostPage({ params: paramsPromise }) {
   const post = await getPost(params.category, params.slug);
   if (!post) notFound();
   const all = await getPosts();
-  const related = all.filter((p) => p.slug !== post.slug);
-  const more = [...related.filter((p) => p.category === post.category), ...related.filter((p) => p.category !== post.category)].slice(0, 3);
+  const article = noOutsideLinks(liveLinks(post.content.trim(), all));
+  const topic = TOPICS[post.category];
 
   return (
     <div className="w-full overflow-x-clip bg-white">
@@ -62,42 +66,17 @@ export default async function BlogPostPage({ params: paramsPromise }) {
               </div>
             </div>
 
-            <div className={`mt-8 ${ARTICLE_CLASS}`} dangerouslySetInnerHTML={{ __html: liveLinks(post.content.trim(), all) }} />
+            <div className="gd-prose mt-8 max-w-[47rem]" dangerouslySetInnerHTML={{ __html: article }} />
 
-            {post.sources?.length > 0 && (
-              <section className="mt-10 border-t border-slate-100 pt-8">
-                <h2 className="text-xl font-extrabold text-heading">Sources</h2>
-                <p className="mt-2 text-sm text-muted">Checked on {formatDate(post.updated || post.date)}.</p>
-                <ul className="mt-3 list-disc space-y-1.5 pl-6 text-[15px] leading-7 text-body">
-                  {post.sources.map(([label, href]) => (
-                    <li key={href}><a href={href} rel="noopener" target="_blank" className="font-semibold text-primary underline">{label}</a></li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            <div className="mt-10 rounded-2xl border border-slate-100 bg-slate-50 p-5 text-sm leading-6 text-body">
-              Practical guides on buying, renting and financing homes in the {blogSite.country}. Rules and rates change, so confirm important details with the official source or a qualified professional before you decide.
-            </div>
+            <p className="mt-10 max-w-[47rem] text-base leading-7 text-muted">This article is general information about property in the {blogSite.country}, not financial, tax or legal advice. Rules and rates change, so check them before you decide.</p>
           </article>
 
-          <BlogSidebar current={post} posts={all} />
+          <BlogSidebar current={post} topic={topic} />
         </div>
       </div>
 
-      <FaqWithGuide intro="Quick answers to the questions readers ask most about this topic." faqs={post.faqs || []} />
-
-      {more.length > 0 && (
-        <section className="bg-slate-50 px-4 py-16 sm:px-6">
-          <div className="mx-auto max-w-6xl">
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Keep reading</span>
-            <h2 className="mb-8 mt-2 text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">More guides from our blog</h2>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {more.map((p) => <PostCard key={p.slug} post={p} />)}
-            </div>
-          </div>
-        </section>
-      )}
+      <BlogSection title="Keep reading" lead={`More on ${categoryName(post.category).toLowerCase()}, and the news that affects it.`} topics={[post.category, ...NEXT[post.category]]} news={NEWS_FOR[post.category]} skip={[post.slug]} />
+      <FaqWithGuide faqs={post.faqs?.length ? post.faqs : topic?.faqs || []} />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import LiveLoops from "@/components/ui/LiveLoops";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpen, Building2, Calculator, Compass, Mail, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
 import RegionLinks from "./RegionLinks";
@@ -16,11 +17,12 @@ const COLUMNS = [
 export default async function Footer() {
   const { email } = await getContact();
   return (
-    <footer className="relative isolate overflow-hidden bg-[#0b0820] text-slate-300">
+    <footer data-loops className="group/foot relative isolate overflow-hidden bg-[#0b0820] text-slate-300">
+      <LiveLoops />
       {/* soft glows and a faint grid behind everything */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -left-32 top-10 h-96 w-96 rounded-full bg-primary/25 blur-[120px] animate-[floaty_9s_ease-in-out_infinite]" />
-        <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-indigo-500/20 blur-[110px] animate-[floaty_11s_ease-in-out_infinite]" />
+        <div className="absolute -left-32 top-10 h-96 w-96 rounded-full bg-primary/25 blur-[120px] group-data-[live]/foot:animate-[floaty_9s_ease-in-out_infinite]" />
+        <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-indigo-500/20 blur-[110px] group-data-[live]/foot:animate-[floaty_11s_ease-in-out_infinite]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
       </div>
 

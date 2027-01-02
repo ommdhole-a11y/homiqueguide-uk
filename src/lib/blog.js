@@ -52,6 +52,12 @@ export function liveLinks(html, posts) {
   return html.replace(/<a\s[^>]*href="(\/blog\/[^"/]+\/[^"/]+)"[^>]*>([\s\S]*?)<\/a>/g, (all, href, words) => (live.has(href) ? all : words));
 }
 
+// Articles do not link to other websites. The words stay, the link goes. A
+// "Sources" list is only links, so the whole section goes.
+export function noOutsideLinks(html) {
+  return html.replace(/<h([23])[^>]*>\s*(?:Official )?Sources\s*<\/h\1>[\s\S]*?(?=<h[23][\s>]|$)/gi, "").replace(/<a\s[^>]*href=["']https?:\/\/(?!(?:[\w-]+\.)*homiqueguide\.com[\/"'])[^>]*>([\s\S]*?)<\/a>/gi, "$1");
+}
+
 // One post with its full text, or null when there is no such post. An API
 // failure throws instead, so a page that is already built stays up and is not
 // replaced by a "not found" page.

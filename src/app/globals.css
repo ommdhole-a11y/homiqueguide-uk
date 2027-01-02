@@ -54,3 +54,12 @@
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
 }
+
+/* Blocks that fade in when scrolled to (components/ui/Reveals.jsx) */
+[data-reveal] { transition: opacity .7s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0s), transform .7s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0s); }
+@media screen {
+  [data-reveal][data-wait] { opacity: 0; transform: translateY(36px); }
+  [data-reveal="left"][data-wait] { transform: translateX(-44px); }
+  [data-reveal="right"][data-wait] { transform: translateX(44px); }
+  [data-reveal="pop"][data-wait] { transform: scale(.9); }
+}

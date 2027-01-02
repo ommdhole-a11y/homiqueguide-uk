@@ -1,4 +1,4 @@
-import { DM_Sans, Fraunces } from "next/font/google";
+import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import { SITE_URL } from "@/lib/site";
 import { ADSENSE_ACCOUNT, GA_ID, GSC_VERIFICATION, BING_VERIFICATION, CONSENT_DEFAULT_SCRIPT } from "@/lib/analytics";
@@ -14,9 +14,9 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const fraunces = Fraunces({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -41,7 +41,7 @@ export default function RootLayout({ children }) {
         <script id="consent-default" dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }} />
       </head>
       <body
-        className={`${dmSans.variable} ${fraunces.variable} font-sans antialiased`}
+        className={`${dmSans.variable} ${jakarta.variable} font-sans antialiased`}
       >
         <JsonLd data={[organizationLd(), websiteLd()]} />
         <Header />
@@ -50,7 +50,7 @@ export default function RootLayout({ children }) {
         <CookieConsent />
         {GA_ID && (
           <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="lazyOnload" />
             <Script id="ga4-init" strategy="afterInteractive">
               {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
             </Script>

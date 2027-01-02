@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, Newspaper } from "lucide-react";
 import { JsonLd, breadcrumbLd, itemListLd, pageMeta } from "@/lib/seo";
-import { NEWS, agoLabel, arrangeNews, blogCards, explainerCards, getNewsList, newsUrl } from "@/lib/news";
+import { NEWS, agoLabel, arrangeNews, explainerCards, getNewsList, newsUrl } from "@/lib/news";
 import NewsHero from "@/components/news/NewsHero";
 import NewsTicker from "@/components/news/NewsTicker";
 import NewsExplorer from "@/components/news/NewsExplorer";
-import { BlogShelf, NewsSidebar } from "@/components/news/NewsParts";
+import BlogSection from "@/components/blog/BlogSection";
+import FaqWithGuide from "@/components/faq/FaqWithGuide";
+import { NEWS_FAQS } from "@/data/topicGuides";
+import { NewsSidebar } from "@/components/news/NewsParts";
 
 const title = `${NEWS.heroLead}: rates, prices, policy and renting`;
 const description = `The latest ${NEWS.country} property news, from interest rate decisions and house prices to tax and renting rules, with the source named on every story and what it means for you.`;
@@ -17,12 +20,12 @@ export const revalidate = 60;
 export default async function NewsInsightsPage() {
   const list = (await getNewsList()).map((n) => ({ ...n, ago: agoLabel(n.date) }));
   const { lead, rest, all } = arrangeNews(list);
-  const [explainers, guides] = await Promise.all([explainerCards(), blogCards(4)]);
+  const explainers = await explainerCards();
 
   return (
     <div className="w-full overflow-x-clip bg-slate-50/60">
       <JsonLd data={[breadcrumbLd([["News & Insights", "/news-insights"]]), all.length ? itemListLd(all.map((n) => [n.title, newsUrl(n)])) : null]} />
-      <NewsHero count={all.length} lead={lead} />
+      <NewsHero lead={lead} />
       <NewsTicker stories={all} />
 
       {all.length ? (
@@ -38,9 +41,9 @@ export default async function NewsInsightsPage() {
         </section>
       )}
 
-      <BlogShelf posts={guides} />
+      <BlogSection title="Guides behind the headlines" lead="Read the background to the subjects in the news." topics={["mortgages", "property-market", "property-laws-taxes"]} showNews={false} />
 
-      <section className="px-4 pb-16 sm:px-6 lg:px-8">
+      <section className="px-4 py-16 sm:px-6 lg:px-8">
         <div className="news-shine mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 overflow-hidden rounded-3xl bg-gradient-to-r from-[#1b1466] via-primary to-secondary p-6 text-white sm:flex-row sm:items-center sm:p-10">
           <div className="flex items-start gap-4">
             <span className="news-float flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
@@ -56,6 +59,7 @@ export default async function NewsInsightsPage() {
           </Link>
         </div>
       </section>
+      <FaqWithGuide faqs={NEWS_FAQS.hub} />
     </div>
   );
 }

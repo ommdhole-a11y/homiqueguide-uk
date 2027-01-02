@@ -1,227 +1,76 @@
 import { withSeo, REGION_HOMES } from "@/lib/seo";
-import Link from "next/link";
-import {
-  ArrowRight,
-  Calculator,
-  MapPin,
-  BookOpen,
-  TrendingUp,
-} from "lucide-react";
-import PageHero from "@/components/ui/PageHero";
-import FeatureGrid from "@/components/ui/FeatureGrid";
 import { ukCities } from "@/data/cities";
-import { calculators } from "@/data/calculators";
-import { getAllPosts } from "@/data/blog";
-import { formatCurrency, formatDate } from "@/lib/utils";
+import { UK_AVERAGE } from "@/data/cityGuide";
+import { getPosts } from "@/lib/blog";
+import { arrangeNews, getNewsList } from "@/lib/news";
 import FaqWithGuide from "@/components/faq/FaqWithGuide";
 import { pageFaqs } from "@/data/pageFaqs";
+import { MotionRoot, Reveal } from "@/components/home/Motion";
+import Hero from "@/components/home/Hero";
+import TaxTool from "@/components/home/TaxTool";
+import Journeys from "@/components/home/Journeys";
+import CityExplorer from "@/components/home/CityExplorer";
+import RoadToKeys from "@/components/home/RoadToKeys";
+import Nations from "@/components/home/Nations";
+import Calculators from "@/components/home/Calculators";
+import Latest from "@/components/home/Latest";
+import { Countryside, SectionHead } from "@/components/home/Scenes";
+import { CityTicker, SourceStrip } from "@/components/home/Tickers";
+import "./home.css";
 
 export const metadata = withSeo("/", {
   absoluteTitle: true,
-  title: "HomiqueGuide UK | UK Property Advice, Guides & Calculators",
+  title: "UK Property Guides: Costs, Tax & City Prices | HomiqueGuide UK",
   description:
-    "Free guides to buying, selling, renting and investing in UK property, with official prices and rents for eight cities and simple calculators.",
+    "Free guides to buying, selling, renting and letting in the UK. Work out your property tax, compare eight cities and see figures checked against official data.",
+  image: "/images/home/couple-with-keys.webp",
   languages: REGION_HOMES,
 });
 
-const homeFeatures = [
-  {
-    title: "Step-by-Step Advice",
-    description:
-      "Step-by-step guides for every stage of your property journey across England, Scotland, Wales, and Northern Ireland.",
-    icon: "BookOpen",
-  },
-  {
-    title: "Free Calculators",
-    description:
-      "Estimate income tax, mortgage repayments, and rental ROI with our easy-to-use UK property tools.",
-    icon: "Calculator",
-  },
-  {
-    title: "City Guides",
-    description:
-      "Compare official house prices, rents and pay in eight UK cities.",
-    icon: "MapPin",
-  },
-  {
-    title: "Market Insights",
-    description:
-      "Stay informed with the latest UK property market news and trends.",
-    icon: "TrendingUp",
-  },
-];
+// New guides and news from the admin panel show up within a minute.
+export const revalidate = 60;
 
-export default function HomePage() {
-  const latestPosts = getAllPosts().slice(0, 3);
+export default async function HomePage() {
+  const [posts, news] = await Promise.all([getPosts(), getNewsList()]);
+  const cities = ukCities.map(({ slug, name, region, stats: s }) => ({ slug, name, region, price: s.price, rent: s.rent, change: s.change, pay: s.pay, byType: s.byType }));
 
   return (
-    <>
-      <PageHero
-        subtitle="UK Property Guide"
-        title="Navigate the UK Property Market with Confidence"
-        description="Whether you're buying your first home, selling up, renting, or building a portfolio — HomiqueGuide gives you the tools and knowledge to make informed decisions."
-        cta={{ label: "Explore Our Advisor", href: "/advisor" }}
-      />
+    <div className="hm">
+      <MotionRoot>
+        <Hero />
+        <CityTicker cities={cities} />
 
-      <section className="container-site py-16 lg:py-20">
-        <div className="mb-10 text-center">
-          <h2 className="font-display text-2xl font-bold text-heading sm:text-3xl">
-            Everything You Need for UK Property
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-body">
-            From first-time buyers to seasoned investors, we provide practical
-            guidance tailored to the British market.
+        <section id="property-tax" className="hm-tax scroll-mt-20" data-scene><div className="container-site py-16 lg:py-20">
+          <SectionHead art="tax" title="How much tax will you pay to buy?" lead="Move the price and watch the bill change. The same home can cost thousands more in one nation than the next." />
+          <Reveal from="pop"><TaxTool /></Reveal>
+          <p className="mt-5 max-w-3xl text-sm leading-6 text-body">
+            An estimate for a UK resident buying a home to live in, or an extra home. Rates from GOV.UK, Revenue Scotland and the Welsh Government. Your solicitor will confirm the final figure.
           </p>
-        </div>
-        <FeatureGrid features={homeFeatures} columns={2} />
-      </section>
+        </div></section>
 
-      <section className="bg-slate-50 py-16 lg:py-20">
-        <div className="container-site">
-          <div className="mb-10 flex items-end justify-between">
-            <div>
-              <h2 className="font-display text-2xl font-bold text-heading sm:text-3xl">
-                Top UK Cities
-              </h2>
-              <p className="mt-2 text-body">
-                Explore property prices and living costs across Britain.
-              </p>
-            </div>
-            <Link
-              href="/top-uk-cities"
-              className="hidden items-center gap-1 text-sm font-medium text-primary hover:text-primary-hover sm:flex"
-            >
-              View all cities
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {ukCities.slice(0, 4).map((city) => (
-              <Link
-                key={city.slug}
-                href={`/top-uk-cities/${city.slug}`}
-                className="card group"
-              >
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary-light">
-                  <MapPin className="h-5 w-5 text-secondary" />
-                </div>
-                <h3 className="text-lg font-semibold text-heading group-hover:text-primary">
-                  {city.name}
-                </h3>
-                <p className="mt-1 text-sm text-muted">{city.region}</p>
-                <p className="mt-3 text-sm font-medium text-primary">
-                  Avg. {formatCurrency(city.avgPrice)}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+        <Journeys />
 
-      <section className="container-site py-16 lg:py-20">
-        <div className="mb-10 flex items-end justify-between">
-          <div>
-            <h2 className="font-display text-2xl font-bold text-heading sm:text-3xl">
-              Property Calculators
-            </h2>
-            <p className="mt-2 text-body">
-              Free tools to help you plan your finances.
-            </p>
+        <section className="hm-cities" data-scene>
+          <div className="container-site py-16 lg:py-20">
+            <SectionHead art="skyline" title="One budget, eight very different cities" lead="Choose a city to see what each type of home costs there, and what people earn." />
+            <CityExplorer cities={cities} uk={UK_AVERAGE} />
           </div>
-          <Link
-            href="/calculators"
-            className="hidden items-center gap-1 text-sm font-medium text-primary hover:text-primary-hover sm:flex"
-          >
-            All calculators
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-        <div className="grid gap-6 sm:grid-cols-3">
-          {calculators.map((calc) => (
-            <Link
-              key={calc.slug}
-              href={`/calculators/${calc.slug}`}
-              className="card group"
-            >
-              <Calculator className="mb-3 h-8 w-8 text-primary" />
-              <h3 className="text-lg font-semibold text-heading group-hover:text-primary">
-                {calc.title}
-              </h3>
-              <p className="mt-2 text-sm text-body">{calc.description}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
+        </section>
 
-      <section className="bg-primary-light py-16 lg:py-20">
-        <div className="container-site">
-          <div className="mb-10 flex items-end justify-between">
-            <div>
-              <h2 className="font-display text-2xl font-bold text-heading sm:text-3xl">
-                Latest from the Blog
-              </h2>
-              <p className="mt-2 text-body">
-                Tips, guides, and market updates for UK property.
-              </p>
-            </div>
-            <Link
-              href="/blog"
-              className="hidden items-center gap-1 text-sm font-medium text-primary hover:text-primary-hover sm:flex"
-            >
-              Read all articles
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+        <section className="hm-country" data-scene>
+          <Countryside />
+          <div className="container-site relative pb-44 pt-16 lg:pb-52 lg:pt-20">
+          <Reveal><h2 className="hm-h2">The road from budget to front door</h2><p className="hm-lead">Seven steps to buy a home. In Scotland the order differs, because a solicitor makes the offer for you.</p></Reveal>
+          <RoadToKeys />
           </div>
-          <div className="grid gap-6 sm:grid-cols-3">
-            {latestPosts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.category}/${post.slug}`}
-                className="card group bg-white"
-              >
-                <BookOpen className="mb-3 h-6 w-6 text-secondary" />
-                <p className="text-xs font-medium text-muted">
-                  {formatDate(post.date)} · {post.readTime}
-                </p>
-                <h3 className="mt-2 text-lg font-semibold text-heading group-hover:text-primary">
-                  {post.title}
-                </h3>
-                <p className="mt-2 line-clamp-2 text-sm text-body">
-                  {post.excerpt}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="container-site py-16 lg:py-20">
-        <div className="rounded-2xl bg-gradient-to-r from-primary to-secondary px-8 py-12 text-center text-white lg:px-16">
-          <TrendingUp className="mx-auto mb-4 h-10 w-10" />
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">
-            Ready to Start Your Property Journey?
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-white/90">
-            Browse our advisor guides or get in touch for personalised guidance
-            on your next move in the UK property market.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <Link
-              href="/advisor"
-              className="inline-flex items-center rounded-lg bg-white px-5 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-primary-light"
-            >
-              Browse Advisor
-            </Link>
-            <Link
-              href="/contact-us"
-              className="inline-flex items-center rounded-lg border border-white/30 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
-            >
-              Contact Us
-            </Link>
-          </div>
-        </div>
-      </section>
+        <Nations />
+        <Calculators />
+        <Latest posts={posts.slice(0, 3)} news={arrangeNews(news).all.slice(0, 3)} />
+        <SourceStrip />
+      </MotionRoot>
       <FaqWithGuide faqs={pageFaqs.home} />
-    </>
+    </div>
   );
 }

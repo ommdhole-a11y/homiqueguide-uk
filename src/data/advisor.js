@@ -1,88 +1,92 @@
-// Advisor guides. Rules checked against the linked official pages on 24 December 2026.
-export const ADVISOR_UPDATED = "2026-12-24";
-export const ADVISOR_UPDATED_LABEL = "24 December 2026";
-
-const RRA = ["GOV.UK: Renters' Rights Act, overview for tenants", "https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants"];
-const SDLT = ["GOV.UK: Stamp Duty Land Tax residential rates", "https://www.gov.uk/stamp-duty-land-tax/residential-property-rates"];
-const LBTT = ["Revenue Scotland: LBTT on residential property", "https://revenue.scot/taxes/land-buildings-transaction-tax/residential-property"];
-const LTT = ["GOV.WALES: Land Transaction Tax rates and bands", "https://www.gov.wales/land-transaction-tax-rates-and-bands"];
-const CGT = ["GOV.UK: Capital Gains Tax rates", "https://www.gov.uk/capital-gains-tax/rates"];
-const PRT = ["mygov.scot: private residential tenancies", "https://www.mygov.scot/private-residential-tenancies"];
-const DEP = ["GOV.UK: tenancy deposit protection", "https://www.gov.uk/tenancy-deposit-protection"];
+// Advisor guides. Rules checked against the official pages on 2 January 2027.
+export const ADVISOR_UPDATED = "2027-01-02";
 
 export const advisorPages = {
   buying: {
     slug: "buying", title: "Home Buying Advisor", h1: ["Buying a home in the UK,", "step by step"],
-    metaTitle: "Buying a House in the UK: Steps, Costs and Tax (2026)",
-    description: "How to buy a home in the UK in 2026: the order of steps, what to budget for, current stamp duty, LBTT and LTT rates, and the mistakes that cost buyers money.",
+    metaTitle: "Buying a House in the UK: Steps, Costs and Tax (2027)",
+    description: "How to buy a home in the UK in 2027: the order of steps, what to budget for, current stamp duty, LBTT and LTT rates, and the mistakes that cost buyers money.",
     lead: "Save a deposit, get an agreement in principle, make an offer, then let a conveyancer and a surveyor check the home. In England, Wales and Northern Ireland nothing is binding until contracts are exchanged.",
-    stats: [["No tax for first-time buyers up to", "£300,000", "England and Northern Ireland, if the home costs £500,000 or less"], ["Scotland", "£175,000", "first-time buyers, LBTT"], ["Wales", "£225,000", "all main homes, LTT"]],
+    photo: { src: "/images/home/couple-with-keys.webp", width: 880, height: 881, alt: "A couple outside a red-brick terraced house, one of them holding up a door key" },
+    stats: [["England and Northern Ireland", "No tax to £300,000", "first-time buyers, on homes up to £500,000", "key"], ["Scotland", "No tax to £175,000", "first-time buyers", "map"], ["Wales", "No tax to £225,000", "anyone buying a main home", "home"]],
+    checked: "Tax rates come from GOV.UK, Revenue Scotland and the Welsh Government.",
+    // The text of each section is in src/app/advisor/buying/page.js.
     sections: [
-      { id: "steps", title: "What are the steps to buy a home?", nav: "The steps", blocks: [
-        { ol: [
-          "**Work out your budget.** Add your savings, then test a monthly payment in the [mortgage calculator](/calculators/mortgage). Try a rate two points higher, so a future rise does not catch you out.",
-          "**Get an agreement in principle.** A lender or broker says what it may lend. It is not a promise, but most agents ask for it before they take an offer seriously.",
-          "**View homes and make an offer.** Compare sold prices on the same street, not asking prices. Ask for the home to be taken off the market once your offer is accepted.",
-          "**Choose a conveyancer and apply for the mortgage.** The conveyancer runs local searches, checks the title and raises questions with the seller's side.",
-          "**Get your own survey.** The lender's valuation protects the lender. A Level 2 survey suits most homes in normal condition; choose Level 3 for an old, large or altered one.",
-          "**Exchange contracts.** You pay the deposit, agree the completion date, and both sides are now legally committed. Have buildings insurance ready from this day.",
-          "**Complete.** Your conveyancer sends the money, you get the keys, and the tax return is filed.",
-        ] },
-        { tip: "In Scotland a solicitor makes the offer and the deal becomes binding when missives are concluded, which is often earlier. The seller also provides a Home Report with a survey and valuation." },
-      ] },
-      { id: "tax", title: "How much tax will you pay?", nav: "Tax by nation", blocks: [
-        { p: "Each nation has its own tax and you pay the rate only on the part of the price inside each band." },
-        { table: { head: ["Rate", "England and N. Ireland (SDLT)", "Scotland (LBTT)", "Wales (LTT)"], rows: [
-          ["Nothing", "Up to £125,000", "Up to £145,000", "Up to £225,000"],
-          ["First band", "2% to £250,000", "2% to £250,000", "6% to £400,000"],
-          ["Second band", "5% to £925,000", "5% to £325,000", "7.5% to £750,000"],
-          ["Third band", "10% to £1.5 million", "10% to £750,000", "10% to £1.5 million"],
-          ["Top band", "12% above that", "12% above that", "12% above that"],
-          ["First-time buyer", "Nothing to £300,000, then 5% to £500,000", "Nothing to £175,000", "No separate relief"],
-          ["Additional home", "Add 5%", "Add 8%", "Separate higher rates"],
-        ], note: "First-time buyer relief in England and Northern Ireland is lost completely if the home costs more than £500,000." } },
-        { p: "Example: a first-time buyer paying £350,000 in England owes 5% on the £50,000 above £300,000, which is **£2,500**. Someone who has owned before owes £7,500 on the same home." },
-      ] },
-      { id: "budget", title: "What else should you budget for?", nav: "Other costs", blocks: [
-        { ul: ["Conveyancer's fee, plus searches and Land Registry fees. Get at least three written quotes that list every extra.", "Your survey, and a mortgage arrangement or broker fee if there is one.", "Removals, buildings and contents insurance, and the first month's bills.", "For a leasehold flat: ground rent, service charge and money towards major works.", "A reserve for repairs. Do not put every pound into the deposit."] },
-      ] },
-      { id: "mistakes", title: "Which mistakes cost buyers most?", nav: "Mistakes to avoid", blocks: [
-        { ul: ["Falling for the asking price. Sold prices from HM Land Registry show what people really paid.", "Skipping the survey to save money, then finding a roof or damp problem after moving in.", "Not reading the lease. Ask how many years are left before you offer, because a short lease is harder to mortgage and sell.", "Changing jobs or taking new credit between the mortgage offer and completion.", "Sending the deposit to bank details in an email. Criminals fake these messages, so confirm the account by phoning a number you already trust."] },
-      ] },
+      { id: "steps" },
+      { id: "tax" },
+      { id: "survey" },
+      { id: "budget" },
+      { id: "mistakes" },
     ],
     faqs: [
       { q: "How much deposit do I need to buy a house in the UK?", a: "Most lenders want at least 5% of the price. A larger deposit usually gets you a lower rate, with better deals at 10%, 15% and 25%." },
-      { q: "Do first-time buyers pay stamp duty in 2026?", a: "In England and Northern Ireland you pay nothing up to £300,000 and 5% from £300,001 to £500,000. Above a £500,000 price you pay the normal rates. In Scotland the first £175,000 is tax free." },
+      { q: "Do first-time buyers pay stamp duty in 2027?", a: "In England and Northern Ireland you pay nothing up to £300,000 and 5% from £300,001 to £500,000. Above a £500,000 price you pay the normal rates. In Scotland the first £175,000 is tax free." },
       { q: "When is buying a home legally binding?", a: "When contracts are exchanged in England, Wales and Northern Ireland, and when missives are concluded in Scotland. Before that, either side can walk away." },
       { q: "Do I need a survey as well as the mortgage valuation?", a: "It is strongly advisable. The valuation is for the lender. Only your own survey is written to tell you about the condition of the home." },
+      { q: "How long does it take to buy a home?", a: "About 5 months on average in England and Wales. A long chain of buyers and sellers can add to that, so avoid giving notice on a rented home until contracts are exchanged." },
+      { q: "Do I pay more tax if I already own a home?", a: "Usually, if you will own more than one home afterwards. England and Northern Ireland add 5%, Scotland adds 8%, and Wales has separate higher rates. If you sell your old main home within 3 years in England you can usually claim the extra back." },
     ],
-    sources: [SDLT, LBTT, LTT, ["GOV.UK: buying or selling your home", "https://www.gov.uk/buy-sell-your-home"]],
-    related: [["First-time buyer guide", "Deposits, schemes and lender rules in more detail.", "/blog/home-buying/first-time-buyer-guide-uk"], ["Stamp duty guide", "Worked examples for each nation.", "/blog/property-laws-taxes/stamp-duty-guide-2026"]],
+    related: [["First-time buyer guide", "Deposits, schemes and lender rules in more detail.", "/blog/home-buying/first-time-buyer-guide-uk"], ["Stamp duty guide", "Worked examples for each nation.", "/blog/property-laws-taxes/stamp-duty-guide-2026"], ["Mortgage calculator", "See the monthly payment before you offer.", "/calculators/mortgage"], ["City guides", "Prices, rents and areas in eight UK cities.", "/top-uk-cities"]],
   },
   selling: {
     slug: "selling", title: "Home Selling Advisor", h1: ["Selling your home,", "from valuation to moving day"],
-    metaTitle: "Selling a House in the UK: Steps, EPC, Costs and Tax (2026)",
-    description: "How to sell a home in the UK in 2026: setting the price, the EPC and paperwork you need, choosing an agent, handling offers, and when Capital Gains Tax applies.",
-    lead: "Price it from recent sold prices, order the Energy Performance Certificate early, and choose a conveyancer before you find a buyer. Most sellers pay no tax on their main home.",
-    stats: [["Tax on the home you live in", "Usually none", "Private Residence Relief covers most sellers"], ["Tax on a second home", "18% or 24%", "Capital Gains Tax, 2026 to 2027"], ["Tax-free gain", "£3,000", "each person, each tax year"]],
+    metaTitle: "Selling a House in the UK: Steps, Costs and Tax (2027)",
+    description: "How to sell a home in the UK in 2027: set the price, get the EPC and paperwork ready, choose an agent, handle offers, and check if Capital Gains Tax applies.",
+    lead: "Price it from recent sold homes, order the energy certificate early, and choose a conveyancer before you find a buyer. Most sellers pay no tax on the home they live in.",
+    scene: "agent",
+    photo: { src: "/images/home/agent-and-homeowner.webp", width: 900, height: 754, alt: "Two people talking on the front path of a terraced house" },
+    stats: [["Time to sell", "About 5 months", "average in England and Wales", "calendar"], ["Tax on your main home", "Usually none", "Private Residence Relief", "home"], ["Tax on a second home", "18% or 24%", "after a £3,000 allowance", "percent"]],
     sections: [
-      { id: "price", title: "How do you set the right price?", nav: "Setting the price", blocks: [
-        { p: "Look up what similar homes on your street sold for in the last six to twelve months on [HM Land Registry's price paid data](https://www.gov.uk/search-house-prices). Then ask three agents for a valuation, and ask each one which sales they based it on. The highest number is not the best agent. An overpriced home sits on the portals, and buyers start to wonder what is wrong with it." },
-        { p: "The market matters too. The UK average was £273,000 in October 2026, up only 1.1% in a year, and prices in London fell. In a slow market, the first two weeks bring most of your viewings, so start at a price you can defend." },
+      { id: "price", icon: "pound", title: "How do you set the right price?", blocks: [
+      { photo: "pastel" },
+        { p: "Start with what buyers have paid, not with what sellers are asking. Look up homes like yours that sold on your street and the next few streets in the last six to twelve months, using HM Land Registry's price paid data. Adjust for size, condition, parking and outside space." },
+        { p: "Then ask three agents to value the home. Ask each one which sales they used. An agent who can name three recent sales has done the work. One who simply gives the highest figure may be trying to win your signature." },
+        { p: "The wider market gives you little help at the moment. The average UK home cost £273,000 in October 2026, only 1.1% more than a year before, and London prices fell. An ambitious price tends to sit there while better-priced homes sell around it." },
+        { tip: "Decide your lowest acceptable price before the first viewing and keep it to yourself. It is much harder to think clearly with an offer on the table." },
       ] },
-      { id: "paperwork", title: "What paperwork do you need?", nav: "Paperwork", blocks: [
-        { ul: ["**Energy Performance Certificate (EPC).** You must order one before you market the home if there is no valid one. It lasts 10 years.", "**Property information forms.** You answer questions about boundaries, disputes, building work and what is included in the sale. Answer honestly: a wrong answer can lead to a claim later.", "**Certificates for past work**, such as building regulations approval, planning permission, window and boiler certificates.", "**Leasehold pack** if you are selling a flat. The managing agent charges for it and can take weeks, so order it early.", "**Home Report** in Scotland, which you must have ready before the home goes on the market."] },
+      { id: "paperwork", look: "wide", icon: "file", title: "What paperwork do you need?", blocks: [
+        { p: "Missing documents are a common cause of slow sales, and most of them can be found before you go on the market. Tick each one as you find it." },
+        { done: "ready", grid: true, tick: [
+          ["energy", "Energy Performance Certificate (EPC)", "You must order one before marketing if there is no valid one. It lasts 10 years, and you can look up an old one for free."],
+          ["file", "Property information forms", "These cover boundaries, disputes, building work and what stays in the home. Answer honestly, because a wrong answer can lead to a claim after the sale."],
+          ["check", "Certificates for past work", "Look for planning permission, building regulations approval, and window and boiler certificates."],
+          ["layers", "Leasehold pack", "If you are selling a flat, the managing agent supplies this for a fee and can take weeks."],
+          ["ruler", "Home Report", "In Scotland this must be ready before the home is advertised."],
+        ] },
       ] },
-      { id: "agent", title: "How do you choose an estate agent?", nav: "Choosing an agent", blocks: [
-        { ul: ["Compare the fee including VAT, and ask whether you pay only if the home sells.", "Read the tie-in period. A long one stops you from moving to another agent.", "Ask who will do the viewings, and how often you will get feedback.", "Check the agent belongs to a redress scheme, The Property Ombudsman or the Property Redress Scheme. It is a legal requirement."] },
-        { tip: "The best offer is not always the highest. Ask each buyer whether they have an agreement in principle, whether they have a home to sell, and how soon they want to move." },
+      { id: "agent", look: "wide", icon: "shop", title: "How do you choose an estate agent?", blocks: [
+        { p: "Compare fees with VAT included. An agent charging 1.5% plus VAT really costs 1.8%. Then look past the fee, because the contract matters just as much." },
+        { p: "On a £273,000 sale that fee comes to £4,914. Try your own figures to see what you would walk away with." },
+        { tool: "sale" },
+        { p: "Put these questions to all three agents before you sign." },
+        { panels: [["file", "Check in the contract", ["How long you are tied in", "How much notice you must give", "If you pay only when the home sells", "If you would owe two fees after switching agent"]], ["people", "Ask in person", ["Who will show people round", "How often you will get feedback", "What they would change before the photos", "Which redress scheme they belong to, as the law requires"]]] },
       ] },
-      { id: "steps", title: "What happens after you accept an offer?", nav: "After the offer", blocks: [
-        { ol: ["The agent sends a memorandum of sale to both conveyancers.", "The buyer's side orders searches and a survey, and sends questions. Quick answers are the best way to keep a sale alive.", "If the survey finds a problem, agree a repair or a price cut in writing.", "Contracts are exchanged and the date is fixed. In England and Wales either side can pull out until then.", "On completion day your conveyancer pays off your mortgage and the agent, then sends you the rest."] },
+      { id: "offers", icon: "deal", title: "How do you compare offers?", blocks: [
+        { photo: "keys" },
+        { p: "The highest offer is only the best one if it reaches completion. A buyer with cash, or with a mortgage agreed in principle and nothing to sell, can be worth more to you than a slightly larger sum from someone at the bottom of a long chain." },
+        { p: "Ask the agent to confirm three things about each buyer:" },
+        { ul: ["**Proof of funds**, for the deposit and the rest of the price.", "**Their position in a chain**, and who depends on whom.", "**The date they hope to move**, and how firm it is."] },
+        { p: "Agree in writing what is included, from curtains to garden sheds, so nobody argues about it later." },
       ] },
-      { id: "tax", title: "Will you pay tax when you sell?", nav: "Tax", blocks: [
-        { p: "You do not usually pay tax on a home that has been your only or main home the whole time. You may have to pay if you let it out, used part of it only for business, or it is a second home." },
-        { p: "Gains on a second home are taxed at **18%** within the basic-rate band and **24%** above it, after your £3,000 allowance. If tax is due on a UK home, you must report and pay it within **60 days** of completion." },
+      { id: "steps", look: "dark", icon: "list", title: "What happens after you accept an offer?", blocks: [
+        { guided: { look: "track", label: "Steps after an offer", bind: 4, free: "Either side can still pull out", bound: "Both sides are committed", steps: [
+          ["file", "The sale is written up", "Your agent sends the agreed price and everyone's details to both conveyancers."],
+          ["check", "The buyer's checks begin", "Their side orders searches and a survey, then sends questions. Quick answers are the best way to keep a sale alive."],
+          ["ruler", "Problems are settled", "If the survey finds something, agree a repair or a lower price in writing. Get your own quote before you accept theirs."],
+          ["deal", "Contracts are exchanged", "The completion date is fixed. In England and Wales either side can pull out until this point."],
+          ["truck", "You complete and move", "Your conveyancer pays off the mortgage and the agent, then sends you what is left."],
+        ] } },
+        { cols: [[
+        { p: "Selling in Scotland runs differently. Solicitors negotiate through letters called missives, and the sale is binding once those are concluded." },
+        ], [
+        { warn: "Before you send money or share bank details, phone your conveyancer on a number you already have. Criminals copy their emails at exactly this stage." },
+        ]] },
+      ] },
+      { id: "tax", icon: "percent", title: "Will you pay tax when you sell?", blocks: [
+        { p: "You do not usually pay Capital Gains Tax on a home that has been your only or main home for the whole time you owned it. Having a lodger, or using a room as an occasional office, does not normally change that." },
+        { p: "You may owe tax if you let the home out, used part of it only for business, have grounds of 5,000 square metres or more, or are selling a second home." },
+        { numbers: [["18%", "on gains that fall inside your basic-rate band"], ["24%", "on gains above it"], ["60 days", "to report and pay, counted from completion"]] },
+        { p: "As an example, a higher-rate taxpayer who makes £60,000 on a second home takes off the £3,000 allowance and pays 24% of £57,000, which is **£13,680**." },
       ] },
     ],
     faqs: [
@@ -90,32 +94,69 @@ export const advisorPages = {
       { q: "Do I pay Capital Gains Tax when I sell my home?", a: "Usually not, if it was your only or main home for the whole time you owned it. Second homes and rental homes are taxed at 18% or 24% on the gain." },
       { q: "Can a buyer pull out after I accept an offer?", a: "Yes. In England and Wales either side can withdraw until contracts are exchanged. In Scotland it becomes binding when missives are concluded." },
       { q: "Should I use an online or a high street agent?", a: "Compare the total cost and when you pay it. Some online agents charge up front whether or not you sell, while most high street agents are paid only when the sale completes." },
+      { q: "Can I sell my home before the mortgage is paid off?", a: "Yes. Your conveyancer repays the loan from the sale money on completion day. Ask your lender about early repayment charges, and whether you can move the deal to your next home." },
     ],
-    sources: [["GOV.UK: Energy Performance Certificates", "https://www.gov.uk/buy-sell-your-home/energy-performance-certificates"], ["GOV.UK: tax when you sell your home", "https://www.gov.uk/tax-sell-home"], CGT, ["GOV.UK: UK House Price Index, October 2026", "https://www.gov.uk/government/statistics/uk-house-price-index-for-october-2026"]],
-    related: [["How to price your home", "A closer look at reading local sold prices.", "/blog/home-selling/how-to-price-your-home"], ["Moving house checklist", "What to do in the weeks before you move.", "/blog/moving-house/moving-house-checklist"]],
+    checked: "Selling steps, energy certificates and tax rates come from GOV.UK. Average prices come from the UK House Price Index.",
+    related: [["How to price your home", "A closer look at reading local sold prices.", "/blog/home-selling/how-to-price-your-home"], ["Moving house checklist", "What to do in the eight weeks before you move.", "/blog/moving-house/moving-house-checklist"], ["How long conveyancing takes", "The legal stages between an offer and the keys.", "/blog/home-buying/how-long-does-conveyancing-take"], ["Home Buying Advisor", "For sellers who are buying their next home too.", "/advisor/buying"]],
   },
   renting: {
     slug: "renting", title: "Renting Advisor", h1: ["Renting in the UK:", "your rights and your costs"],
-    metaTitle: "Renting in the UK 2026: Tenant Rights, Deposits and Rent Rises",
-    description: "Renting in the UK in 2026: what changed under the Renters' Rights Act, deposit limits, rent rises, pets, notice periods, and how the rules differ in Scotland.",
+    metaTitle: "Renting in the UK 2027: Tenant Rights, Deposits and Rent Rises",
+    description: "Renting in the UK in 2027: your rights under the Renters' Rights Act, deposit limits, rent rises, repairs and notice periods, and how the four nations differ.",
     lead: "In England, private tenancies have been rolling with no end date since 1 May 2026. You can leave with two months' notice, and a landlord needs a legal reason to ask you to go.",
-    stats: [["Average UK private rent", "£1,415 a month", "November 2026, ONS"], ["Most rent in advance", "1 month", "England, after you sign"], ["Rent rises", "Once a year", "with 2 months' notice, England"]],
+    scene: "renter",
+    photo: { src: "/images/home/renter-with-laptop.webp", width: 900, height: 719, alt: "A woman using a laptop on a sofa in a bright flat" },
+    stats: [["Average UK private rent", "£1,415 a month", "November 2026", "home"], ["Most rent in advance", "1 month", "England, after you sign", "wallet"], ["Rent rises", "Once a year", "England, with 2 months' notice", "trend"]],
     sections: [
-      { id: "changes", title: "What changed for tenants in England?", nav: "What changed in 2026", blocks: [
-        { p: "The Renters' Rights Act applies to most private lets from 1 May 2026. Older assured shorthold tenancies became assured periodic tenancies automatically, so you do not need to sign a new agreement." },
-        { ul: ["**No section 21.** A landlord can no longer evict you without a reason.", "**Notice.** You can leave by giving 2 months' notice in writing. Landlords usually have to give 4 months, though some reasons allow less.", "**Selling or moving in.** A landlord cannot use these reasons in the first 12 months.", "**Rent rises.** Once a year at most, not in the first 12 months, on Form 4A with 2 months' notice. You can challenge a rise above the market rent at a tribunal.", "**No bidding wars.** The advert must show a price, and the landlord cannot accept more.", "**Pets.** You can ask to keep one, and the landlord must consider it and should explain a refusal.", "**No blanket bans** on people with children or people who receive benefits."] },
-        { p: "These rules do not cover council and housing association tenants or student halls in the same way." },
+      { id: "changes", look: "wide", icon: "calendar", title: "What changed for tenants in England?", blocks: [
+        { p: "The Renters' Rights Act has covered most private lets since 1 May 2026. Older assured shorthold tenancies became assured periodic tenancies automatically, so nobody had to sign a new agreement." },
+        { h: "Can your landlord do this?" },
+        { label: "Can your landlord do this?", ask: [
+          ["safe", "Evict you without a reason", "No", "Section 21 has gone. A landlord needs a legal reason, and usually has to give you 4 months' notice, though some reasons allow less. You can leave with 2 months' written notice."],
+          ["home", "Ask you to leave so they can sell", "Not at first", "A landlord cannot use selling or moving in as a reason during your first 12 months."],
+          ["pound", "Take more than the advertised rent", "No", "The advert must show a price, and the landlord cannot accept more than that, even if you offer it."],
+          ["pet", "Turn down your pet", "Only with care", "You can ask to keep one. The landlord must consider the request and should explain a refusal."],
+          ["people", "Refuse families or people on benefits", "No", "A landlord cannot rule out everyone with children or everyone who receives benefits."],
+        ] },
+        { p: "Council and housing association tenants, lodgers and people in student halls are covered by different rules, so check which kind of agreement you have." },
       ] },
-      { id: "cost", title: "What will you pay up front?", nav: "Up-front costs", blocks: [
-        { table: { head: ["Cost", "England", "Scotland"], rows: [["Deposit", "Up to 5 weeks' rent (6 weeks if the rent is £50,000 a year or more)", "Up to 2 months' rent"], ["Holding deposit", "Up to 1 week's rent", "Not allowed"], ["Rent in advance", "Up to 1 month, after signing", "Agreed in the tenancy"], ["Letting agent fees", "Banned, apart from a few listed charges", "Banned"]] } },
-        { p: "In England and Wales the deposit must go into a government-approved scheme, and in England the landlord has 30 days to do it. Ask which scheme holds yours. If it was never protected, a court can order the landlord to pay you compensation." },
+      { id: "cost", look: "wide", icon: "wallet", title: "What will you pay up front?", blocks: [
+        { p: "You pay this before you get the keys. Set the rent you have in mind to see how much to save." },
+        { tool: "rent" },
+        { table: { head: ["Cost", "England", "Scotland"], rows: [["Deposit", "Up to 5 weeks' rent, or 6 weeks if the rent is £50,000 a year or more", "Up to 2 months' rent"], ["Holding deposit", "Up to 1 week's rent", "Not allowed"], ["Rent in advance", "Up to 1 month, after signing", "Agreed in the tenancy"], ["Letting agent fees", "Banned, apart from a few listed charges", "Banned"]] } },
+        { p: "In England and Wales the deposit must go into a government-approved scheme, and the landlord has 30 days to do it. Ask which scheme holds yours. If it was never protected, a court can order the landlord to pay you compensation." },
       ] },
-      { id: "steps", title: "How do you rent safely?", nav: "Renting safely", blocks: [
-        { ol: ["Set a limit that includes council tax, energy, water, broadband and travel, not only rent.", "See the home in person, or have someone you trust see it. Never pay for a home nobody has viewed.", "Check who the landlord is. In Scotland, look them up on the public register. In England, ask the council whether the home needs a licence.", "Read the agreement and keep a copy. Ask for the gas safety record, electrical report and EPC.", "On day one, take dated photos of every room and send them to the agent by email. This is what protects your deposit."] },
-        { tip: "Report repairs in writing and keep the reply. If the landlord does nothing, contact the private renting team at your local council." },
+      { id: "steps", icon: "safe", title: "How do you rent safely?", blocks: [
+      { photo: "brickTerraces" },
+        { done: "done", tick: [
+          ["wallet", "Set a full budget", "Include council tax, energy, water, broadband and travel. Rent is only part of the cost of living somewhere."],
+          ["home", "See the home in person", "If you cannot go, send someone you trust. Never pay for a home nobody has viewed."],
+          ["people", "Check who the landlord is", "Scotland has a public landlord register. England's register opened on 15 December 2026 and is being phased in by region during 2027."],
+          ["energy", "Ask for the safety papers", "You should see the gas safety record, the electrical report and the EPC. Keep a copy of the agreement too."],
+          ["file", "Photograph everything on day one", "Take dated photos of each room and email them to the agent. They are your best evidence if there is a dispute over the deposit."],
+        ] },
       ] },
-      { id: "nations", title: "Are the rules different in Scotland, Wales and Northern Ireland?", nav: "Other nations", blocks: [
-        { ul: ["**Scotland:** private residential tenancies have no end date. You give 28 days' notice to leave, and the landlord must use one of the legal grounds.", "**Wales:** your agreement is called an occupation contract, and the landlord must give you a written statement of it.", "**Northern Ireland:** has its own tenancy law and deposit schemes. See [nidirect](https://www.nidirect.gov.uk/)."] },
+      { id: "increases", look: "dark", icon: "trend", title: "What can you do about a rent rise?", blocks: [
+        { numbers: [["Once a year", "is as often as the rent can rise in England"], ["12 months", "must pass before the first rise"], ["2 months", "is the least notice, and it has to be on Form 4A"]] },
+        { cols: [[
+        { h: "Check the form first" },
+        { p: "A text message or a word on the doorstep does not count as notice. Before you reply, compare the new figure with homes advertised nearby of the same size and condition." },
+        ], [
+        { h: "Then challenge it if it is too high" },
+        { p: "If it is above the market rent, you can challenge it at a tribunal before the increase starts. It often helps to write to the landlord first with three similar adverts attached." },
+        ]] },
+      ] },
+      { id: "repairs", icon: "check", title: "Who pays for repairs?", blocks: [
+        { p: "The landlord must keep the home safe and free from health hazards. Day-to-day care is yours." },
+        { panels: [["key", "The landlord", ["The structure of the building", "Heating and hot water", "Gas and electrics"]], ["home", "You", ["Looking after the home", "Changing light bulbs", "Repairing damage you cause"]]] },
+        { tip: "Report every problem in writing with a photo, and keep the reply. If nothing happens, contact the private renting team at your local council, which can inspect the home and order the landlord to act." },
+      ] },
+      { id: "nations", look: "wide", icon: "map", title: "How do the rules differ outside England?", blocks: [
+        { label: "Rules by nation", look: "top", tabs: [
+          ["map", "Scotland", [{ h: "Tenancies with no end date" }, { p: "You have a private residential tenancy, and the landlord must use one of the legal grounds to end it. Councils are now reporting on local rents, which could lead to rent control areas." }, { facts: [["Notice you give", "28 days"], ["Deposit limit", "2 months' rent"], ["Letting agent fees", "Banned"]] }]],
+          ["map", "Wales", [{ h: "An occupation contract" }, { p: "The landlord must give you a written statement of your contract, and a deposit goes into an approved scheme." }, { facts: [["Notice to you without a reason", "At least 6 months"], ["Notice of a rent rise", "2 months"], ["Deposit protected within", "30 days"]] }]],
+          ["map", "Northern Ireland", [{ h: "Rent can rise once a year at most" }, { p: "The landlord must also give you a Tenancy Information Notice, which sets out the main terms in writing." }, { facts: [["Notice of a rent rise", "3 months, in writing"], ["Deposit protected within", "28 days"], ["Rent rises", "Once a year"]] }]],
+        ] },
       ] },
     ],
     faqs: [
@@ -123,41 +164,79 @@ export const advisorPages = {
       { q: "How much notice do I give to leave a rented home?", a: "2 months in writing for an assured periodic tenancy in England, unless you and the landlord agree less. In Scotland it is 28 days." },
       { q: "How much deposit can a landlord ask for?", a: "In England up to 5 weeks' rent, or 6 weeks if the yearly rent is £50,000 or more. In Scotland up to 2 months' rent." },
       { q: "How often can my rent go up?", a: "Once a year in England, and not during the first 12 months. The landlord must use Form 4A and give at least 2 months' notice." },
+      { q: "Can a landlord refuse to let me keep a pet?", a: "In England the landlord has to consider your request and should give a reason for refusing. Put the request in writing and describe the animal." },
     ],
-    sources: [RRA, DEP, ["GOV.UK: private renting", "https://www.gov.uk/private-renting"], PRT, ["ONS: private rent and house prices, December 2026", "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/december2026"]],
-    related: [["Tenant rights in England", "Section 21, repairs and rent rises in depth.", "/blog/renting/tenant-rights-england"], ["Compare city rents", "Official rents by number of bedrooms.", "/top-uk-cities"]],
+    checked: "Tenancy rules come from GOV.UK, the Scottish and Welsh governments and nidirect. Average rent comes from the Office for National Statistics.",
+    related: [["Tenant rights in England", "Section 21, repairs and rent rises in depth.", "/blog/renting/tenant-rights-england"], ["Compare city rents", "Official rents and pay in eight cities.", "/top-uk-cities"], ["Income tax calculator", "Work out your pay after tax before you set a budget.", "/calculators/uk-income-tax"], ["Home Buying Advisor", "For renters who are starting to save for a deposit.", "/advisor/buying"]],
   },
   investing: {
     slug: "investing", title: "Property Investing Advisor", h1: ["Buy-to-let in the UK:", "do the sums first"],
-    metaTitle: "Buy-to-Let in the UK 2026: Yield, Tax and New Landlord Rules",
-    description: "UK buy-to-let in 2026: how to work out yield, the 5% and 8% extra purchase tax, mortgage interest relief, higher property tax rates from April 2027 and licensing.",
-    lead: "Judge a rental on what is left after tax, interest, repairs and empty weeks. Purchase tax is higher for an additional home, and tax on rent rises again in April 2027.",
-    stats: [["Extra tax to buy, England", "+5%", "on the whole price, and 8% in Scotland"], ["Tax on rent from April 2027", "24 / 44 / 49%", "England, Wales and Northern Ireland"], ["Mortgage interest relief", "20%", "as a tax credit, not a deduction"]],
+    metaTitle: "Buy-to-Let in the UK 2027: Yield, Tax and Landlord Rules",
+    description: "UK buy-to-let in 2027: work out a real yield, the extra purchase tax, mortgage interest relief, tax on rent from April 2027 and England's landlord register.",
+    lead: "Judge a rental on what is left after tax, interest, repairs and empty weeks. Purchase tax is higher for an extra home, and tax on rent is due to rise in April 2027.",
+    scene: "review",
+    photo: { src: "/images/home/property-review.webp", width: 900, height: 533, alt: "Two people reviewing a property listing on a laptop beside floor plans" },
+    stats: [["Extra tax to buy", "5% or 8%", "England and N. Ireland, or Scotland", "percent"], ["Tax on rent from April 2027", "24 / 44 / 49%", "outside Scotland, if passed", "calendar"], ["Landlord register", "£65 a year", "per home, England", "file"]],
     sections: [
-      { id: "yield", title: "How do you work out rental yield?", nav: "Yield", blocks: [
-        { p: "**Gross yield** is a year's rent divided by the price. **Net yield** takes off your running costs first, and is the number to use. Example: a £200,000 home let at £1,000 a month brings in £12,000, a 6% gross yield. Take off £3,500 for insurance, agent, repairs and an empty month, and the net yield is 4.25%, before mortgage interest and tax." },
-        { p: "Test your own numbers in the [property ROI calculator](/calculators/roi), and compare official prices and rents in our [city guides](/top-uk-cities)." },
+      { id: "yield", look: "wide", icon: "trend", title: "How do you work out rental yield?", blocks: [
+        { p: "**Gross yield** is a year's rent divided by the price. **Net yield** takes off your running costs first, and it is the one to use when you compare homes." },
+        { p: "The figures below start with a £200,000 home let at £1,000 a month. Change any of them to match a home you are looking at." },
+        { tool: "yield" },
+        { cols: [[
+        { table: { head: ["Our example", "Amount"], rows: [["Rent for a year", "£12,000"], ["Gross yield", "6%"], ["Insurance, agent, repairs and an empty month", "£3,500"], ["Left after costs", "£8,500"], ["**Net yield**", "**4.25%**"]] } },
+        ], [
+        { h: "The same home with a loan" },
+        { p: "Borrow £150,000 at 6% and the interest alone is £9,000 a year. A 6% yield sounds healthy, but this home would lose £500 before tax." },
+        { p: "For a longer forecast, use the [property ROI calculator](/calculators/roi), then compare official prices and rents in our [city guides](/top-uk-cities)." },
+        ]] },
       ] },
-      { id: "tax", title: "What tax does a landlord pay?", nav: "Tax", blocks: [
-        { table: { head: ["When", "Tax", "What to know"], rows: [["You buy", "SDLT, LBTT or LTT", "5% extra in England and Northern Ireland, 8% extra in Scotland, higher rates in Wales"], ["You let", "Income Tax on profit", "The first £1,000 of rent a year is tax free if you do not claim expenses"], ["You sell", "Capital Gains Tax", "18% or 24% after a £3,000 allowance, reported within 60 days"]] } },
-        { p: "Individual landlords cannot deduct mortgage interest from rent. You get a tax reduction worth 20% of the interest, so a higher-rate taxpayer can owe tax even when there is little cash left." },
-        { tip: "From 6 April 2027 rent in England, Wales and Northern Ireland will have its own tax rates: 24% basic, 44% higher and 49% additional. They follow the Budgets of 2025 and 2026 and depend on the Finance Bill becoming law. Use them if you are planning for the long term." },
+      { id: "tax", look: "wide", icon: "percent", title: "What tax does a landlord pay?", blocks: [
+        { p: "There are three points at which you pay, and each has its own tax." },
+        { label: "Tax at each stage", look: "top", tabs: [
+          ["key", "When you buy", [{ h: "SDLT, LBTT or LTT" }, { p: "An extra home costs more to buy everywhere in the UK. Wales has separate higher rates." }, { facts: [["England and N. Ireland", "5% extra"], ["Scotland", "8% extra"], ["On our £200,000 example", "£11,500 in England"]] }, { p: "A person buying that home as their only one would pay £1,500." }]],
+          ["wallet", "While you let", [{ h: "Income Tax on your profit" }, { p: "The first £1,000 of rent a year is tax free if you do not claim expenses." }, { p: "**Why a loss can still be taxed.** Individual landlords cannot deduct mortgage interest from rent. They get a tax reduction worth 20% instead. In our example, a higher-rate taxpayer is charged 40% of £8,500, which is £3,400, and gets £1,700 back. They owe £1,700 on a home that lost £500." }]],
+          ["deal", "When you sell", [{ h: "Capital Gains Tax" }, { p: "You pay on the gain, after the yearly allowance. The rate depends on your income." }, { facts: [["Rates", "18% or 24%"], ["Yearly allowance", "£3,000"], ["Report and pay within", "60 days"]] }]],
+        ] },
+        { warn: "From 6 April 2027 rent in England, Wales and Northern Ireland is due to have its own rates of 24%, 44% and 49%. They still depend on the Finance Bill becoming law, so use them for planning and check again in spring." },
       ] },
-      { id: "rules", title: "Which rules must landlords follow?", nav: "Landlord rules", blocks: [
-        { ul: ["**Tenancies in England are rolling.** You need a legal ground to end one, and you can raise the rent only once a year.", "**Licensing.** Large shared homes need a licence everywhere in England. Many councils also license smaller shared homes or ordinary lets in chosen areas. Our [city guides](/top-uk-cities) list schemes in Leeds, Nottingham, Bristol and more.", "**Safety.** A yearly gas check, an electrical report at least every five years, smoke alarms on every floor, and carbon monoxide alarms where needed.", "**Energy.** A rented home in England and Wales normally needs an EPC of E or better. The government has confirmed that rented homes must reach the equivalent of EPC C from 1 October 2030, so budget for upgrades. See the [official decision](https://www.gov.uk/government/consultations/improving-the-energy-performance-of-privately-rented-homes-2025-update).", "**Deposits** must be protected in an approved scheme.", "**Scotland** requires landlord registration before you let."] },
+      { id: "rules", look: "dark", icon: "rules", title: "Which rules must landlords follow?", blocks: [
+        { p: "Seven rules cover most lets. Your council can tell you about any local ones." },
+        { label: "Landlord rules", look: "side", tabs: [
+          ["calendar", "Rolling tenancies", [{ h: "Tenancies no longer end by themselves" }, { p: "In England you need a legal ground to end one, and you can raise the rent only once a year." }]],
+          ["file", "Registration", [{ h: "Put yourself and each home on the register" }, { p: "England's landlord register opened on 15 December 2026. Deadlines run region by region until 14 November 2027, and the fine for not registering can reach £7,000." }]],
+          ["rules", "Licensing", [{ h: "Ask the council before you let" }, { p: "Large shared homes need a licence everywhere in England. Many councils also license smaller shared homes, or ordinary lets in chosen areas." }]],
+          ["safe", "Safety", [{ h: "Gas, electrics and smoke alarms" }, { p: "You need a yearly gas check, an electrical report at least every five years, and smoke alarms on every floor." }]],
+          ["energy", "Energy", [{ h: "An E today, with C planned for 2030" }, { p: "A rented home in England and Wales normally needs an EPC of E or better. The standard is set to rise to the equivalent of C from 1 October 2030." }]],
+          ["bank", "Deposits", [{ h: "Protect every deposit" }, { p: "You must protect each deposit in an approved scheme." }]],
+          ["map", "Scotland", [{ h: "Register before you let" }, { p: "Scotland has its own landlord registration, which you must complete before you let." }]],
+        ] },
       ] },
-      { id: "checks", title: "What should you check before you buy?", nav: "Before you buy", blocks: [
-        { ol: ["Real rents for similar homes nearby, not the seller's estimate.", "Whether the street is in a licensing area, and what the licence costs.", "The lease, service charge and any ban on letting, if it is a flat.", "Your payment if the mortgage rate rises by two points.", "A reserve for repairs and at least one empty month a year.", "Advice from an accountant on owning it yourself or through a company. The best answer depends on your own tax position."] },
+      { id: "running", icon: "wallet", title: "Which costs do new landlords miss?", blocks: [
+        { photo: "newHomes" },
+        { ul: ["Service charges and ground rent on a flat, which can rise every year.", "Council tax and bills while the home is empty.", "The licence fee, where the council runs a scheme.", "Energy upgrades to reach the 2030 standard.", "An accountant, and the time it takes to deal with repairs."] },
+        { tip: "Keep at least one month's rent and the price of a new boiler in a separate account. One bad month should not force you to borrow." },
+      ] },
+      { id: "checks", icon: "check", title: "What should you check before you buy?", blocks: [
+      { photo: "apartments" },
+        { done: "checked", tick: [
+          ["trend", "Real rents nearby", "Use similar homes, not the seller's estimate."],
+          ["rules", "Council licensing", "Find out if the street is in a licensing area, and what the licence costs."],
+          ["file", "The lease, if it is a flat", "Read the service charge and look for any ban on letting."],
+          ["percent", "A higher mortgage rate", "Work out the payment if the rate rises by two points."],
+          ["deal", "How you would sell", "Ask how easily it would sell, and what you would owe if you did."],
+          ["people", "Who should own it", "You or a company? Ask an accountant, because the answer depends on your own tax position."],
+        ] },
       ] },
     ],
     faqs: [
       { q: "How much extra stamp duty do you pay on a buy-to-let?", a: "In England and Northern Ireland, 5% on top of the normal rates. In Scotland the Additional Dwelling Supplement is 8% of the price. Wales has separate higher rates." },
       { q: "Can landlords deduct mortgage interest?", a: "Individual landlords cannot deduct it from rent. They get a basic-rate tax reduction worth 20% of the finance cost. Companies are treated differently." },
       { q: "What is changing for landlord tax in April 2027?", a: "Property income is due to be taxed at 24%, 44% and 49% in England, Wales and Northern Ireland, in place of 20%, 40% and 45%." },
+      { q: "Do I have to register as a landlord in England?", a: "Yes. The register opened on 15 December 2026 and each region has its own deadline, the last being 14 November 2027. It normally costs £65 a year for each home." },
       { q: "What is a good rental yield in the UK?", a: "There is no single right number. Compare net yield with your mortgage rate and with other places you could put the money, and allow for repairs and empty weeks." },
     ],
-    sources: [SDLT, ["Revenue Scotland: Additional Dwelling Supplement", "https://revenue.scot/taxes/land-buildings-transaction-tax/additional-dwelling-supplement-ads"], ["GOV.UK: Budget 2026 document", "https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html"], ["GOV.UK: tax relief for residential landlords", "https://www.gov.uk/guidance/changes-to-tax-relief-for-residential-landlords-how-its-worked-out-including-case-studies"], CGT, RRA],
-    related: [["Buy-to-let basics", "Deposits, rental cover tests and first steps.", "/blog/property-investing/buy-to-let-basics"], ["UK property market outlook", "Prices, rates and what to watch.", "/blog/property-market/uk-property-market-outlook-2026"]],
+    checked: "Tax and landlord duties come from GOV.UK. Registration dates and the fee come from the National Residential Landlords Association.",
+    related: [["Buy-to-let basics", "Deposits, rental cover tests and first steps.", "/blog/property-investing/buy-to-let-basics"], ["Property ROI calculator", "Test the rent and the costs on a real home.", "/calculators/roi"], ["UK property market outlook", "Prices, rates and what to watch.", "/blog/property-market/uk-property-market-outlook-2026"], ["Tenant rights in England", "The same rules from the tenant's side.", "/blog/renting/tenant-rights-england"]],
   },
 };
 

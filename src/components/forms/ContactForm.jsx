@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Send, CheckCircle } from "lucide-react";
 import { createSiteApi } from "@/lib/api";
 
@@ -16,6 +17,7 @@ export default function ContactForm() {
     phone: "",
     subject: "",
     message: "",
+    website: "", // stays empty: people never see it, spam programs fill it in
   });
 
   function handleChange(e) {
@@ -36,7 +38,7 @@ export default function ContactForm() {
       });
       setSubmitted(true);
     } catch (err) {
-      setError(err.message || "Something went wrong. Please try again.");
+      setError(err.name === "TimeoutError" ? "This is taking too long. Check your connection and try again." : err.message || "Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -44,7 +46,7 @@ export default function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="card flex flex-col items-center py-12 text-center">
+      <div role="status" className="card flex flex-col items-center py-12 text-center">
         <CheckCircle className="mb-4 h-12 w-12 text-primary" />
         <h3 className="mb-2 text-xl font-semibold text-heading">
           Thank you for your message
@@ -57,9 +59,9 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="card space-y-5">
+    <form onSubmit={handleSubmit} className="card relative space-y-5 overflow-hidden">
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -71,6 +73,9 @@ export default function ContactForm() {
           <input
             id="name"
             name="name"
+            autoComplete="name"
+            minLength={2}
+            maxLength={80}
             type="text"
             required
             className="input-field"
@@ -86,6 +91,7 @@ export default function ContactForm() {
           <input
             id="email"
             name="email"
+            autoComplete="email"
             type="email"
             required
             className="input-field"
@@ -99,11 +105,12 @@ export default function ContactForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="phone" className="label-field">
-            Phone Number
+            Phone Number (optional)
           </label>
           <input
             id="phone"
             name="phone"
+            autoComplete="tel"
             type="tel"
             className="input-field"
             placeholder="+44 7700 900000"
@@ -140,6 +147,7 @@ export default function ContactForm() {
         <textarea
           id="message"
           name="message"
+          maxLength={3500}
           required
           rows={5}
           className="input-field resize-none"
@@ -148,6 +156,15 @@ export default function ContactForm() {
           onChange={handleChange}
         />
       </div>
+
+      <div className="absolute -left-[9999px]" aria-hidden="true">
+        <label htmlFor="website">Leave this empty</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={handleChange} />
+      </div>
+
+      <p className="text-sm leading-6">
+        We use these details to answer you. Read how we look after them in our <Link href="/privacy-policy" className="font-medium text-primary underline">privacy policy</Link>.
+      </p>
 
       <button type="submit" className="btn-primary gap-2" disabled={loading}>
         <Send className="h-4 w-4" />

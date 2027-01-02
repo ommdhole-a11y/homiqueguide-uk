@@ -1,39 +1,39 @@
 import { notFound } from "next/navigation";
 import { JsonLd, breadcrumbLd, guideLd, pageMeta } from "@/lib/seo";
 import { GuideBody, GuideHero } from "@/components/guide/Guide";
+import BlogSection from "@/components/blog/BlogSection";
 import FaqWithGuide from "@/components/faq/FaqWithGuide";
-import { ADVISOR_UPDATED, ADVISOR_UPDATED_LABEL, advisorPages } from "@/data/advisor";
+import { ADVISOR_UPDATED, advisorPages } from "@/data/advisor";
 
+// /advisor/buying has its own page file, because it holds two tools.
 export const dynamicParams = false;
-export const generateStaticParams = () => Object.keys(advisorPages).filter((k) => k !== "index").map((slug) => ({ slug }));
+export const revalidate = 60;
+export const generateStaticParams = () => Object.keys(advisorPages).filter((k) => k !== "buying").map((slug) => ({ slug }));
+
+const READ = {
+  selling: { title: "Guides for home sellers", lead: "Pricing, paperwork and moving day in more detail.", topics: ["home-selling", "moving-house", "property-market"], news: ["market", "policy"] },
+  renting: { title: "Guides for tenants", lead: "Your rights, and what each city costs to live in.", topics: ["renting", "cost-of-living", "city-guides"], news: ["rentals", "policy"] },
+  investing: { title: "Guides for landlords and investors", lead: "Costs, tax and the state of the market.", topics: ["property-investing", "property-market", "property-laws-taxes"], news: ["rentals", "rates"] },
+};
 
 export async function generateMetadata({ params: paramsPromise }) {
   const params = await paramsPromise;
   const page = advisorPages[params.slug];
-  return pageMeta(`/advisor/${params.slug}`, { title: page.metaTitle, description: page.description });
+  return pageMeta(`/advisor/${params.slug}`, { title: page.metaTitle, description: page.description, image: page.photo.src });
 }
 
 export default async function AdvisorDetailPage({ params: paramsPromise }) {
   const params = await paramsPromise;
   const page = advisorPages[params.slug];
-  if (!page || params.slug === "index") notFound();
+  if (!page) notFound();
   const path = `/advisor/${params.slug}`;
-  const others = Object.entries(advisorPages).filter(([slug]) => slug !== "index" && slug !== params.slug).map(([slug, p]) => [p.title, p.lead, `/advisor/${slug}`]);
 
   return (
     <>
-      <JsonLd data={[breadcrumbLd([["Advisor", "/advisor"], [page.title, path]]), guideLd({ path, title: page.metaTitle, description: page.description, updated: ADVISOR_UPDATED, sources: page.sources })]} />
-      <GuideHero
-        crumbs={[["Advisor", "/advisor"], [page.title, path]]}
-        eyebrow={page.title}
-        title={page.h1[0]}
-        accent={page.h1[1]}
-        lead={page.lead}
-        stats={page.stats}
-        ctas={[["Start reading", `#${page.sections[0].id}`], ["Open calculators", "/calculators"]]}
-        updated={ADVISOR_UPDATED_LABEL}
-      />
-      <GuideBody sections={page.sections} sources={page.sources} related={[...page.related, ...others.slice(0, 2)]} />
+      <JsonLd data={[breadcrumbLd([["Advisor", "/advisor"], [page.title, path]]), guideLd({ path, title: page.metaTitle, description: page.description, updated: ADVISOR_UPDATED })]} />
+      <GuideHero crumbs={[["Advisor", "/advisor"], [page.title, path]]} title={page.h1.join(" ")} lead={page.lead} stats={page.stats} scene={page.scene} />
+      <GuideBody sections={page.sections} related={page.related} checked={page.checked} />
+      <BlogSection {...READ[params.slug]} />
       <FaqWithGuide faqs={page.faqs} />
     </>
   );

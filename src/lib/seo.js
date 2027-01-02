@@ -122,8 +122,8 @@ export function articleLd(post, { path, section }) {
   };
 }
 
-// City and advisor guides: when they were checked, and the official sources used.
-export function guideLd({ path, title, description, updated, place, sources = [] }) {
+// City and advisor guides: when they were checked.
+export function guideLd({ path, title, description, updated, place }) {
   return {
     "@type": "Article",
     "@id": `${absUrl(path)}#guide`,
@@ -135,7 +135,6 @@ export function guideLd({ path, title, description, updated, place, sources = []
     publisher: { "@id": `${MAIN_SITE}/#organization` },
     inLanguage: LANG,
     ...(place ? { about: { "@type": "City", name: place } } : {}),
-    ...(sources.length ? { citation: sources.map(([name, url]) => ({ "@type": "CreativeWork", name, url })) } : {}),
   };
 }
 

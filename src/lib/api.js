@@ -52,6 +52,7 @@ export function createSiteApi(region) {
         method: "POST",
         body: JSON.stringify(data),
         cache: "no-store",
+        signal: AbortSignal.timeout(20000),
       }),
   };
 }

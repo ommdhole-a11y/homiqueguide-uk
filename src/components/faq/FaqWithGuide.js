@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { JsonLd, faqLd } from "@/lib/seo";
+import LiveLoops from "@/components/ui/LiveLoops";
 import Link from "next/link";
 import { ChevronDown, MessageCircleQuestion, Phone } from "lucide-react";
 
@@ -15,7 +16,8 @@ export default function FaqWithGuide({ faqs = [], intro, children, className = "
   if (!faqs.length) return null;
 
   return (
-    <section className={`relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20 ${className}`}>
+    <section data-loops className={`relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20 ${className}`}>
+      <LiveLoops />
       {/* FAQPage schema from the same list shown below */}
       <JsonLd data={faqLd(faqs)} />
       <div className="absolute -left-32 top-10 -z-10 h-80 w-80 rounded-full bg-primary/10 blur-3xl" />
@@ -68,7 +70,7 @@ export default function FaqWithGuide({ faqs = [], intro, children, className = "
                       aria-controls={`faq-a-${i}`}
                       className="flex w-full items-center gap-4 px-5 py-4 text-left sm:px-6"
                     >
-                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold transition ${isOpen ? "bg-gradient-to-br from-primary to-secondary text-white shadow-md shadow-primary/30" : "bg-slate-100 text-muted"}`}>
+                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold transition ${isOpen ? "bg-gradient-to-br from-primary to-secondary text-white shadow-md shadow-primary/30" : "bg-slate-100 text-body"}`}>
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <h3 className={`flex-1 text-sm font-bold leading-6 sm:text-base ${isOpen ? "text-primary" : "text-heading"}`}>{f.q}</h3>
@@ -103,6 +105,7 @@ export default function FaqWithGuide({ faqs = [], intro, children, className = "
         .faq-lock { transform-origin: 120px 88px; animation: faqTilt 4s ease-in-out infinite reverse; }
         .faq-twinkle { transform-box: fill-box; transform-origin: center; animation: faqTwinkle 2.2s ease-in-out infinite; }
         .faq-float { animation: floaty 6s ease-in-out infinite; }
+        [data-loops]:not([data-live]) :is(.faq-dots i, .faq-sway, .faq-tilt, .faq-lock, .faq-blink, .faq-twinkle, .faq-float) { animation: none; }
         @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
         @keyframes faqPop { from { opacity: 0; transform: translateY(10px) scale(.8); } to { opacity: 1; transform: none; } }
         @keyframes faqDot { 0%,100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-4px); opacity: 1; } }

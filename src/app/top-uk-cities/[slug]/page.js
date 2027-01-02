@@ -1,15 +1,24 @@
 import { notFound } from "next/navigation";
 import { JsonLd, breadcrumbLd, guideLd, pageMeta } from "@/lib/seo";
 import { GuideBody, GuideHero } from "@/components/guide/Guide";
+import BlogSection from "@/components/blog/BlogSection";
 import FaqWithGuide from "@/components/faq/FaqWithGuide";
 import { ukCities, getCityBySlug } from "@/data/cities";
 import { citySeo } from "@/lib/siteContent";
-import { cityFaqs, citySections, citySources, cityStatsCards, UPDATED, UPDATED_LABEL } from "@/data/cityGuide";
+import { cityGuide, cityStatsCards, UPDATED } from "@/data/cityGuide";
 
 export const dynamicParams = false;
+export const revalidate = 60;
 export const generateStaticParams = () => ukCities.map(({ slug }) => ({ slug }));
 
-const titleOf = (city) => `${city.name} House Prices, Rents and Areas (2026)`;
+const titleOf = (city) => `${city.name} House Prices, Rents and Areas (2027)`;
+
+// Cities a reader would compare this one with, and the guides that suit it.
+const NEAR = { london: ["bristol", "manchester"], manchester: ["leeds", "nottingham"], leeds: ["manchester", "newcastle"], newcastle: ["leeds", "edinburgh"], nottingham: ["leeds", "manchester"], glasgow: ["edinburgh", "newcastle"], edinburgh: ["glasgow", "newcastle"], bristol: ["london", "nottingham"] };
+const READ = {
+  london: ["property-laws-taxes", "cost-of-living", "mortgages"], manchester: ["cost-of-living", "property-investing", "renting"], leeds: ["home-buying", "renting", "mortgages"], newcastle: ["home-buying", "property-market", "mortgages"],
+  nottingham: ["renting", "property-investing", "home-buying"], glasgow: ["property-laws-taxes", "city-guides", "home-buying"], edinburgh: ["city-guides", "property-laws-taxes", "moving-house"], bristol: ["home-buying", "renting", "property-market"],
+};
 
 export async function generateMetadata({ params: paramsPromise }) {
   const params = await paramsPromise;
@@ -24,33 +33,29 @@ export default async function CityDetailPage({ params: paramsPromise }) {
   if (!city) notFound();
   const seo = await citySeo(city.name);
   const path = `/top-uk-cities/${city.slug}`;
-  const sources = citySources(city);
-  const i = ukCities.indexOf(city);
-  const others = [1, 2, 3].map((n) => ukCities[(i + n) % ukCities.length]);
+  const guide = cityGuide(city);
 
   return (
     <>
-      <JsonLd data={[breadcrumbLd([["Top UK Cities", "/top-uk-cities"], [city.name, path]]), guideLd({ path, title: titleOf(city), description: city.description, updated: UPDATED, place: city.full || city.name, sources })]} />
+      <JsonLd data={[breadcrumbLd([["Top UK Cities", "/top-uk-cities"], [city.name, path]]), guideLd({ path, title: titleOf(city), description: city.description, updated: UPDATED, place: city.full || city.name })]} />
       <GuideHero
         crumbs={[["Top UK Cities", "/top-uk-cities"], [city.name, path]]}
-        eyebrow={city.region}
-        title={city.name}
-        accent="property guide"
-        lead={seo.lead || `${city.summary} See what homes cost, what tenants pay and which local rules to check.`}
+        title={`${city.name} property guide`}
+        lead={seo.lead || guide.lead}
         stats={cityStatsCards(city)}
-        statsNote="Sources: ONS, HM Land Registry and Nomis. House prices are provisional."
-        ctas={[["See house prices", "#prices"], ["Work out a mortgage", "/calculators/mortgage"]]}
-        updated={UPDATED_LABEL}
+        scene={city.slug}
       />
       <GuideBody
-        sections={citySections(city)}
-        sources={sources}
+        sections={guide.sections}
+        checked="House prices and rents come from the Office for National Statistics and HM Land Registry, pay from Nomis, and local rules from the council."
         related={[
-          ...others.map((c) => [`${c.name} property guide`, c.summary, `/top-uk-cities/${c.slug}`]),
-          ["Stamp duty guide", "Rates and worked examples for England, Scotland and Wales.", "/blog/property-laws-taxes/stamp-duty-guide-2026"],
+          ...NEAR[city.slug].map((slug) => getCityBySlug(slug)).map((c) => [`${c.name} property guide`, c.summary, `/top-uk-cities/${c.slug}`]),
+          ["Home Buying Advisor", "The steps from a budget to the keys, with a tax calculator.", "/advisor/buying"],
+          ["Renting Advisor", "Deposits, notice and rent rises in each nation.", "/advisor/renting"],
         ]}
       />
-      <FaqWithGuide faqs={cityFaqs(city)} />
+      <BlogSection title={`Helpful reading for ${city.name}`} lead="Guides and news picked for the questions this city raises." topics={READ[city.slug]} news={["market", "rentals"]} />
+      <FaqWithGuide faqs={guide.faqs} />
     </>
   );
 }

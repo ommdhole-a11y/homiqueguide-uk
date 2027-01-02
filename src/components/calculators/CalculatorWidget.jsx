@@ -9,14 +9,14 @@ import {
 } from "@/lib/utils";
 
 function IncomeTaxCalculator() {
-  const [income, setIncome] = useState("");
+  const [income, setIncome] = useState(45000);
   const result = useMemo(() => calculateUkIncomeTax(income), [income]);
 
   return (
     <div className="space-y-6">
       <div>
         <label htmlFor="income" className="label-field">
-          Annual Gross Income
+          Yearly pay before tax (£)
         </label>
         <input
           id="income"
@@ -30,9 +30,9 @@ function IncomeTaxCalculator() {
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
         <ResultCard label="Income Tax" value={formatCurrency(result.tax)} />
-        <ResultCard label="Net Income" value={formatCurrency(result.net)} highlight />
+        <ResultCard label="Pay after Income Tax" value={formatCurrency(result.net)} highlight />
         <ResultCard
-          label="Effective Rate"
+          label="Share of pay"
           value={`${result.effectiveRate}%`}
         />
       </div>
@@ -45,8 +45,8 @@ function IncomeTaxCalculator() {
 }
 
 function MortgageCalculator() {
-  const [loanAmount, setLoanAmount] = useState("");
-  const [interestRate, setInterestRate] = useState(4.5);
+  const [loanAmount, setLoanAmount] = useState(200000);
+  const [interestRate, setInterestRate] = useState(6);
   const [termYears, setTermYears] = useState(25);
   const result = useMemo(
     () => calculateMortgage({ loanAmount, interestRate, termYears }),
@@ -58,7 +58,7 @@ function MortgageCalculator() {
       <div className="grid gap-5 sm:grid-cols-3">
         <div>
           <label htmlFor="loan" className="label-field">
-            Loan Amount
+            Loan amount (£)
           </label>
           <input
             id="loan"
@@ -72,7 +72,7 @@ function MortgageCalculator() {
         </div>
         <div>
           <label htmlFor="rate" className="label-field">
-            Interest Rate (%)
+            Interest rate (%)
           </label>
           <input
             id="rate"
@@ -87,7 +87,7 @@ function MortgageCalculator() {
         </div>
         <div>
           <label htmlFor="term" className="label-field">
-            Term (Years)
+            Term (years)
           </label>
           <input
             id="term"
@@ -102,16 +102,16 @@ function MortgageCalculator() {
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
         <ResultCard
-          label="Monthly Payment"
+          label="Monthly payment"
           value={formatCurrency(result.monthlyPayment)}
           highlight
         />
         <ResultCard
-          label="Total Interest"
+          label="Total interest"
           value={formatCurrency(result.totalInterest)}
         />
         <ResultCard
-          label="Total Repaid"
+          label="Total repaid"
           value={formatCurrency(result.totalPaid)}
         />
       </div>
@@ -120,9 +120,9 @@ function MortgageCalculator() {
 }
 
 function RoiCalculator() {
-  const [purchasePrice, setPurchasePrice] = useState("");
-  const [monthlyRent, setMonthlyRent] = useState("");
-  const [annualExpenses, setAnnualExpenses] = useState("");
+  const [purchasePrice, setPurchasePrice] = useState(180000);
+  const [monthlyRent, setMonthlyRent] = useState(950);
+  const [annualExpenses, setAnnualExpenses] = useState(2700);
   const result = useMemo(
     () => calculateRoi({ purchasePrice, monthlyRent, annualExpenses }),
     [purchasePrice, monthlyRent, annualExpenses]
@@ -133,7 +133,7 @@ function RoiCalculator() {
       <div className="grid gap-5 sm:grid-cols-3">
         <div>
           <label htmlFor="price" className="label-field">
-            Purchase Price
+            Purchase price (£)
           </label>
           <input
             id="price"
@@ -147,7 +147,7 @@ function RoiCalculator() {
         </div>
         <div>
           <label htmlFor="rent" className="label-field">
-            Monthly Rent
+            Rent a month (£)
           </label>
           <input
             id="rent"
@@ -161,7 +161,7 @@ function RoiCalculator() {
         </div>
         <div>
           <label htmlFor="expenses" className="label-field">
-            Annual Expenses
+            Running costs a year (£)
           </label>
           <input
             id="expenses"
@@ -175,15 +175,15 @@ function RoiCalculator() {
         </div>
       </div>
       <div className="grid gap-4 sm:grid-cols-4">
-        <ResultCard label="Annual Rent" value={formatCurrency(result.annualRent)} />
-        <ResultCard label="Net Income" value={formatCurrency(result.netIncome)} />
+        <ResultCard label="Rent for a year" value={formatCurrency(result.annualRent)} />
+        <ResultCard label="Income after costs" value={formatCurrency(result.netIncome)} />
         <ResultCard
-          label="ROI"
+          label="Net yield (ROI)"
           value={`${result.roi}%`}
           highlight
         />
         <ResultCard
-          label="Monthly Cash Flow"
+          label="Monthly cash flow"
           value={formatCurrency(result.monthlyCashFlow)}
         />
       </div>
@@ -194,18 +194,12 @@ function RoiCalculator() {
 function ResultCard({ label, value, highlight = false }) {
   return (
     <div
-      className={`rounded-lg p-4 ${
-        highlight ? "bg-primary-light" : "bg-slate-50"
-      }`}
+      className={`gd-calc-sum ${highlight ? "is-main" : ""}`}
     >
-      <p className="text-xs font-medium uppercase tracking-wider text-muted">
+      <p>
         {label}
       </p>
-      <p
-        className={`mt-1 text-xl font-semibold ${
-          highlight ? "text-primary" : "text-heading"
-        }`}
-      >
+      <p aria-live="polite">
         {value}
       </p>
     </div>

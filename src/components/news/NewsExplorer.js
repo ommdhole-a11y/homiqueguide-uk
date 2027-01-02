@@ -76,7 +76,7 @@ export default function NewsExplorer({ lead, stories, sidebar }) {
             <div className="mb-6 flex items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-primary">{current ? "Topic" : "Timeline"}</p>
-                <h2 id="news-stream" className="font-[family-name:var(--font-fraunces)] text-3xl font-bold text-heading">
+                <h2 id="news-stream" className="font-[family-name:var(--font-display)] text-3xl font-bold text-heading">
                   {current ? current.name : "Latest news"}
                 </h2>
                 {current && <p className="mt-1 text-sm text-body">{current.blurb}</p>}

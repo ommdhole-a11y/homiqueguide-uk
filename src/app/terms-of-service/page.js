@@ -1,6 +1,7 @@
-import { withSeo } from "@/lib/seo";
-import Link from "next/link";
-import PageHero from "@/components/ui/PageHero";
+import { withSeo, JsonLd, breadcrumbLd } from "@/lib/seo";
+import { GuideBody, GuideHero } from "@/components/guide/Guide";
+
+export const revalidate = 60;
 
 export const metadata = withSeo("/terms-of-service", {
   title: "Terms of Service",
@@ -86,50 +87,15 @@ const sections = [
   },
 ];
 
+const ICONS = ["rules","people","alert","check","file","map","scale","law","safe","receipt","pin"];
+const body = sections.map(({ title, content }, i) => ({ id: title.toLowerCase().replace(/[^a-z]+/g, "-").replace(/(^-|-$)/g, ""), icon: ICONS[i], title, blocks: content.map((p) => ({ p })) }));
+
 export default function TermsOfServicePage() {
   return (
     <>
-      <PageHero
-        subtitle="Legal"
-        title="Terms of Service"
-        description="Please read these terms carefully before using HomiqueGuide UK."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Terms of Service", href: "/terms-of-service" },
-        ]}
-      />
-
-      <section className="container-site py-16 lg:py-20">
-        <div className="mx-auto max-w-3xl">
-          <p className="mb-10 text-sm text-muted">Last updated: 26 July 2026</p>
-
-          <div className="space-y-10">
-            {sections.map((section) => (
-              <div key={section.title}>
-                <h2 className="mb-4 font-display text-xl font-bold text-heading">
-                  {section.title}
-                </h2>
-                <div className="space-y-3 text-body leading-relaxed">
-                  {section.content.map((paragraph) => (
-                    <p key={paragraph.slice(0, 48)}>{paragraph}</p>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <p className="mt-12 text-body leading-relaxed">
-            See also our{" "}
-            <Link
-              href="/privacy-policy"
-              className="font-medium text-primary hover:underline"
-            >
-              Privacy Policy
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
+      <JsonLd data={breadcrumbLd([["Terms of Service", "/terms-of-service"]])} />
+      <GuideHero crumbs={[["Terms of Service", "/terms-of-service"]]} title="Terms of Service" lead="The rules for using our property guides, tools and website. Last updated on 26 July 2026." scene="townhouses" slim />
+      <GuideBody sections={body} related={[["Privacy Policy", "How we collect, use and protect personal data.", "/privacy-policy"], ["Contact Us", "Ask a question about this page.", "/contact-us"]]} />
     </>
   );
 }

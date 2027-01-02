@@ -1,9 +1,12 @@
+import Photo from "@/components/ui/Photo";
+import { uploadSet } from "@/lib/photos";
 import Link from "next/link";
 import {
   ArrowRight, BookOpen, Calculator, ChevronRight, Clock, Compass, House, KeyRound, Landmark,
   LineChart, Map, MapPin, Scale, Search, Tag, TrendingUp, Truck, Wallet,
 } from "lucide-react";
 import { blogSite } from "@/data/blogSite";
+import { SCENES, TOPIC_SCENES } from "@/data/scenes";
 
 // Shared blog pieces for the UK and US sites. Pages pass in the posts (see
 // lib/blog.js); cities, calculators and advisor pages come from data/blogSite.js.
@@ -30,21 +33,18 @@ export const readTime = (p) =>
   p.readTime || `${Math.max(1, Math.round(String(p.content || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 200))} min read`;
 
 // Cover for a post: its photo when it has one, otherwise a branded panel.
-export function PostCover({ post, big = false }) {
+export function PostCover({ post, big = false, wide = big }) {
   if (post.image) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src={post.image} alt={big ? post.imageAlt || "" : ""} width={1600} height={900} loading={big ? "eager" : "lazy"} decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+      <Photo src={post.image} srcSet={uploadSet(post.image)} sizes={wide ? "(min-width: 1024px) 820px, 100vw" : "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"} alt={big ? post.imageAlt || "" : ""} width={1600} height={900} loading={big ? "eager" : "lazy"} decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
     );
   }
-  const s = style(post.category);
-  const Icon = s.icon;
+  const { icon: Icon } = style(post.category);
+  const s = SCENES[TOPIC_SCENES[post.category] || "pastel"];
   return (
-    <div className={`relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br ${s.bg} ${big ? "p-8" : "p-5"} text-white`}>
-      <span className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 transition duration-500 group-hover:scale-125" />
-      <span className="absolute -bottom-12 right-12 h-28 w-28 rounded-full bg-white/10" />
-      <Icon className={`relative opacity-90 transition duration-500 group-hover:scale-110 ${big ? "h-14 w-14" : "h-8 w-8"}`} />
-      <span className="relative text-xs font-bold uppercase tracking-[0.18em] text-white/85">{categoryName(post.category)}</span>
+    <div className="relative h-full w-full overflow-hidden">
+      <Photo src={s.src} srcSet={s.srcSet} sizes={wide ? "(min-width: 1024px) 820px, 100vw" : "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"} alt="" width={1600} height={900} loading={big ? "eager" : "lazy"} decoding="async" style={{ objectPosition: s.pos }} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+      <span className="absolute left-4 top-4 flex h-11 w-11 items-center justify-center rounded-xl bg-white text-primary shadow-lg"><Icon className="h-5 w-5" aria-hidden="true" /></span>
     </div>
   );
 }
@@ -74,7 +74,7 @@ export function FeaturedPost({ post }) {
     <Link href={postUrl(post)} className="group grid overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-[0_24px_60px_-24px_rgba(30,27,75,0.3)] transition duration-300 hover:-translate-y-1 md:grid-cols-2">
       <div className="aspect-video overflow-hidden md:aspect-auto md:min-h-[300px]"><PostCover post={post} big /></div>
       <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
-        <span className="w-fit rounded-full bg-amber-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-600">Latest guide</span>
+        <span className="w-fit rounded-full bg-amber-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">Latest guide</span>
         <h2 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-heading transition group-hover:text-primary sm:text-3xl">{post.title}</h2>
         <p className="mt-3 text-sm leading-7 text-body sm:text-base">{post.excerpt}</p>
         <p className="mt-5 flex items-center gap-3 text-xs text-muted">
@@ -91,7 +91,7 @@ export function FeaturedPost({ post }) {
 
 // Dark header with a centred title, a search box that filters the guide list
 // (/blog?q=...#guides) and topic links underneath.
-export function BlogSearchHero({ crumbs = [], title, subtitle, active = "", posts }) {
+export function BlogSearchHero({ crumbs = [], title, subtitle, active = "", posts, scene }) {
   const used = blogSite.categories.filter((c) => posts.some((p) => p.category === c.slug));
   const pill = (on) =>
     `shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold transition ${on ? "bg-primary text-white shadow-md shadow-primary/30" : "bg-white text-heading shadow-sm ring-1 ring-slate-200 hover:text-primary hover:ring-primary/40"}`;
@@ -102,9 +102,16 @@ export function BlogSearchHero({ crumbs = [], title, subtitle, active = "", post
         <div className="absolute -left-24 top-0 -z-10 h-80 w-80 rounded-full bg-primary/40 blur-3xl" />
         <div className="absolute -right-24 -top-16 -z-10 h-96 w-96 rounded-full bg-secondary/40 blur-3xl" />
         <div className="absolute inset-0 -z-10 opacity-[0.08] [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:44px_44px]" />
+        {scene ? (
+          <>
+            <Photo src={SCENES[scene].src} srcSet={SCENES[scene].srcSet} sizes="100vw" alt="" width={1600} height={900} fetchPriority="high" style={{ objectPosition: SCENES[scene].pos }} className="blog-hero-photo absolute inset-0 -z-10 h-full w-full object-cover" />
+            <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(20,18,58,.9),rgba(20,18,58,.72)_60%,rgba(20,18,58,.5))]" />
+          </>
+        ) : (
         <svg aria-hidden="true" viewBox="0 0 1200 160" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 -z-10 h-28 w-full text-white/10 sm:h-36">
           <path fill="currentColor" d="M0 160V96h60V64h40v32h30V40h50v56h40V72h36v24h44V28h56v68h30V56h46v40h40V84h50V36h40v60h34V60h44v36h52V20h60v76h36V68h44v28h40V48h50v48h36V76h40v20h50V40h46v56h44V64h40v32h34V88h46v72z" />
         </svg>
+        )}
         <div className="mx-auto max-w-6xl">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-center gap-1 text-xs text-white/70">
             <Link href="/" className="hover:text-white">Home</Link>
@@ -141,72 +148,21 @@ export function BlogSearchHero({ crumbs = [], title, subtitle, active = "", post
   );
 }
 
-// Sidebar on article pages: advisor, cities, calculators and popular guides.
-export function BlogSidebar({ current, posts }) {
-  const guides = posts.filter((p) => p.slug !== current?.slug).slice(0, 4);
+// Sidebar on article pages: the guide, tool and city pages
+// that belong to the same topic.
+export function BlogSidebar({ topic }) {
   return (
-    <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-secondary to-indigo-900 p-6 text-white shadow-xl shadow-primary/20">
-        <span className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/10" />
-        <span className="relative inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider"><Compass className="h-3.5 w-3.5" /> Free guidance</span>
-        <p className="relative mt-4 text-xl font-extrabold leading-snug">Not sure what to do next?</p>
-        <p className="relative mt-2 text-sm leading-6 text-white/85">Step-by-step advice for buying, selling, renting or investing in {blogSite.country} property.</p>
-        <ul className="relative mt-4 space-y-2">
-          {blogSite.advisor.map((a) => (
-            <li key={a.href}>
-              <Link href={a.href} className="flex items-center justify-between rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold transition hover:bg-white hover:text-primary">
-                {a.title} <ArrowRight className="h-4 w-4" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm">
-        <div className="flex items-center justify-between">
-          <p className="text-sm font-extrabold uppercase tracking-wider text-heading">Explore cities</p>
-          <Link href={blogSite.citiesHref} className="text-xs font-bold text-primary hover:underline">All cities</Link>
-        </div>
-        <ul className="mt-4 grid gap-2">
-          {blogSite.cities.slice(0, 5).map((c) => (
-            <li key={c.href}>
-              <Link href={c.href} className="group flex items-center gap-2 rounded-xl border border-slate-100 p-2.5 transition hover:border-primary/30 hover:bg-primary-light/40">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-secondary text-white"><MapPin className="h-4 w-4" /></span>
-                <span className="min-w-0">
-                  <span className="block truncate text-sm font-bold text-heading group-hover:text-primary">{c.name}</span>
-                  <span className="block truncate text-xs text-muted">{c.sub}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm">
-        <p className="text-sm font-extrabold uppercase tracking-wider text-heading">Free calculators</p>
-        <ul className="mt-4 space-y-2">
-          {blogSite.calculators.map((c) => (
-            <li key={c.href}>
-              <Link href={c.href} className="group flex items-center gap-3 rounded-xl p-2 transition hover:bg-slate-50">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-light text-primary"><Calculator className="h-4 w-4" /></span>
-                <span className="text-sm font-semibold text-heading group-hover:text-primary">{c.title}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {guides.length > 0 && (
-        <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm">
-          <p className="text-sm font-extrabold uppercase tracking-wider text-heading">Popular guides</p>
-          <ul className="mt-3 divide-y divide-slate-100">
-            {guides.map((p) => (
-              <li key={p.slug}>
-                <Link href={postUrl(p)} className="block py-3 text-sm font-semibold leading-snug text-heading hover:text-primary">{p.title}</Link>
-              </li>
-            ))}
+    <aside className="blog-side">
+      {topic && (
+        <nav aria-label="Related guides and tools">
+          <p>Related guides and tools</p>
+          <ul>
+            {topic.links.map(([name, href]) => {
+              const Icon = href.startsWith("/calculators") ? Calculator : href.startsWith("/top-uk-cities") ? MapPin : Compass;
+              return <li key={href}><Link href={href}><span><Icon aria-hidden="true" /></span>{name}<ArrowRight aria-hidden="true" /></Link></li>;
+            })}
           </ul>
-        </div>
+        </nav>
       )}
     </aside>
   );
@@ -265,7 +221,3 @@ export function BlogResources() {
     </section>
   );
 }
-
-// Typography for article HTML (these sites have no typography plugin).
-export const ARTICLE_CLASS =
-  "text-[17px] leading-8 text-body [&_a]:font-semibold [&_a]:text-primary [&_a]:underline [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:text-heading [&_h3]:mb-2 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-heading [&_li]:mt-2 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_p:first-child]:mt-0 [&_p:first-child]:text-lg [&_p:first-child]:text-heading [&_p]:mt-5 [&_strong]:text-heading [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_table]:mt-6 [&_table]:block [&_table]:w-full [&_table]:overflow-x-auto [&_table]:rounded-2xl [&_table]:border [&_table]:border-slate-200 [&_table]:text-left [&_table]:text-[15px] [&_th]:bg-slate-50 [&_th]:px-4 [&_th]:py-3 [&_th]:font-bold [&_th]:text-heading [&_td]:border-t [&_td]:border-slate-200 [&_td]:px-4 [&_td]:py-3";

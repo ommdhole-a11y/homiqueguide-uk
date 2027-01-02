@@ -217,3 +217,9 @@
     overflow-x: auto;
   }
 }
+
+/* Photo header */
+.news-hero-photo { object-position: 78% 25%; }
+.news-hero-shade { background: linear-gradient(rgb(20 18 58 / .8), rgb(20 18 58 / .86)); }
+@media (min-width: 900px) { .news-hero-shade { background: linear-gradient(90deg, rgb(20 18 58 / .95) 15%, rgb(20 18 58 / .78) 42%, rgb(20 18 58 / .15) 75%, transparent); } }
+@media (max-width: 899px) { .news-hero-photo { height: 18rem; } .news-hero-shade { background: linear-gradient(transparent 3rem, rgb(20 18 58 / .75) 13rem, #14123a 17.5rem); } .news-hero > .relative { padding-top: 11.5rem; } .news-hero { background: #14123a; } }

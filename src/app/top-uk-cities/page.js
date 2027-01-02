@@ -1,17 +1,50 @@
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { withSeo, JsonLd, breadcrumbLd, itemListLd } from "@/lib/seo";
-import { GuideHero } from "@/components/guide/Guide";
-import { ukCities } from "@/data/cities";
-import { UK_AVERAGE, UPDATED_LABEL } from "@/data/cityGuide";
+import { GuideBody, GuideHero, Scene } from "@/components/guide/Guide";
+import BlogSection from "@/components/blog/BlogSection";
+import { ukCities, getCityBySlug } from "@/data/cities";
+import { UK_AVERAGE } from "@/data/cityGuide";
 import { formatCurrency } from "@/lib/utils";
 import FaqWithGuide from "@/components/faq/FaqWithGuide";
 import { indexFaqs } from "@/data/pageFaqs";
+import "@/components/guide/pages.css";
+
+export const revalidate = 60;
 
 export const metadata = withSeo("/top-uk-cities", {
-  title: "UK City House Prices and Rents Compared (2026)",
+  title: "UK City House Prices and Rents Compared (2027)",
   description: "Compare average house prices, private rents, yearly price change and pay in London, Manchester, Leeds, Newcastle, Nottingham, Glasgow, Edinburgh and Bristol.",
 });
+
+const times = (c) => c.stats.price / c.stats.pay;
+const change = (n) => (Math.abs(n) < 0.05 ? "0.0%" : `${n > 0 ? "+" : "−"}${Math.abs(n).toFixed(1)}%`);
+const link = (c) => `[${c.name}](/top-uk-cities/${c.slug})`;
+const byPay = [...ukCities].sort((a, b) => times(a) - times(b));
+const near = (slug) => link(getCityBySlug(slug));
+
+const sections = [
+  { id: "compare", icon: "list", title: "How do the eight cities compare?", blocks: [
+    { table: { head: ["City", "Average price", "In a year", "Rent a month"], rows: ukCities.map((c) => [link(c), formatCurrency(c.stats.price), change(c.stats.change), `${formatCurrency(c.stats.rent)}${c.rentArea ? "*" : ""}`]), note: "Prices are for October 2026 and provisional. Rents are for November 2026. * Scottish rents cover a wider area: Greater Glasgow and Lothian." } },
+  ] },
+  { id: "afford", icon: "scale", title: "Where does local pay go furthest?", blocks: [
+    { p: "A cheap home is only affordable if local jobs pay enough to buy it. Dividing the average price by typical full-time pay gives a fairer comparison than price alone." },
+    { bars: byPay.map((c) => [c.name, times(c), `${times(c).toFixed(1)} years of pay`]), note: "Median full-time pay for people who live in each area, 2026." },
+    { p: `${near("nottingham")} shows why this matters. It has the lowest average price of the eight, yet ${near("glasgow")} and ${near("newcastle")} are easier to buy in on local wages.` },
+  ] },
+  { id: "choose", icon: "map", title: "Which city might suit you?", blocks: [
+    { places: [
+      ["Buying on one income", `Flats in ${near("newcastle")}, ${near("leeds")} and ${near("nottingham")} are within reach of a typical local salary.`],
+      ["Renting", `Of the English cities, ${near("leeds")} takes the smallest share of local pay in rent. In ${near("london")} and ${near("bristol")} it is more than half before tax.`],
+      ["Room to negotiate", `Prices fell in ${near("london")} over the year and stood almost still in ${near("bristol")} and ${near("manchester")}.`],
+      ["A different legal system", `${near("edinburgh")} and ${near("glasgow")} follow Scottish law, with a survey provided by the seller.`],
+    ] },
+  ] },
+  { id: "averages", icon: "alert", title: "What can an average not tell you?", blocks: [
+    { p: "It mixes flats with detached houses, and the best streets with the worst. It also stops at the council boundary, which may not be where people think the city ends. Use it to build a shortlist, and then look at sold prices on the roads you like." },
+    { ol: ["Pick two or three cities from the table.", "Open each guide for prices by type of home, rents by size and local rules.", "Test a real price in the [mortgage calculator](/calculators/mortgage).", "Spend a weekday there before you decide."] },
+  ] },
+];
 
 export default function TopUkCitiesPage() {
   return (
@@ -19,44 +52,25 @@ export default function TopUkCitiesPage() {
       <JsonLd data={[breadcrumbLd([["Top UK Cities", "/top-uk-cities"]]), itemListLd(ukCities.map((c) => [`${c.name} property guide`, `/top-uk-cities/${c.slug}`]))]} />
       <GuideHero
         crumbs={[["Top UK Cities", "/top-uk-cities"]]}
-        eyebrow="City guides"
-        title="Compare UK cities"
-        accent="with official figures"
-        lead="House prices, rents and local pay for eight cities, all from government statistics, so you can see where your money goes furthest."
-        stats={[["Average UK house price, October 2026", formatCurrency(UK_AVERAGE.price), `up ${UK_AVERAGE.change}% in a year`], ["Average UK rent", `${formatCurrency(UK_AVERAGE.rent)}/month`, "November 2026"], ["Cities compared", String(ukCities.length), "England and Scotland"]]}
-        ctas={[["Compare all cities", "#compare"], ["Work out a mortgage", "/calculators/mortgage"]]}
-        updated={UPDATED_LABEL}
+        title="Compare UK cities with official figures"
+        lead="House prices, rents and local pay for eight cities, so you can see where your money goes furthest."
+        stats={[["Average UK house price", formatCurrency(UK_AVERAGE.price), `October 2026, up ${UK_AVERAGE.change}% in a year`, "home"], ["Average UK rent", `${formatCurrency(UK_AVERAGE.rent)} a month`, "November 2026", "key"], ["Easiest on local pay", byPay[0].name, `${times(byPay[0]).toFixed(1)} years of pay`, "wallet"]]}
+        scene="pastel"
       />
-      <section id="compare" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 lg:py-16">
-        <h2 className="text-2xl font-bold tracking-tight text-heading sm:text-3xl">Prices, rents and pay side by side</h2>
-        <div className="mt-6 overflow-x-auto rounded-2xl ring-1 ring-slate-200">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 text-heading"><tr>{["City", "Average price", "Change in a year", "Rent a month", "Price compared with pay"].map((h) => <th key={h} scope="col" className="whitespace-nowrap px-4 py-3 font-semibold">{h}</th>)}</tr></thead>
-            <tbody>
-              {ukCities.map((c) => (
-                <tr key={c.slug} className="border-t border-slate-100 text-body">
-                  <th scope="row" className="px-4 py-3 font-semibold"><Link href={`/top-uk-cities/${c.slug}`} className="text-primary hover:underline">{c.name}</Link></th>
-                  <td className="px-4 py-3">{formatCurrency(c.stats.price)}</td>
-                  <td className="px-4 py-3">{c.stats.change > 0 ? "+" : "−"}{Math.abs(c.stats.change).toFixed(1)}%</td>
-                  <td className="px-4 py-3">{formatCurrency(c.stats.rent)}{c.rentArea ? "*" : ""}</td>
-                  <td className="px-4 py-3">{(c.stats.price / c.stats.pay).toFixed(1)} times</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-3 text-xs leading-5 text-muted">Prices: UK House Price Index, October 2026, provisional. Rents: ONS, November 2026. Pay: median full-time, 2026. * Scottish rents cover a wider area, Greater Glasgow and Lothian.</p>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="pg-cities container-site">
+        <h2>Choose a city</h2>
+        <nav aria-label="City guides">
           {ukCities.map((c) => (
-            <Link key={c.slug} href={`/top-uk-cities/${c.slug}`} className="group rounded-2xl bg-white p-6 ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 hover:ring-primary/40">
-              <MapPin className="h-6 w-6 text-primary" />
-              <h3 className="mt-4 text-lg font-bold text-heading group-hover:text-primary">{c.name}</h3>
-              <p className="mt-1 text-sm leading-6 text-body">{c.summary}</p>
-              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Open guide <ArrowRight className="h-4 w-4" /></span>
+            <Link key={c.slug} href={`/top-uk-cities/${c.slug}`}>
+              <Scene name={c.slug} sizes="(min-width: 1000px) 300px, (min-width: 600px) 50vw, 100vw" decorative />
+              <span className="pg-city-go"><ArrowUpRight aria-hidden="true" /></span>
+              <span className="pg-city-text"><strong>{c.name}</strong><span><b>{formatCurrency(c.stats.price)}</b> average price</span><span><b>{change(c.stats.change)}</b> in a year</span></span>
             </Link>
           ))}
-        </div>
+        </nav>
       </section>
+      <GuideBody sections={sections} checked="House prices and rents come from the Office for National Statistics and HM Land Registry, and pay from Nomis." related={[["Home Buying Advisor", "What to do once you have chosen a place.", "/advisor/buying"], ["Renting Advisor", "Know your rights before you sign.", "/advisor/renting"], ["Property ROI calculator", "Compare rental returns by city.", "/calculators/roi"]]} />
+      <BlogSection title="Explore city life and costs" lead="Neighbourhoods, budgets and the latest market reports." topics={["city-guides", "cost-of-living", "property-market"]} news={["market", "development"]} />
       <FaqWithGuide faqs={indexFaqs.cities()} />
     </>
   );

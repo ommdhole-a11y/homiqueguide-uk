@@ -1,3 +1,4 @@
+import { SCENES, TOPIC_SCENES } from "@/data/scenes";
 import { blogSite } from "@/data/blogSite";
 import { getPosts } from "@/lib/blog";
 
@@ -33,7 +34,7 @@ export const NEWS = {
 export async function explainerCards() {
   return NEWS.explainers.map((e) => {
     const p = blogSite.posts.find((x) => `/blog/${x.category}/${x.slug}` === e.href);
-    return { ...e, image: `/news/${e.topic}.svg`, excerpt: p?.excerpt || "" };
+    return { ...e, image: SCENES[TOPIC_SCENES[e.href.split("/")[2]] || "pastel"].src.replace("1600", "800"), excerpt: p?.excerpt || "" };
   });
 }
 
@@ -68,8 +69,8 @@ export const NEWS_CATEGORIES = [
 export const newsCategory = (slug) => NEWS_CATEGORIES.find((c) => c.slug === slug) || NEWS_CATEGORIES[0];
 
 async function load(path) {
-  const res = await fetch(`${API_BASE}/public/${NEWS.region}${path}`, { next: { revalidate: 60 } });
-  if (!res.ok) throw new Error(`News API ${res.status}`);
+  const res = await fetch(`${API_BASE}/public/${NEWS.region}${path}`, { next: { revalidate: 60 }, signal: AbortSignal.timeout(8000) });
+  if (!res.ok) throw Object.assign(new Error(`News API ${res.status}`), { status: res.status });
   return (await res.json()).data;
 }
 
@@ -83,11 +84,14 @@ export async function getNewsList() {
   }
 }
 
+// One story, or null when there is none. Any other failure throws, so a real
+// story is never reported as "not found" while the API is down.
 export async function getNewsStory(slug) {
   try {
     return (await load(`/news/${encodeURIComponent(slug)}`)) || null;
-  } catch {
-    return null;
+  } catch (e) {
+    if (e.status === 404) return null;
+    throw e;
   }
 }
 

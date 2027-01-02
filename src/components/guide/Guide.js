@@ -1,159 +1,224 @@
-// Shared layout for the city and advisor guides: a clear answer and key numbers
-// first, then sections with a table of contents, then the official sources.
+// One reading layout for every guide: advisor guides, cities and calculators.
+// A short answer and key numbers first, then full-width sections.
 // Text may contain **bold** and [links](/path).
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, ChevronRight, ExternalLink, Info } from "lucide-react";
+import {
+  ArrowRight, BadgeCheck, Banknote, Bus, CalendarClock, Calculator, Check, ChevronRight, CircleAlert, CircleCheck, CircleX,
+  ClipboardCheck, Coins, FileText, Gavel, Handshake, House, KeyRound, Landmark, Layers, HandCoins, Lightbulb, ListChecks, Lock, LockOpen, MapPin, MapPinned,
+  PawPrint, Percent, PiggyBank, PoundSterling, ReceiptText, Ruler, Scale, ScrollText, ShieldCheck, Store, TrendingUp, TriangleAlert, Truck, UsersRound, Wallet, Zap,
+} from "lucide-react";
+import { SCENES, linkScenes } from "@/data/scenes";
+import Photo from "@/components/ui/Photo";
+import Tabs from "@/components/advisor/Tabs";
+import CostList from "@/components/advisor/CostList";
+import { RentTool, SaleTool, SurveyPick, YieldTool } from "@/components/advisor/Tools";
+import "./guide.css";
+import "@/components/advisor/tools.css";
+
+const ICONS = {
+  alert: TriangleAlert, bank: Landmark, banknote: Banknote, bus: Bus, calculator: Calculator, calendar: CalendarClock, check: ClipboardCheck, coins: Coins,
+  deal: Handshake, file: FileText, home: House, key: KeyRound, law: Gavel, layers: Layers, list: ListChecks, map: MapPinned, people: UsersRound, percent: Percent,
+  pet: PawPrint, pin: MapPin, pound: PoundSterling, receipt: ReceiptText, rules: ScrollText, ruler: Ruler, safe: ShieldCheck, save: PiggyBank, scale: Scale, shop: Store,
+  trend: TrendingUp, truck: Truck, energy: Zap, offer: HandCoins, wallet: Wallet,
+};
+const TOOLS = { rent: RentTool, sale: SaleTool, survey: SurveyPick, yield: YieldTool };
+const Icon = ({ name }) => { const I = ICONS[name] || FileText; return <I aria-hidden="true" />; };
 
 function Rich({ text }) {
   return String(text).split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
-    if (part.startsWith("**")) return <strong key={i} className="font-semibold text-heading">{part.slice(2, -2)}</strong>;
+    if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
     const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-    if (!m) return part;
-    const cls = "font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary";
-    return m[2].startsWith("/")
-      ? <Link key={i} href={m[2]} className={cls}>{m[1]}</Link>
-      : <a key={i} href={m[2]} className={cls} target="_blank" rel="noopener noreferrer">{m[1]}</a>;
+    return m ? <Link key={i} href={m[2]}>{m[1]}</Link> : part;
   });
 }
 
-export function GuideHero({ crumbs, eyebrow, title, accent, lead, stats = [], statsNote, ctas = [], updated }) {
+// One of the supplied photos, cropped to its frame.
+export function Scene({ name, sizes = "100vw", first = false, decorative = false, className }) {
+  const s = SCENES[name];
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-primary-light/70 via-white to-white">
-      <div aria-hidden="true" className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-secondary/10 blur-3xl" />
-      <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6 lg:pb-16">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-muted">
-          <Link href="/" className="hover:text-primary">Home</Link>
+    <Photo className={className} src={s.src} srcSet={s.srcSet} sizes={s.srcSet ? sizes : undefined} alt={decorative ? "" : s.alt} width="1600" height="900" style={{ objectPosition: s.pos }} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} decoding="async" />
+  );
+}
+
+// scene: a photo behind the whole header, with the numbers on a panel below it.
+// slim: a shorter header, for the legal pages.
+// stats: [[label, value, note, icon]].
+export function GuideHero({ crumbs, title, lead, stats = [], statsNote, ctas = [], scene, slim }) {
+  return (
+    <header className={`gd-hero ${stats.length ? "" : "no-stats"} ${slim ? "is-slim" : ""}`}>
+      <div className="gd-scene"><Scene name={scene} first /></div>
+      <div className="container-site">
+        <nav aria-label="Breadcrumb" className="gd-crumbs">
+          <Link href="/">Home</Link>
           {crumbs.map(([name, path], i) => (
-            <span key={path} className="flex items-center gap-1">
-              <ChevronRight className="h-3.5 w-3.5" />
-              {i === crumbs.length - 1 ? <span aria-current="page" className="font-medium text-heading">{name}</span> : <Link href={path} className="hover:text-primary">{name}</Link>}
-            </span>
+            <span key={path}><ChevronRight aria-hidden="true" />{i === crumbs.length - 1 ? <span aria-current="page">{name}</span> : <Link href={path}>{name}</Link>}</span>
           ))}
         </nav>
-        <div className={`mt-8 grid items-center gap-10 ${stats.length ? "lg:grid-cols-[1.1fr_1fr]" : ""}`}>
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-primary">{eyebrow}</p>
-            <h1 className="mt-3 text-4xl font-bold leading-[1.08] tracking-tight text-heading sm:text-5xl lg:text-[3.4rem]">
-              {title} <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">{accent}</span>
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-body"><Rich text={lead} /></p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              {ctas.map(([label, href], i) => (
-                <Link key={href} href={href} className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition hover:-translate-y-0.5 ${i ? "bg-white text-heading ring-1 ring-slate-200 hover:ring-primary/40" : "bg-primary text-white shadow-lg shadow-primary/25 hover:bg-primary-hover"}`}>
-                  {label} {!i && <ArrowRight className="h-4 w-4" />}
-                </Link>
-              ))}
-            </div>
-            {updated && <p className="mt-6 flex items-center gap-2 text-sm text-muted"><CalendarCheck className="h-4 w-4 text-primary" /> Checked against official sources on {updated}</p>}
+        <h1>{title}</h1>
+        <p className="gd-lead"><Rich text={lead} /></p>
+        {ctas.length > 0 && (
+          <div className="gd-ctas">
+            {ctas.map(([label, href], i) => <Link key={href} href={href} className={`gd-btn ${i ? "gd-btn-line" : ""}`}>{label} <ArrowRight aria-hidden="true" /></Link>)}
           </div>
-          {stats.length > 0 && (
-            <div className="min-w-0 rounded-3xl bg-white p-5 shadow-2xl shadow-primary/10 ring-1 ring-primary/10 sm:p-7">
-              <dl className="grid grid-cols-2 gap-3">
-                {stats.map(([label, value, note], i) => (
-                  <div key={label} className={`rounded-2xl p-4 ${i === 0 ? "col-span-2 bg-gradient-to-br from-primary to-secondary text-white" : "bg-slate-50"}`}>
-                    <dt className={`text-xs font-medium ${i ? "text-muted" : "text-white/80"}`}>{label}</dt>
-                    <dd className={`mt-1 font-bold tracking-tight ${i ? "text-xl text-heading" : "text-4xl"}`}>{value}</dd>
-                    {note && <dd className={`mt-1 text-xs leading-5 ${i ? "text-muted" : "text-white/85"}`}>{note}</dd>}
-                  </div>
-                ))}
-              </dl>
-              {statsNote && <p className="mt-4 text-xs leading-5 text-muted"><Rich text={statsNote} /></p>}
-            </div>
-          )}
-        </div>
+        )}
+        {stats.length > 0 && (
+          <dl className="gd-stats" style={{ "--n": stats.length }}>
+            {stats.map(([label, value, note, icon]) => (
+              <div key={label}><dt><span className="gd-icon"><Icon name={icon} /></span>{label}</dt><dd><b>{value}</b>{note}</dd></div>
+            ))}
+          </dl>
+        )}
+        {statsNote && <p className="gd-stats-note">{statsNote}</p>}
       </div>
-    </section>
+    </header>
   );
 }
 
 function Block({ b }) {
-  if (b.p) return <p className="leading-8 text-body"><Rich text={b.p} /></p>;
-  if (b.h) return <h3 className="pt-2 text-lg font-semibold text-heading">{b.h}</h3>;
-  if (b.ul) return (
-    <ul className="space-y-3">
-      {b.ul.map((t) => <li key={t} className="flex gap-3 leading-7 text-body"><span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-primary" /><span><Rich text={t} /></span></li>)}
-    </ul>
-  );
-  if (b.ol) return (
-    <ol className="space-y-4">
-      {b.ol.map((t, i) => <li key={t} className="flex gap-4 leading-7 text-body"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-light text-sm font-bold text-primary">{i + 1}</span><span><Rich text={t} /></span></li>)}
-    </ol>
-  );
-  if (b.tip) return <div className="flex gap-3 rounded-2xl bg-primary-light p-5 leading-7 text-heading"><Info className="mt-1 h-5 w-5 shrink-0 text-primary" /><p><Rich text={b.tip} /></p></div>;
-  if (b.table) return (
-    <div>
-      <div className="overflow-x-auto rounded-2xl ring-1 ring-slate-200">
-        <table className="w-full text-left text-sm">
-          <thead className="bg-slate-50 text-heading"><tr>{b.table.head.map((h) => <th key={h} scope="col" className="px-4 py-3 font-semibold">{h}</th>)}</tr></thead>
-          <tbody>{b.table.rows.map((r) => <tr key={r.join()} className="border-t border-slate-100">{r.map((c, i) => i ? <td key={i} className="px-4 py-3 text-body"><Rich text={c} /></td> : <th key={i} scope="row" className="px-4 py-3 font-medium text-heading"><Rich text={c} /></th>)}</tr>)}</tbody>
-        </table>
-      </div>
-      {b.table.note && <p className="mt-2 text-xs leading-5 text-muted"><Rich text={b.table.note} /></p>}
-    </div>
-  );
+  if (b.p) return <p><Rich text={b.p} /></p>;
+  if (b.h) return <h3>{b.h}</h3>;
+  if (b.ul) return <ul className="gd-ticks">{b.ul.map((t) => <li key={t}><Check aria-hidden="true" /><span><Rich text={t} /></span></li>)}</ul>;
+  if (b.ol) return <ol className="gd-steps">{b.ol.map((t, i) => <li key={t}><span aria-hidden="true">{i + 1}</span><div><Rich text={t} /></div></li>)}</ol>;
+  // steps: [[title, text]].
+  if (b.steps) return <ol className="gd-steps">{b.steps.map(([title, text], i) => <li key={title}><span aria-hidden="true">{i + 1}</span><div><h3>{title}</h3><p><Rich text={text} /></p></div></li>)}</ol>;
+  if (b.tip) return <div className="gd-tip"><Lightbulb aria-hidden="true" /><p><Rich text={b.tip} /></p></div>;
+  if (b.warn) return <div className="gd-tip gd-warn"><CircleAlert aria-hidden="true" /><p><Rich text={b.warn} /></p></div>;
+  if (b.table) return <Table {...b.table} />;
   if (b.bars) {
     const max = Math.max(...b.bars.map((x) => x[1]));
     return (
       <div>
-        <dl className="space-y-3">
-          {b.bars.map(([label, n, shown]) => (
-            <div key={label}>
-              <div className="flex justify-between gap-4 text-sm"><dt className="font-medium text-heading">{label}</dt><dd className="font-semibold text-heading">{shown}</dd></div>
-              <div aria-hidden="true" className="mt-1.5 h-3 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-gradient-to-r from-primary to-secondary" style={{ width: `${Math.round((n / max) * 100)}%` }} /></div>
-            </div>
-          ))}
+        <dl className="gd-bars">
+          {b.bars.map(([label, n, shown]) => <div key={label}><dt>{label}</dt><dd>{shown}</dd><i aria-hidden="true"><i style={{ width: `${Math.round((n / max) * 100)}%` }} /></i></div>)}
         </dl>
-        {b.note && <p className="mt-3 text-xs leading-5 text-muted"><Rich text={b.note} /></p>}
+        {b.note && <p className="gd-note"><Rich text={b.note} /></p>}
       </div>
     );
   }
-  if (b.cards) return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      {b.cards.map(([t, d, href]) => {
-        const inner = <><p className="font-semibold text-heading">{t}</p><p className="mt-1.5 text-sm leading-6 text-body"><Rich text={d} /></p></>;
-        const cls = "block rounded-2xl bg-white p-5 ring-1 ring-slate-200";
-        return href ? <Link key={t} href={href} className={`${cls} transition hover:-translate-y-0.5 hover:shadow-lg hover:ring-primary/40`}>{inner}</Link> : <div key={t} className={cls}>{inner}</div>;
-      })}
+  // places: [[name, text]], a plain list with pins.
+  if (b.places) return <dl className="gd-places">{b.places.map(([t, d]) => <div key={t}><MapPin aria-hidden="true" /><dt>{t}</dt><dd><Rich text={d} /></dd></div>)}</dl>;
+  // split: two lists side by side, [[title, [items], note]].
+  if (b.split) return <div className="gd-split">{b.split.map(([t, list, note]) => <div key={t}><h3>{t}</h3><ul className="gd-ticks">{list.map((x) => <li key={x}><Check aria-hidden="true" /><span><Rich text={x} /></span></li>)}</ul>{note && <p>{note}</p>}</div>)}</div>;
+  // fixes: [[mistake, what to do]].
+  if (b.fixes) return <ul className="gd-fixes">{b.fixes.map(([bad, good]) => <li key={bad}><h3><CircleX aria-hidden="true" />{bad}</h3><p><CircleCheck aria-hidden="true" /><span><Rich text={good} /></span></p></li>)}</ul>;
+  // person: a cut-out beside a short note. ({ photo } is placed by GuideBody.)
+  if (b.person) return (
+    <div className="gd-person">
+      <div><h3>{b.person.title}</h3><p><Rich text={b.person.text} /></p></div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={b.person.src} alt={b.person.alt} width={b.person.width} height={b.person.height} loading="lazy" decoding="async" />
     </div>
   );
-  return null;
+  // numbers: [[figure, what it means]].
+  if (b.numbers) return <dl className="gd-numbers">{b.numbers.map(([n, t]) => <div key={n}><dt>{n}</dt><dd><Rich text={t} /></dd></div>)}</dl>;
+  // panels: lists set against each other.
+  if (b.panels) return <div className="gd-panels">{b.panels.map(([icon, t, list, note]) => <div key={t}><h3><span className="gd-icon"><Icon name={icon} /></span>{t}</h3><ul className="gd-ticks">{list.map((x) => <li key={x}><Check aria-hidden="true" /><span><Rich text={x} /></span></li>)}</ul>{note && <p>{note}</p>}</div>)}</div>;
+  // guided: steps opened one at a time. steps: [[icon, title, text, have ready]]. bind: first step that commits both sides.
+  if (b.guided) {
+    const { steps, bind, free, bound, look, label } = b.guided;
+    return <Tabs label={label} look={look} items={steps.map(([icon, name, text, ready], i) => {
+      const locked = i + 1 >= bind;
+      return { name, bound: locked, panel: <>
+        <span className="gd-icon"><Icon name={icon} /></span>
+        <p className="ad-state">{locked ? <Lock aria-hidden="true" /> : <LockOpen aria-hidden="true" />}{locked ? bound : free}</p>
+        <h3>{name}</h3><p><Rich text={text} /></p>
+        {ready && <p className="ad-ready"><b>Have ready:</b> {ready}</p>}
+      </> };
+    })} />;
+  }
+  // tabs: [[icon, name, blocks]], look: "top" or "side". ask: [[icon, question, verdict, text]].
+  if (b.tabs) return <Tabs label={b.label} look={b.look} items={b.tabs.map(([icon, name, blocks]) => ({ name, icon: <Icon name={icon} />, panel: <>{b.look === "side" && <span className="gd-icon"><Icon name={icon} /></span>}{blocks.map((x, i) => <Block key={i} b={x} />)}</> }))} />;
+  if (b.ask) return <Tabs label={b.label} look="ask" items={b.ask.map(([icon, name, verdict, text]) => ({ name, icon: <Icon name={icon} />, panel: <><h3 className="sr-only">{name}</h3><p className="ad-verdict">{verdict}</p><p><Rich text={text} /></p></> }))} />;
+  if (b.facts) return <dl className="ad-facts">{b.facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>;
+  // tick: a checklist, [[icon, name, text]].
+  if (b.tick) return <CostList items={b.tick.map(([icon, name, text]) => [name, name, text, <Icon key={name} name={icon} />])} done={b.done} grid={b.grid} />;
+  if (b.tool) { const Tool = TOOLS[b.tool]; return <Tool />; }
+  // cols: two columns of blocks.
+  if (b.cols) return <div className="gd-cols">{b.cols.map((col, i) => <div key={i} className="gd-text">{col.map((x, j) => <Block key={j} b={x} />)}</div>)}</div>;
+  return b.node || null;
 }
 
-export function GuideBody({ sections, sources = [], related = [] }) {
-  const all = [...sections, ...(sources.length ? [{ id: "sources", title: "Official sources", sources }] : [])];
+// Columns of figures line up on the right. A table of short cells stays a table on
+// phones; one with longer text turns into a block for each row.
+const isFigure = (c) => /^[+\-\u2212\u2013]?£?\d[\d,.]*(%|\*)*$/.test(String(c).replace(/\*\*/g, "").trim());
+
+function Table({ head, rows, note }) {
+  const figures = head.map((_, i) => i > 0 && rows.every((r) => isFigure(r[i])));
+  const fits = head.length === 2 || head.length <= 4 && rows.every((r) => r.every((c, i) => (i ? figures[i] : String(c).length <= 26)));
+  const cls = (i) => (figures[i] ? "is-figure" : undefined);
   return (
-    <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-14 lg:py-16">
-      <aside>
-        <nav aria-label="On this page" className="rounded-2xl bg-slate-50 p-5 lg:sticky lg:top-24">
-          <p className="text-sm font-semibold text-heading">On this page</p>
-          <ul className="mt-3 space-y-2.5 text-sm">
-            {all.map((s) => <li key={s.id}><a href={`#${s.id}`} className="text-body hover:text-primary">{s.nav || s.title}</a></li>)}
-          </ul>
-        </nav>
-      </aside>
-      <article className="min-w-0 max-w-3xl space-y-14">
-        {sections.map((s) => (
-          <section key={s.id} id={s.id} className="scroll-mt-24">
-            <h2 className="text-2xl font-bold tracking-tight text-heading sm:text-[1.75rem]">{s.title}</h2>
-            <div className="mt-5 space-y-5">{s.blocks.map((b, i) => <Block key={i} b={b} />)}</div>
+    <div>
+      <div className="gd-table-frame">
+        <table className={`gd-table ${fits ? "" : "is-stacked"}`}>
+          <thead><tr>{head.map((h, i) => <th key={h} scope="col" className={cls(i)}>{h}</th>)}</tr></thead>
+          <tbody>{rows.map((r) => <tr key={r.join()}>{r.map((c, i) => i ? <td key={i} data-label={head[i]} className={cls(i)}><span><Rich text={c} /></span></td> : <th key={i} scope="row"><Rich text={c} /></th>)}</tr>)}</tbody>
+        </table>
+      </div>
+      {note && <p className="gd-note"><Rich text={note} /></p>}
+    </div>
+  );
+}
+
+// look: "wide" sets the heading above the content, "dark" does so on an indigo band.
+// Full-width sections. A section with a photo sets it beside the text, left and
+// right in turn. The others keep their heading beside the content.
+// checked: plain words on where the facts come from. related: [[title, text, href]].
+export function GuideBody({ sections, related = [], checked }) {
+  let photos = 0;
+  return (
+    <article className="gd-article">
+      {sections.map((s) => {
+        const photo = s.blocks.find((b) => b.photo)?.photo;
+        const layout = photo ? (photos++ % 2 ? "has-photo is-left" : "has-photo") : "";
+        const heading = <h2><span className="gd-icon"><Icon name={s.icon} /></span><span>{s.title.split(/(\S+-\S+)/).map((w, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{w}</span> : w))}</span></h2>;
+        const text = s.blocks.filter((b) => !b.photo).map((b, i) => <Block key={i} b={b} />);
+        return (
+          <section key={s.id} id={s.id} className={s.look && `is-${s.look}`}>
+            <div className={`gd-row container-site ${layout}`}>
+              {photo ? <><div className="gd-text">{heading}{text}</div><figure className="gd-figure"><Scene name={photo} sizes="(min-width: 1000px) 560px, 92vw" /></figure></> : <>{heading}<div className="gd-text">{text}</div></>}
+            </div>
           </section>
-        ))}
+        );
+      })}
+      {(related.length > 0 || checked) && <NextCards related={related} checked={checked} tinted={sections.length % 2 === 1} />}
+    </article>
+  );
+}
+
+// [label, icon, what the link does] for each part of the site.
+const KINDS = {
+  advisor: ["Advisor", "list", "Open the guide"], calculators: ["Calculator", "calculator", "Open the calculator"],
+  "top-uk-cities": ["City guide", "pin", "See prices and rents"], blog: ["Guide", "file", "Read the guide"],
+};
+
+function NextCards({ related, checked, tinted }) {
+  const photos = linkScenes(related.map(([, , href]) => href));
+  return (
+    <div className={`gd-next ${tinted ? "is-tinted" : ""}`}>
+      <div className="container-site">
         {related.length > 0 && (
-          <section aria-label="Read next" className="space-y-5">
-            <h2 className="text-2xl font-bold tracking-tight text-heading">Read next</h2>
-            <Block b={{ cards: related }} />
-          </section>
-        )}
-        {sources.length > 0 && (
-          <section id="sources" className="scroll-mt-24">
-            <h2 className="text-2xl font-bold tracking-tight text-heading">Official sources</h2>
-            <ul className="mt-5 space-y-3 text-sm">
-              {sources.map(([name, url]) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-start gap-2 text-primary hover:underline"><ExternalLink className="mt-0.5 h-4 w-4 shrink-0" />{name}</a></li>)}
+          <nav aria-labelledby="useful-next">
+            <h2 id="useful-next">Useful next</h2>
+            <ul className={`gd-cards has-${related.length}`}>
+              {related.map(([title, text, href], i) => {
+                const [label, icon, action] = KINDS[href.split("/")[1]] || ["Page", "file", "Open the page"];
+                return (
+                  <li key={href}>
+                    <Link href={href}>
+                      <span className="gd-card-photo"><Scene name={photos[i]} decorative sizes="(min-width: 1000px) 400px, 92vw" /></span>
+                      <span className="gd-card-kind"><Icon name={icon} />{label}</span>
+                      <h3>{title}</h3>
+                      <span className="gd-card-text">{text}</span>
+                      <span className="gd-card-go">{action}<ArrowRight aria-hidden="true" /></span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
-            <p className="mt-5 text-sm leading-6 text-muted">This guide is general information, not financial, tax or legal advice. Rules and figures change, so check the source before you act.</p>
-          </section>
+          </nav>
         )}
-      </article>
+        {checked && <p className="gd-checked"><BadgeCheck aria-hidden="true" /><span>{checked} This page is general information, not financial, tax or legal advice.</span></p>}
+      </div>
     </div>
   );
 }

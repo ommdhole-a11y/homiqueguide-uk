@@ -1,5 +1,6 @@
+import { getNewsStory } from "@/lib/newsCache";
 import { ImageResponse } from "next/og";
-import { NEWS, formatNewsDate, getNewsStory, newsCategory } from "@/lib/news";
+import { NEWS, formatNewsDate, newsCategory } from "@/lib/news";
 
 // Share image for a news story: headline on a dark newsroom background.
 export const size = { width: 1200, height: 630 };

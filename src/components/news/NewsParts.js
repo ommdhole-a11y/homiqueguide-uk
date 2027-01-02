@@ -1,3 +1,5 @@
+import Photo from "@/components/ui/Photo";
+import { uploadSet } from "@/lib/photos";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Calculator, Clock, Construction, KeyRound, LineChart, Percent, Radio, Scale, ShieldCheck, Zap } from "lucide-react";
 import { NEWS, agoLabel, formatNewsDate, newsCategory, newsImage, newsUrl, readMins } from "@/lib/news";
@@ -40,9 +42,10 @@ export function NewsCover({ story, size = "md", className = "" }) {
   const src = photo || `/news/${CATEGORY_STYLE[story.category] ? story.category : "market"}.svg`;
   return (
     <div className={`news-shine relative overflow-hidden bg-slate-100 ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Photo
         src={src}
+        srcSet={uploadSet(src)}
+        sizes={size === "lg" ? "(min-width: 1024px) 820px, 100vw" : "(min-width: 1024px) 420px, 100vw"}
         alt={photo ? story.coverAlt || story.title : ""}
         className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:brightness-105"
         loading={size === "lg" ? "eager" : "lazy"}
@@ -91,7 +94,7 @@ export function LeadStory({ story }) {
           {story.breaking && <BreakingBadge />}
           <CategoryBadge slug={story.category} />
         </div>
-        <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-bold leading-tight text-heading transition group-hover:text-primary sm:text-[2rem]">{story.title}</h2>
+        <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold leading-tight text-heading transition group-hover:text-primary sm:text-[2rem]">{story.title}</h2>
         <p className="text-[15px] leading-7 text-body">{story.excerpt}</p>
         <StoryMeta story={story} />
         <span className="inline-flex items-center gap-1.5 text-sm font-bold text-primary">
@@ -114,7 +117,7 @@ export function TopStories({ stories }) {
         {stories.map((n, i) => (
           <li key={n.slug}>
             <Link href={newsUrl(n)} className="group flex gap-4 py-4 first:pt-0 last:pb-0">
-              <span className="bg-gradient-to-b from-primary to-secondary bg-clip-text font-[family-name:var(--font-fraunces)] text-3xl font-bold leading-none text-transparent">
+              <span className="bg-gradient-to-b from-primary to-secondary bg-clip-text font-[family-name:var(--font-display)] text-3xl font-bold leading-none text-transparent">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="min-w-0">
@@ -219,7 +222,7 @@ export function NewsSidebar({ latest = [], explainers = [] }) {
       <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
         <div className="relative aspect-video overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/news/tools.svg" alt="" loading="lazy" className="h-full w-full object-cover" />
+          <img src="/images/scenes/laptop-review-800.webp" alt="" loading="lazy" className="h-full w-full object-cover" />
         </div>
         <div className="p-4">
           <SideHeading icon={Calculator}>Run your numbers</SideHeading>
@@ -241,7 +244,7 @@ export function NewsSidebar({ latest = [], explainers = [] }) {
         </span>
         <p className="text-sm leading-6 text-body">
           <strong className="block text-heading">How we report</strong>
-          Every story names its source and links to it. Spotted an error? Email{" "}
+          Every story names its source. Spotted an error? Email{" "}
           <a href={`mailto:${NEWS.email}`} className="font-semibold text-primary underline">{NEWS.email}</a>.
         </p>
       </div>
@@ -263,7 +266,7 @@ export function BlogShelf({ posts = [], title = "From the blog", intro = "Step-b
             <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.2em] text-primary shadow-sm ring-1 ring-primary/15">
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" /> Guides &amp; explainers
             </p>
-            <h2 className="mt-3 font-[family-name:var(--font-fraunces)] text-3xl font-bold text-heading sm:text-4xl">{title}</h2>
+            <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-heading sm:text-4xl">{title}</h2>
             <p className="mt-1 text-sm text-body sm:text-base">{intro}</p>
           </div>
           <Link href="/blog" className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-primary/25 transition hover:-translate-y-0.5">

@@ -2,11 +2,13 @@ import { JsonLd, breadcrumbLd, itemListLd, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import { BlogResources, BlogSearchHero, PostCard } from "@/components/blog/BlogParts";
+import { BlogResources, BlogSearchHero, FeaturedPost, PostCard } from "@/components/blog/BlogParts";
 import { blogSite } from "@/data/blogSite";
 import { getPosts } from "@/lib/blog";
 import FaqWithGuide from "@/components/faq/FaqWithGuide";
-import { blogCategoryFaqs } from "@/data/pageFaqs";
+import BlogSection from "@/components/blog/BlogSection";
+import { TOPIC_SCENES } from "@/data/scenes";
+import { NEWS_FOR, NEXT, TOPICS } from "@/data/topicGuides";
 
 const findCategory = (slug) => blogSite.categories.find((c) => c.slug === slug);
 
@@ -22,7 +24,7 @@ export async function generateMetadata({ params: paramsPromise }) {
   if (!category) return {};
   return pageMeta(`/blog/${category.slug}`, {
     title: `${category.name} Guides`,
-    description: `Practical ${category.name.toLowerCase()} guides for the ${blogSite.country} property market from the HomiqueGuide blog.`,
+    description: TOPICS[category.slug].intro,
   });
 }
 
@@ -39,14 +41,15 @@ export default async function BlogCategoryPage({ params: paramsPromise }) {
       <BlogSearchHero
         crumbs={[["Blog", "/blog"], [category.name]]}
         title={`${category.name} Guides`}
-        subtitle={`Clear, practical articles about ${category.name.toLowerCase()} in the ${blogSite.country} property market.`}
+        subtitle={TOPICS[category.slug].intro}
         active={category.slug}
         posts={all}
+        scene={TOPIC_SCENES[category.slug]}
       />
 
       <section className="px-4 py-14 sm:px-6">
         <div className="mx-auto max-w-6xl">
-          {posts.length ? (
+          {posts.length === 1 ? <FeaturedPost post={posts[0]} /> : posts.length ? (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {posts.map((post) => <PostCard key={post.slug} post={post} as="h2" />)}
             </div>
@@ -56,11 +59,16 @@ export default async function BlogCategoryPage({ params: paramsPromise }) {
               <Link href="/blog" className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-primary">Read all guides <ArrowRight className="h-4 w-4" /></Link>
             </div>
           )}
+          <p className="mt-10 font-bold text-heading">Related guides and tools</p>
+          <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-1">
+            {TOPICS[category.slug].links.map(([name, href]) => <li key={href}><Link href={href} className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline">{name} <ArrowRight className="h-4 w-4" /></Link></li>)}
+          </ul>
         </div>
       </section>
 
       <BlogResources />
-      <FaqWithGuide faqs={blogCategoryFaqs(category, posts.length)} />
+      <BlogSection title="Guides on related subjects" lead="Questions that usually come next." topics={NEXT[category.slug]} news={NEWS_FOR[category.slug]} skip={posts.map((p) => p.slug)} />
+      <FaqWithGuide faqs={TOPICS[category.slug].faqs} />
     </div>
   );
 }
