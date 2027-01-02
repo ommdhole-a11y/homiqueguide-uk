@@ -1,496 +1,271 @@
-// UK blog posts, part B. Rewritten December 2026 against current rules.
+// UK blog posts, part B. A spare copy of the live posts, taken on 2 January 2027 and
+// shown only when the API has never answered. Edit posts in the admin panel, not here.
 
 export const ukPostsB = [
   {
-    slug: "moving-house-checklist",
-    category: "moving-house",
-    title: "Moving House Checklist UK: What to Do 8 Weeks Out to Moving Day",
-    excerpt:
-      "A week-by-week UK moving checklist covering removals, who to tell about your new address, utilities, council tax, insurance and what to do on moving day itself.",
-    metaTitle: "Moving House Checklist UK: Week-by-Week Plan & Who to Tell",
-    metaDescription:
-      "A week-by-week UK moving house checklist: booking removals, telling DVLA, HMRC and your council, utilities, meter readings and moving day essentials.",
-    author: "HomiqueGuide Editorial Team",
-    date: "2026-02-20",
-    updated: "2026-12-15",
-    content: `
-<p>A smooth move comes down to three things done in the right order: booking removals as soon as you have a likely date, telling the right organisations about your new address, and sorting utilities and meter readings for both homes. This checklist sets out what to do from about eight weeks before you move through to the first week in your new home.</p>
-<p>If you are buying, your moving date is fixed at exchange of contracts, which may be only a week or two before completion. Prepare as much as you can before then so the final stretch is not a scramble.</p>
-
-<h2>Eight to six weeks before</h2>
-<ul>
-  <li><strong>Get removal quotes.</strong> Ask at least three firms for a quote based on a survey (in person or by video). Check whether they are members of the British Association of Removers, which has a code of practice and a dispute process.</li>
-  <li><strong>Check the insurance</strong> offered by the removal firm, including the liability limit per item, and whether your own contents policy covers goods in transit.</li>
-  <li><strong>Start decluttering.</strong> Everything you sell, donate or recycle now is something you do not pay to move.</li>
-  <li><strong>Renters:</strong> check your notice period. Since 1 May 2026, most tenants in England give two months' written notice. See our <a href="/blog/renting/tenant-rights-england">tenant rights guide</a>.</li>
-  <li><strong>Families:</strong> contact the new local council about school places as early as possible; in-year applications can take time.</li>
-</ul>
-
-<h2>Four weeks before</h2>
-<ul>
-  <li><strong>Book the removal firm</strong> provisionally, and confirm once you have exchanged contracts.</li>
-  <li><strong>Arrange broadband</strong> for the new address. Installation can take a few weeks, especially if new lines are needed.</li>
-  <li><strong>Order packing materials</strong> and start packing rooms you use least.</li>
-  <li><strong>Set up Royal Mail redirection</strong> for at least three months to catch post from organisations you forget.</li>
-  <li><strong>Check parking</strong> at both addresses. If the van will need a bay suspension, apply to the council early.</li>
-</ul>
-
-<h2>Who to tell about your new address</h2>
-<table>
-  <thead><tr><th>Organisation</th><th>Why it matters</th></tr></thead>
-  <tbody>
-    <tr><td>DVLA</td><td>You must update your driving licence and vehicle log book. It is free online, and failing to do so can lead to a fine.</td></tr>
-    <tr><td>HMRC</td><td>For tax codes, Self Assessment and Child Benefit.</td></tr>
-    <tr><td>Both councils</td><td>Close council tax at the old address and open it at the new one. Register to vote at the new address.</td></tr>
-    <tr><td>Bank, cards and lenders</td><td>Credit checks use your address history.</td></tr>
-    <tr><td>Employer and pension providers</td><td>Payroll and annual statements.</td></tr>
-    <tr><td>GP and dentist</td><td>Register with practices near your new home if you are moving areas.</td></tr>
-    <tr><td>Insurers</td><td>Home, contents, car and pet policies may change in price.</td></tr>
-    <tr><td>TV Licensing</td><td>Licences move with you but need the new address.</td></tr>
-  </tbody>
-</table>
-<p>GOV.UK's change of address service lets you update several government departments in one place, but it does not cover banks, utilities or private companies.</p>
-
-<h2>One to two weeks before</h2>
-<ul>
-  <li><strong>Tell energy and water suppliers</strong> your moving date. You will usually close your account at the old home and become the customer of the existing supplier at the new one, then you can switch.</li>
-  <li><strong>Confirm the timetable</strong> with your removal firm, and with your conveyancer if you are buying or selling.</li>
-  <li><strong>Defrost the freezer</strong> the day before, and run down food stocks.</li>
-  <li><strong>Pack an essentials box</strong> to travel with you, not in the van.</li>
-</ul>
-
-<h2>Your moving day essentials box</h2>
-<ul>
-  <li>Keys, contracts, ID and phone chargers.</li>
-  <li>Kettle, mugs, tea or coffee, snacks and bottled water.</li>
-  <li>Toilet roll, soap, towels and basic cleaning products.</li>
-  <li>Bedding for the first night, and any medication.</li>
-  <li>Basic tools, light bulbs and a torch.</li>
-</ul>
-
-<h2>On moving day</h2>
-<ol>
-  <li><strong>Take meter readings</strong> (gas, electricity and water) at both properties, and photograph them with a date.</li>
-  <li>Check every room, cupboard and the loft before the van leaves.</li>
-  <li>If you are a tenant, photograph the empty property to support your deposit return.</li>
-  <li>Hand over or receive keys as arranged. On a purchase, the keys are usually released once your conveyancer confirms completion, often in the early afternoon.</li>
-  <li>At the new home, find the stopcock, fuse box and gas meter before you need them.</li>
-</ol>
-
-<h2>The first week in your new home</h2>
-<ul>
-  <li>Check smoke and carbon monoxide alarms work.</li>
-  <li>Consider changing the locks if you bought the home.</li>
-  <li>Check the council tax band, which you can look up on GOV.UK.</li>
-  <li>Compare energy tariffs once you have your first bill and a settled meter reading.</li>
-  <li>Update any remaining accounts that still have your old address.</li>
-</ul>
-
-<h2>How to keep moving costs down</h2>
-<ul>
-  <li>Move midweek if you can; Fridays and month ends are busiest.</li>
-  <li>Pack yourself and use the removal firm only for transport.</li>
-  <li>Sell large items you would replace anyway, rather than paying to move them.</li>
-  <li>Get removal quotes on the same basis so you are comparing like for like.</li>
-</ul>
-<p>If you are moving because you bought a home, set aside money for these costs on top of your deposit and fees. Our <a href="/blog/home-buying/first-time-buyer-guide-uk">first-time buyer guide</a> lists all the purchase costs, and the <a href="/calculators/mortgage">mortgage calculator</a> helps you check your new monthly outgoings.</p>
-
-<h2>Moving with children and pets</h2>
-<p>Children cope better when they know what is happening. Show them the new home or area before moving day if you can, and pack a box of their favourite things to open first. Arrange childcare on the day itself so you can focus on the move.</p>
-<p>For pets, book a kennel or a friend to look after them on moving day, keep their routine as normal as possible, and update microchip details with your new address. Cats in particular are usually kept indoors for a couple of weeks after a move so they settle.</p>
-
-<h2>If your completion is delayed</h2>
-<p>Completion can slip if a lender or another link in the chain is late. Ask your removal firm about its policy on delays and storage, and keep enough flexibility in your plans to cope with a day or two of disruption.</p>
-
-<h2>Next steps</h2>
-<p>Still deciding where to go? Compare places in our <a href="/top-uk-cities">UK city guides</a>, and read <a href="/blog/cost-of-living/cost-of-living-london-vs-manchester">London vs Manchester cost of living</a> for a method to compare your budget in any two cities.</p>
-`,
-    faqs: [
-      { q: "How far in advance should I book a removal company?", a: "Get quotes six to eight weeks ahead and book provisionally. If you are buying, confirm the date once contracts are exchanged." },
-      { q: "Do I have to tell the DVLA when I move?", a: "Yes. You must update the address on your driving licence and vehicle log book. It is free online, and not doing so can lead to a fine." },
-      { q: "Who should I tell when I move house in the UK?", a: "DVLA, HMRC, both councils for council tax and voting, your bank and lenders, employer, pension providers, GP, insurers, utilities and TV Licensing." },
-      { q: "Should I take meter readings when I move?", a: "Yes. Read gas, electricity and water meters at both homes on moving day and take dated photos, so you are billed only for what you used." },
-      { q: "What should go in a moving day essentials box?", a: "Documents and keys, chargers, kettle and snacks, toiletries and toilet roll, bedding, medication, basic tools and light bulbs." },
-      { q: "What is the cheapest day to move house?", a: "Midweek days are usually cheaper and easier to book than Fridays, weekends and the end of the month." },
-    ],
+    "slug": "buy-to-let-basics",
+    "category": "property-investing",
+    "title": "Buy-to-Let for Beginners UK, Costs, Tax and Real Net Yield",
+    "excerpt": "What a first buy-to-let costs in the UK, how lenders decide, how rental tax changes in April 2027, and two worked examples that show what is left after everything.",
+    "metaTitle": "Buy-to-Let for Beginners UK 2027 with Costs, Tax and Yield",
+    "metaDescription": "Thinking of buy-to-let in the UK? See the deposit, tax, landlord rules and yearly costs, work out a realistic net yield, and decide if it is worth it.",
+    "author": "HomiqueGuide Editorial Team",
+    "date": "2026-03-05",
+    "updated": "2027-01-01",
+    "content": "<p>Buy-to-let can still work in the UK, but only when the rent is high compared with the price. Plan for a deposit of about 25%, an extra 5% stamp duty in England and Northern Ireland, and higher tax on rental income from April 2027. Work out the profit after all of these before you view anything.</p>\n<h2>What does a buy-to-let cost to start?</h2>\n<table><thead><tr><th>Cost</th><th>Typical amount or rule</th></tr></thead><tbody><tr><td>Deposit</td><td>Usually 25%, and a few lenders accept 20%</td></tr><tr><td>Stamp duty in England and Northern Ireland</td><td>Normal rates plus 5 percentage points</td></tr><tr><td>Legal fees, survey and mortgage fee</td><td>Get quotes, as they vary widely</td></tr><tr><td>Safety checks and certificates</td><td>Gas, electrics, energy certificate and alarms</td></tr><tr><td>Repairs and furniture before letting</td><td>Depends on the home</td></tr><tr><td>Cash reserve</td><td>At least a few months of rent</td></tr></tbody></table>\n<p>On a £250,000 buy-to-let, stamp duty is £15,000, against £2,500 for someone moving home. Scotland and Wales charge their own rates, which you can compare in our <a href=\"/blog/property-laws-taxes/stamp-duty-guide-2026\">stamp duty guide</a>.</p>\n<h2>How do buy-to-let mortgages work?</h2>\n<p>Lenders look mainly at the rent. They usually want it to cover 125% to 145% of the mortgage interest, worked out at a higher rate than you will pay. If rent is low for the price, you need a bigger deposit.</p>\n<p>Most of these loans are interest-only. Your monthly payment is lower, but you still owe the full loan at the end.</p>\n<h2>Net yield, two worked examples</h2>\n<p>Gross yield is the yearly rent divided by the price. Net yield takes off running costs first, and that is the one to judge. Both examples below use £1,000 a month in rent and made-up costs.</p>\n<table><thead><tr><th>Yearly figures</th><th>£200,000 flat</th><th>£150,000 house</th></tr></thead><tbody><tr><td>Rent</td><td>£12,000</td><td>£12,000</td></tr><tr><td>Gross yield</td><td>6%</td><td>8%</td></tr><tr><td>Letting agent at 10%</td><td>£1,200</td><td>£1,200</td></tr><tr><td>Insurance</td><td>£250</td><td>£250</td></tr><tr><td>Repairs</td><td>£1,000</td><td>£1,000</td></tr><tr><td>Safety certificates</td><td>£150</td><td>£150</td></tr><tr><td>Service charge and ground rent</td><td>£1,400</td><td>None</td></tr><tr><td>One empty month</td><td>£1,000</td><td>£1,000</td></tr><tr><td>Left after running costs</td><td>£7,000</td><td>£8,400</td></tr><tr><td>Net yield</td><td>3.5%</td><td>5.6%</td></tr><tr><td>Interest on a 75% loan at 5.5%</td><td>£8,250</td><td>£6,188</td></tr><tr><td>Cash before tax</td><td>A loss of £1,250</td><td>£2,212</td></tr></tbody></table>\n<p>The flat looks fine at 6% and still loses money every month. The house works, though not by much. Try your own figures in the <a href=\"/calculators/roi\">rental ROI calculator</a> and add one empty month a year.</p>\n<h2>How is rental income taxed from April 2027?</h2>\n<p>Rental income gets its own rates from 6 April 2027 in England, Wales and Northern Ireland.</p>\n<table><thead><tr><th>Taxpayer</th><th>Rate until April 2027</th><th>Rate on rental income from April 2027</th></tr></thead><tbody><tr><td>Basic rate</td><td>20%</td><td>22%</td></tr><tr><td>Higher rate</td><td>40%</td><td>42%</td></tr><tr><td>Additional rate</td><td>45%</td><td>47%</td></tr></tbody></table>\n<p>You cannot take mortgage interest off your rent if you own the property in your own name. You get a tax credit instead, which goes from 20% to 22% of the interest at the same time. This rule is known as Section 24. Scotland sets its own, higher rates for Scottish taxpayers.</p>\n<p>Take the £150,000 house above. Tax is worked out on £8,400, not on the £2,212 you have left.</p>\n<ul><li>A basic-rate owner pays £1,848 less a £1,361 credit, so about £487. That leaves roughly £1,725.</li><li>A higher-rate owner pays £3,528 less the same credit, so about £2,167. That leaves roughly £45.</li></ul>\n<p>When you sell, capital gains tax on a residential property is 18% or 24%. You have 60 days from completion to report and pay it.</p>\n<h2>Own name or limited company?</h2>\n<table><thead><tr><th>Point</th><th>Own name</th><th>Limited company</th></tr></thead><tbody><tr><td>Mortgage interest</td><td>Tax credit only</td><td>Taken off as a business cost</td></tr><tr><td>Tax</td><td>Income tax</td><td>Corporation tax, then tax on money you take out</td></tr><tr><td>Mortgage choice</td><td>Wider</td><td>Narrower, and often a little dearer</td></tr><tr><td>Yearly admin</td><td>Simple</td><td>Accounts and filing fees</td></tr></tbody></table>\n<p>Moving a property you already own into a company usually triggers stamp duty and capital gains tax. Decide before you buy, with advice from an accountant who knows property.</p>\n<h2>What rules must landlords follow?</h2>\n<p>In England, the Renters' Rights Act has applied since 1 May 2026.</p>\n<ul><li>No-fault evictions under section 21 have ended.</li><li>Tenancies roll on with no fixed end date.</li><li>Rent can rise only once a year, with a formal notice.</li><li>You cannot take more than one month's rent in advance.</li><li>You can take the home back to sell or move in, but not in the first 12 months and only with four months' notice.</li></ul>\n<p>You must also protect the deposit within 30 days, check the tenant's right to rent, and hold a licence where the council asks for one. The home needs an energy rating of at least E. It helps to read the <a href=\"/blog/renting/tenant-rights-england\">rights your tenants have</a> before you sign anything, since the same rules tell you what you can and cannot do.</p>\n<h2>Where do the numbers work best?</h2>\n<p>Yields are often higher in northern cities than in London, because homes cost less compared with rent. In Manchester, for example, the average rent was £1,393 in November 2026 and the average home cost £252,000. Our <a href=\"/blog/cost-of-living/cost-of-living-london-vs-manchester\">London and Manchester comparison</a> gives the rest of the figures.</p>\n<p>Check demand street by street. Jobs, universities, hospitals and transport keep homes let, and some councils run licensing schemes that add to your costs.</p>\n<h2>Is buy-to-let worth it?</h2>\n<p>It may be if you have spare cash for repairs, plan to hold for ten years or more, and the net yield clearly beats your mortgage rate. It probably is not if you need the income now, pay higher-rate tax and would borrow 75%. In that case compare it with simpler options in our <a href=\"/advisor/investing\">property investing advisor</a>.</p>\n<p>Price growth may help in the long run, but <a href=\"/blog/property-market/uk-property-market-outlook-2026\">2027 forecasts</a> are close to flat, so do not count on it to rescue a deal that loses money each month. This is general information and not tax or investment advice.</p>",
+    "faqs": [
+      {
+        "q": "How much deposit do I need for a buy-to-let?",
+        "a": "Usually 25% of the price. Some lenders accept 20%, and you may need more if the rent is low."
+      },
+      {
+        "q": "Is buy-to-let still worth it in the UK?",
+        "a": "Sometimes. The rent has to cover running costs, interest and tax with something left over. Many homes with a good gross yield fail that test."
+      },
+      {
+        "q": "What is a good rental yield in the UK?",
+        "a": "Look at net yield and compare it with your mortgage rate. If you borrow at 5.5% and the net yield is 3.5%, you lose money each month."
+      },
+      {
+        "q": "What tax do landlords pay from April 2027?",
+        "a": "Rental income is taxed at 22%, 42% or 47% in England, Wales and Northern Ireland, with a 22% credit for mortgage interest. Scottish taxpayers have separate rates."
+      },
+      {
+        "q": "How much stamp duty is there on a £250,000 buy-to-let?",
+        "a": "£15,000 in England and Northern Ireland, because of the 5 percentage point surcharge."
+      },
+      {
+        "q": "Should I buy through a limited company?",
+        "a": "It can suit higher-rate taxpayers who plan to own several homes, because interest is a business cost. Mortgages and admin cost more, so take tax advice first."
+      }
+    ]
   },
-
   {
-    slug: "living-in-edinburgh-guide",
-    category: "city-guides",
-    title: "Living in Edinburgh: Neighbourhoods, Buying, Renting and Costs",
-    excerpt:
-      "A practical guide to Edinburgh's main neighbourhoods, how buying works in Scotland, LBTT and the Additional Dwelling Supplement, renting rules, and short-term let restrictions.",
-    metaTitle: "Living in Edinburgh: Best Areas, Buying & Renting Guide",
-    metaDescription:
-      "Edinburgh neighbourhoods compared, plus how buying works in Scotland, LBTT and the 8% Additional Dwelling Supplement, renting rules and short-term lets.",
-    author: "HomiqueGuide Editorial Team",
-    date: "2026-02-15",
-    updated: "2026-12-15",
-    content: `
-<p>Edinburgh is a compact capital where most neighbourhoods are a short bus, tram or bike ride from the centre. Housing ranges from Georgian New Town flats and Victorian tenements to family homes in the suburbs. If you plan to buy or rent here, remember that Scotland has its own property system: different taxes, a different buying process, and different tenancy law from England.</p>
-<p>This guide covers the main areas, how buying and renting work in Scotland, and the rules that catch newcomers out.</p>
-
-<h2>Edinburgh neighbourhoods at a glance</h2>
-<table>
-  <thead><tr><th>Area</th><th>Character</th><th>Often suits</th></tr></thead>
-  <tbody>
-    <tr><td>New Town and Stockbridge</td><td>Georgian streets, independent shops, Water of Leith walkway</td><td>Professionals who want central living</td></tr>
-    <tr><td>Marchmont and Bruntsfield</td><td>Tenement flats beside the Meadows and Bruntsfield Links</td><td>Students, young professionals, couples</td></tr>
-    <tr><td>Morningside</td><td>Larger flats and houses, established shopping street</td><td>Families wanting a settled, leafy area</td></tr>
-    <tr><td>Leith</td><td>Waterfront, restaurants and bars, tram link to the centre</td><td>Buyers seeking more space for the money</td></tr>
-    <tr><td>Portobello</td><td>Beach, promenade, village feel</td><td>Families and those wanting the sea</td></tr>
-    <tr><td>Corstorphine and the west</td><td>Suburban homes, near the airport and Edinburgh Park</td><td>Commuters and families</td></tr>
-  </tbody>
-</table>
-<p>Newington and the Southside are popular with university staff and students, while areas such as Gorgie and Dalry offer more affordable tenement flats close to the centre.</p>
-
-<h2>How buying works in Scotland</h2>
-<p>The Scottish process differs from England and Wales in several important ways:</p>
-<ul>
-  <li><strong>Home Report:</strong> the seller must provide one before marketing. It includes a single survey with a valuation, an energy report and a property questionnaire.</li>
-  <li><strong>Offers over:</strong> many homes are marketed at offers over a figure, and popular properties often go to a closing date where buyers submit sealed bids.</li>
-  <li><strong>Note of interest:</strong> your solicitor notes interest so you are told if a closing date is set.</li>
-  <li><strong>Missives:</strong> once missives are concluded between solicitors, the deal is legally binding. This usually happens earlier than exchange in England, and gazumping is less common.</li>
-</ul>
-<p>In Scotland, solicitors often act as estate agents too, and the Edinburgh Solicitors Property Centre is a long-standing listing site.</p>
-
-<h2>Land and Buildings Transaction Tax</h2>
-<p>Scotland uses Land and Buildings Transaction Tax (LBTT) instead of stamp duty. For a main home, the residential bands are:</p>
-<ul>
-  <li>0% up to £145,000</li>
-  <li>2% from £145,001 to £250,000</li>
-  <li>5% from £250,001 to £325,000</li>
-  <li>10% from £325,001 to £750,000</li>
-  <li>12% above £750,000</li>
-</ul>
-<p>First-time buyers get relief that raises the nil-rate band to £175,000, saving up to £600. On a £250,000 flat, LBTT is £2,100, or £1,500 for a first-time buyer.</p>
-<p>If you buy an additional home, such as a buy-to-let or second home, the Additional Dwelling Supplement adds 8% of the full price. On a £250,000 flat, that is £20,000 on top of LBTT. Check current rates with Revenue Scotland, and see our <a href="/blog/property-laws-taxes/stamp-duty-guide-2026">stamp duty guide</a> for how this compares with England and Wales.</p>
-
-<h2>Renting in Edinburgh</h2>
-<p>Private tenancies in Scotland created since December 2017 are private residential tenancies. They are open-ended, there is no no-fault eviction, and the landlord must use one of the legal grounds to end the tenancy. Landlords must be registered with the council, and deposits must be protected in an approved scheme.</p>
-<p>Rent increases are limited to once every 12 months with three months' notice, and tenants can ask a rent officer to review an increase. The Scottish Parliament passed the Housing (Scotland) Act in 2025, which gives councils powers to introduce rent control areas. Check the City of Edinburgh Council's website for any current local measures.</p>
-<p>Demand for rented flats in Edinburgh is strong, especially near the universities and in central areas, so good properties can let quickly. Have references and proof of income ready before viewings.</p>
-
-<h2>Short-term lets and investing</h2>
-<p>If you are thinking of buying a flat to let to tourists, be aware of two layers of regulation:</p>
-<ul>
-  <li><strong>Licensing:</strong> all short-term lets in Scotland need a licence from the council.</li>
-  <li><strong>Planning:</strong> the whole of Edinburgh is a short-term let control area, so using a property that is not your main home as a short-term let generally needs planning permission, which is often refused for tenement flats.</li>
-</ul>
-<p>Edinburgh also introduced a visitor levy on overnight stays from July 2026. Factor all of this into any investment case, and compare yields with long-term letting using our <a href="/calculators/roi">ROI calculator</a>. Our <a href="/blog/property-investing/buy-to-let-basics">buy-to-let guide</a> covers the general principles.</p>
-
-<h2>Living costs and getting around</h2>
-<p>Council tax depends on the property's band, and Edinburgh's charges are set by the City of Edinburgh Council. Older tenement flats can be costly to heat, so check the energy report in the Home Report. Many tenement owners also share costs for common repairs to the roof and stair.</p>
-<p>Edinburgh has a dense bus network run by Lothian and a tram line from the airport through the centre to Leith and Newhaven. Waverley station has direct trains to Glasgow, London and the rest of Scotland. Many residents live without a car, and parking in central areas is controlled.</p>
-
-<h2>Schools and family life</h2>
-<p>Edinburgh has a mix of council-run schools, which admit pupils by catchment area, and a large independent sector. If schools matter to you, check catchment boundaries on the City of Edinburgh Council's website before you choose a home, because catchments affect demand and prices in areas such as Morningside, Bruntsfield and Stockbridge. Parks such as the Meadows, Holyrood Park and Inverleith give even central areas good green space, and the Pentland Hills are close to the south of the city.</p>
-
-<h2>Next steps</h2>
-<p>Read our full <a href="/top-uk-cities/edinburgh">Edinburgh city guide</a>, and compare with <a href="/top-uk-cities/glasgow">Glasgow</a> if you are open to the west. To plan a purchase, use the <a href="/calculators/mortgage">mortgage calculator</a> and our <a href="/advisor/buying">home buying advisor</a>, keeping in mind the Scottish process described above.</p>
-`,
-    faqs: [
-      { q: "What are the best areas to live in Edinburgh?", a: "Popular choices include Stockbridge and the New Town for central living, Marchmont and Bruntsfield near the Meadows, Morningside for families, Leith for waterfront value, and Portobello for the beach." },
-      { q: "Is buying a home in Scotland different from England?", a: "Yes. Sellers provide a Home Report, homes are often sold at offers over with closing dates, and the deal becomes binding when missives are concluded." },
-      { q: "How much is LBTT on a £250,000 flat in Edinburgh?", a: "£2,100 for a home mover and £1,500 for a first-time buyer. If it is an additional home, add the 8% Additional Dwelling Supplement of £20,000." },
-      { q: "Can I run an Airbnb in Edinburgh?", a: "You need a short-term let licence, and because the whole city is a control area, you usually need planning permission if it is not your main home. Permission is often refused for tenement flats." },
-      { q: "Can my landlord evict me without a reason in Scotland?", a: "No. Private residential tenancies have no no-fault eviction. A landlord must use one of the legal grounds to end the tenancy." },
-      { q: "How often can rent go up in Scotland?", a: "Once every 12 months with three months' notice. Tenants can refer an increase to a rent officer for review." },
-    ],
+    "slug": "cost-of-living-london-vs-manchester",
+    "category": "cost-of-living",
+    "title": "London vs Manchester Cost of Living 2027, Rent, Bills and Pay",
+    "excerpt": "Rent, council tax, travel and pay in London and Manchester compared using official figures, with a monthly budget that shows what an average salary leaves in each city.",
+    "metaTitle": "London vs Manchester Cost of Living 2027, Rent and Bills",
+    "metaDescription": "Compare rent, council tax, transport, bills and pay in London and Manchester with official figures, and see what the same salary leaves you in each city.",
+    "author": "HomiqueGuide Editorial Team",
+    "date": "2026-02-28",
+    "updated": "2027-01-01",
+    "content": "<p>Manchester is much cheaper than London, mainly because of rent. The average private rent was £2,351 a month in London and £1,393 in Manchester in November 2026, according to the Office for National Statistics. London jobs pay more, but for a typical full-time worker the extra pay does not cover the gap.</p>\n<h2>London vs Manchester at a glance</h2>\n<table><thead><tr><th>Cost</th><th>London</th><th>Manchester</th></tr></thead><tbody><tr><td>Average private rent a month</td><td>£2,351</td><td>£1,393</td></tr><tr><td>Median full-time pay a year, for jobs based there</td><td>£53,132</td><td>£42,553</td></tr><tr><td>Band D council tax a year</td><td>£2,207 in Camden, and it varies by borough</td><td>£2,312</td></tr><tr><td>Travel pass</td><td>About £172 a month, zones 1 and 2</td><td>£110.10 for 28 days, bus and tram, zones 1 and 2</td></tr></tbody></table>\n<p>Rents are ONS figures for November 2026. Pay is from the 2026 ONS earnings survey and is provisional. Council tax is for 2026 to 2027.</p>\n<h2>What does an average salary leave you?</h2>\n<p>This example takes one person on the median pay for each city, living alone in an average-priced rental. Most people on that pay in London would share or rent something smaller, so read it as a comparison of the two cities and not as a target.</p>\n<table><thead><tr><th>Monthly budget</th><th>London</th><th>Manchester</th></tr></thead><tbody><tr><td>Take-home pay</td><td>£3,448</td><td>£2,846</td></tr><tr><td>Rent</td><td>£2,351</td><td>£1,393</td></tr><tr><td>Council tax with the single person discount</td><td>£138</td><td>£145</td></tr><tr><td>Travel</td><td>£172</td><td>£110</td></tr><tr><td>Left for everything else</td><td>£787</td><td>£1,198</td></tr></tbody></table>\n<p>The Londoner earns about £600 a month more after tax and still ends up about £400 worse off. Take-home pay is our calculation for 2026 to 2027, with no pension or student loan. Your own job offer may change the answer, so put both salaries through the <a href=\"/calculators/uk-income-tax\">UK income tax calculator</a>.</p>\n<h2>Renting in each city</h2>\n<p>Averages hide a lot. These are Manchester's average rents by size in November 2026.</p>\n<table><thead><tr><th>Home</th><th>Manchester average rent</th></tr></thead><tbody><tr><td>One bedroom</td><td>£1,015</td></tr><tr><td>Two bedrooms</td><td>£1,250</td></tr><tr><td>Three bedrooms</td><td>£1,455</td></tr></tbody></table>\n<p>Rent in London changes sharply from borough to borough. Kensington and Chelsea had the highest average in the country, at £3,759. Look up your own borough on the ONS site before you decide.</p>\n<p>The rules are the same in both cities. Rent can go up only once a year and your landlord cannot ask for several months up front, as our guide to <a href=\"/blog/renting/tenant-rights-england\">tenant rights in England</a> explains.</p>\n<h2>Buying a home</h2>\n<p>The average home in Manchester cost £252,000 in October 2026, about the same as a year earlier. London prices are far higher, though they fell 3.8% over the same year.</p>\n<p>First-time buyers in England pay no stamp duty up to £300,000. That covers an average home in Manchester and very few homes in London. A 10% deposit on £252,000 is £25,200, and the <a href=\"/blog/home-buying/first-time-buyer-guide-uk\">first-time buyer guide</a> shows what else you need to save. You can check the monthly payment in the <a href=\"/calculators/mortgage\">mortgage calculator</a>.</p>\n<h2>Council tax</h2>\n<p>Do not assume London costs more. Manchester's Band D bill of £2,312 is higher than Camden's £2,207, and Wandsworth is known for some of the lowest bills in the country. Other boroughs, such as Kingston and Croydon, charge more than Manchester. Your bill depends on the band of the home, so check it on GOV.UK.</p>\n<h2>Getting around</h2>\n<table><thead><tr><th>Point</th><th>London</th><th>Manchester</th></tr></thead><tbody><tr><td>Main network</td><td>Tube, Overground, Elizabeth line, buses, trams</td><td>Bee Network buses, Metrolink trams, local rail</td></tr><tr><td>How fares work</td><td>By zone, with daily and weekly caps</td><td>Flat bus fare, and trams by zone, with caps</td></tr><tr><td>Do you need a car?</td><td>Rarely in inner areas</td><td>Not in the centre, often useful further out</td></tr></tbody></table>\n<p>A cheaper home in London's outer zones usually means a dearer commute. Add the two together before you compare.</p>\n<h2>Food, energy and going out</h2>\n<p>Large supermarkets charge similar prices across the country, and both cities fall under the same Ofgem energy price cap. Your bill depends more on the size of your home and how well it holds heat. Eating and drinking out tends to cost more in central London.</p>\n<h2>Which city is better for you?</h2>\n<p>London may suit you better if your field is concentrated there, such as finance, law or government, or if your pay would rise by far more than the average gap. Manchester often suits people who want to live alone, save a deposit or buy within a few years.</p>\n<p>Work through your own figures for pay, rent, council tax and travel. If Manchester wins, read the <a href=\"/top-uk-cities/manchester\">Manchester city guide</a> for areas, or the <a href=\"/top-uk-cities/london\">London guide</a> if you decide the job is worth it.</p>",
+    "faqs": [
+      {
+        "q": "Is Manchester cheaper than London?",
+        "a": "Yes. Average private rent was £1,393 a month in Manchester and £2,351 in London in November 2026. Groceries and energy cost about the same in both."
+      },
+      {
+        "q": "How much is rent in Manchester?",
+        "a": "The ONS average was £1,015 for a one-bedroom home, £1,250 for two bedrooms and £1,455 for three in November 2026."
+      },
+      {
+        "q": "Do London salaries make up for the higher costs?",
+        "a": "Not for a typical worker. On median full-time pay, a person living alone in an average rental has about £400 a month less left in London than in Manchester."
+      },
+      {
+        "q": "Is council tax higher in London than in Manchester?",
+        "a": "It depends on the borough. Camden's Band D bill is lower than Manchester's, while Kingston and Croydon charge more."
+      },
+      {
+        "q": "Is it cheaper to travel in Manchester?",
+        "a": "Usually. A 28-day bus and tram ticket for zones 1 and 2 costs £110.10, against about £172 a month for London zones 1 and 2."
+      }
+    ]
   },
-
   {
-    slug: "fixed-vs-variable-mortgages",
-    category: "mortgages",
-    title: "Fixed vs Variable Rate Mortgages: Which Is Right for You?",
-    excerpt:
-      "How fixed, tracker, discount and standard variable rate mortgages work, what Bank Rate changes mean for each, and how to choose a deal length that fits your plans.",
-    metaTitle: "Fixed vs Variable Mortgage UK: Trackers, SVR & How to Choose",
-    metaDescription:
-      "Fixed, tracker, discount and SVR mortgages compared: how Bank Rate affects each, early repayment charges, and how to choose a 2, 5 or 10-year deal.",
-    author: "HomiqueGuide Editorial Team",
-    date: "2026-02-10",
-    updated: "2026-12-15",
-    content: `
-<p>A fixed-rate mortgage keeps your monthly payment the same for a set period, usually two, five or ten years. A variable-rate mortgage, such as a tracker, can go up or down when the Bank of England changes Bank Rate. Choose a fix if you need certainty for your budget; consider a tracker if you can absorb higher payments and want flexibility.</p>
-<p>The choice feels sharper at the moment. Bank Rate rose from 3.75% to 4% in November 2026, the next decision is due on 17 December, and nobody can say reliably where rates go next. That uncertainty is the main reason to understand both options before you choose.</p>
-
-<h2>The main types of mortgage rate</h2>
-<table>
-  <thead><tr><th>Type</th><th>How it works</th><th>Payments can change?</th></tr></thead>
-  <tbody>
-    <tr><td>Fixed rate</td><td>Rate set for an agreed period</td><td>No, until the fix ends</td></tr>
-    <tr><td>Tracker</td><td>Bank Rate plus a set margin, e.g. Bank Rate + 0.75%</td><td>Yes, whenever Bank Rate moves</td></tr>
-    <tr><td>Discount</td><td>A discount off the lender's standard variable rate</td><td>Yes, whenever the lender changes its SVR</td></tr>
-    <tr><td>Standard variable rate (SVR)</td><td>The lender's default rate after a deal ends</td><td>Yes, at the lender's discretion</td></tr>
-  </tbody>
-</table>
-<p>The SVR is usually much higher than the deals on offer. Most borrowers move to a new product before their current deal ends rather than sit on it.</p>
-
-<h2>Fixed-rate mortgages</h2>
-<p><strong>Advantages:</strong> your payment stays the same whatever happens to Bank Rate, which makes budgeting simple and protects you if rates rise.</p>
-<p><strong>Drawbacks:</strong> you do not benefit if rates fall, and leaving early usually triggers an early repayment charge (ERC), often a percentage of the loan that reduces each year.</p>
-<h3>Two, five or ten years?</h3>
-<ul>
-  <li><strong>Two-year fix:</strong> flexibility to move or switch sooner, but more frequent fees and exposure to the rates available in two years.</li>
-  <li><strong>Five-year fix:</strong> longer certainty and fewer product fees; suits people settled in their home.</li>
-  <li><strong>Ten-year fix:</strong> maximum certainty, but ERCs may apply for a long time. Check whether the deal is portable if you might move.</li>
-</ul>
-<p>Fixed rates are priced from swap rates, which reflect market expectations of future Bank Rate, not just today's rate. That is why fixed deals can change even when Bank Rate has not.</p>
-
-<h2>Tracker mortgages</h2>
-<p>A tracker follows Bank Rate by a set margin, usually for two years or the life of the loan. If Bank Rate rises by 0.25 percentage points, your rate rises by the same amount, normally from the following month.</p>
-<p>Many trackers have low or no early repayment charges, which can suit people who expect to move, overpay heavily or switch to a fix later. Check for a collar, a minimum rate below which your rate cannot fall even if Bank Rate does.</p>
-
-<h2>What a rate change does to your payments</h2>
-<p>On a £200,000 repayment mortgage over 25 years, monthly payments are roughly:</p>
-<ul>
-  <li>£1,112 at 4.5%</li>
-  <li>£1,169 at 5.0%</li>
-  <li>£1,228 at 5.5%</li>
-</ul>
-<p>Each half-point rise adds about £57 to £59 a month on this loan. Run your own numbers through the <a href="/calculators/mortgage">mortgage calculator</a> and ask yourself whether you could handle a payment one or two percentage points higher.</p>
-
-<h2>How to choose: a simple test</h2>
-<p>A fix is probably better if:</p>
-<ul>
-  <li>Your budget would be strained by even a modest payment rise.</li>
-  <li>You plan to stay in the home for the length of the deal.</li>
-  <li>You value knowing exactly what you will pay.</li>
-</ul>
-<p>A tracker may be worth considering if:</p>
-<ul>
-  <li>You have savings or income headroom to cover higher payments.</li>
-  <li>You expect to move, sell or repay a large sum soon.</li>
-  <li>You want to switch to a fix later without paying ERCs.</li>
-</ul>
-
-<h2>Look beyond the headline rate</h2>
-<p>Compare the total cost over the deal, not just the rate. A low rate with a £999 or £1,499 product fee can cost more than a slightly higher rate with no fee, especially on smaller loans. Also check:</p>
-<ul>
-  <li>Overpayment allowances, often 10% a year on fixed deals.</li>
-  <li>Whether the mortgage is portable to a new home.</li>
-  <li>The early repayment charge schedule.</li>
-  <li>Whether fees are added to the loan, which means paying interest on them.</li>
-</ul>
-
-<h2>Remortgaging when your deal ends</h2>
-<p>Most lenders let you secure a new deal around three to six months before your current one ends. You can take a product transfer with your existing lender, often with no new affordability checks, or remortgage to a new lender. If you are struggling with payments, the Mortgage Charter lets many borrowers temporarily switch to interest-only or extend their term; speak to your lender before you miss a payment.</p>
-
-<h2>Offset and other flexible options</h2>
-<p>An offset mortgage links your savings to your mortgage. You do not earn interest on the savings, but you pay interest only on the difference between the loan and the savings balance. This can suit people with large cash savings, such as the self-employed setting money aside for tax, although rates are usually a little higher than standard deals.</p>
-<p>Some lenders also offer fixed rates with no early repayment charges, or with very low ones, at a slightly higher rate. These can be a good middle ground if you want certainty but expect your plans to change.</p>
-
-<h2>Using a broker</h2>
-<p>A mortgage broker can compare products across many lenders, including some not available directly, and help with applications if your income is complex. Ask whether the broker is whole of market and how they are paid, whether through a fee, lender commission or both.</p>
-
-<h2>Next steps</h2>
-<p>If you are buying for the first time, read our <a href="/blog/home-buying/first-time-buyer-guide-uk">first-time buyer guide</a> for deposits and affordability. Investors should see the <a href="/blog/property-investing/buy-to-let-basics">buy-to-let guide</a>, because lender stress tests work differently there. For broader context on rates and prices, read our <a href="/blog/property-market/uk-property-market-outlook-2026">UK property market outlook</a>.</p>
-`,
-    faqs: [
-      { q: "Is a fixed or variable mortgage better right now?", a: "It depends on your budget. With Bank Rate at 4% after a rise in November 2026 and the outlook uncertain, a fix offers certainty, while a tracker offers flexibility if you can absorb higher payments." },
-      { q: "What happens when my fixed rate ends?", a: "You move to the lender's standard variable rate, which is usually much higher. Most people secure a new deal three to six months before the fix ends." },
-      { q: "Can I leave a fixed-rate mortgage early?", a: "Yes, but you will usually pay an early repayment charge. Check the schedule, and whether the mortgage is portable if you are moving." },
-      { q: "How does a tracker mortgage work?", a: "It follows Bank Rate plus a set margin. If Bank Rate rises by 0.25 percentage points, your rate rises by the same amount." },
-      { q: "Why do fixed rates change when Bank Rate has not?", a: "Fixed rates are priced from swap rates, which reflect what markets expect Bank Rate to do in future." },
-      { q: "Should I choose a two-year or five-year fix?", a: "A two-year fix suits people who may move or want to reassess soon. A five-year fix suits those who are settled and want longer certainty." },
-    ],
+    "slug": "moving-house-checklist",
+    "category": "moving-house",
+    "title": "Moving House Checklist UK, What to Do from 8 Weeks Out to Moving Day",
+    "excerpt": "A UK moving house checklist with weekly tasks, who to tell about your new address, a utilities section, and what to do on moving day.",
+    "metaTitle": "Moving House Checklist UK from 8 Weeks Before to Moving Day",
+    "metaDescription": "Use this moving house checklist for the UK to see what to do each week, who to tell about your new address, how to handle utilities, and what to pack last.",
+    "author": "HomiqueGuide Editorial Team",
+    "date": "2026-02-20",
+    "updated": "2027-01-01",
+    "content": "<p>Start about eight weeks before you move. Get removal quotes first, tell people your new address around four weeks out, and contact your energy, water and broadband suppliers in the last two weeks. Use the lists below week by week, or print this page and tick things off.</p>\n<p>If you are buying, the date is only certain once contracts are exchanged, and that can be a week or two before completion. Do as much as you can early so the end is calmer.</p>\n<h2>8 to 6 weeks before you move</h2>\n<ul><li>Get quotes from at least three removal firms, based on a visit or video survey</li><li>Ask each firm about its insurance limits and what happens if your date slips</li><li>Renting in England? Most tenants give two months' written notice. Our <a href=\"/blog/renting/tenant-rights-england\">tenant rights guide</a> explains the rules</li><li>Sort through the loft, garage and wardrobes, then sell, donate or recycle what you will not take</li><li>Contact the new council about school places if you have children</li><li>Start a folder for contracts, quotes and receipts</li></ul>\n<h2>4 weeks before</h2>\n<ul><li>Book the removal firm, and confirm the date after exchange</li><li>Order broadband for the new home, since a new line can take weeks</li><li>Set up Royal Mail redirection so you catch post from anyone you forget</li><li>Order boxes and pack the rooms you use least</li><li>Ask the council about a parking bay suspension if the van will need one</li><li>Arrange home insurance for the new address. Buyers need buildings cover from exchange</li></ul>\n<h2>Who to tell when you move house</h2>\n<table><thead><tr><th>Who</th><th>Why</th></tr></thead><tbody>\n<tr><td>DVLA</td><td>Your licence and vehicle log book must show your new address. It is free online, and you can be fined if you do not update them</td></tr>\n<tr><td>Both councils</td><td>To close and open council tax accounts. Register to vote again too</td></tr>\n<tr><td>HMRC</td><td>Tax codes, Self Assessment and Child Benefit</td></tr>\n<tr><td>Bank, card and loan companies</td><td>Credit checks use your address history</td></tr>\n<tr><td>Employer and pension providers</td><td>Payroll and yearly statements</td></tr>\n<tr><td>GP, dentist and vet</td><td>You may need to register somewhere new</td></tr>\n<tr><td>Insurers</td><td>Home, car and pet cover can change in price</td></tr>\n<tr><td>TV Licensing</td><td>Your licence can move with you, but it must have the right address</td></tr></tbody></table>\n<h2>Moving house utilities checklist</h2>\n<p>You do not normally take your energy supplier with you. You close the account at the old home and become a customer of whoever supplies the new one. After that you are free to switch.</p>\n<ul><li>Tell your gas, electricity and water suppliers the moving date and give a forwarding address for the final bill</li><li>Ask the seller, landlord or agent who supplies the new home</li><li>Read every meter at the old home on the day you leave, and take a photo</li><li>Read every meter at the new home on the day you arrive, and take a photo</li><li>Send the opening readings to the new home's suppliers within a few days</li><li>If there is a prepayment meter, ask for the key or card and check whether any debt is on it</li><li>Check your broadband contract, because leaving early can mean a charge</li></ul>\n<h2>1 to 2 weeks before</h2>\n<ul><li>Confirm arrival times, parking and payment with the removal firm</li><li>Agree with your conveyancer or agent how and when keys are handed over</li><li>Use up food in the freezer, and defrost it the day before</li><li>Label boxes with the room they are going to, plus one line on what is inside</li><li>Take photos of the back of the TV and router before you unplug them</li><li>Pack a box to travel with you</li></ul>\n<h3>What goes in the box you keep with you</h3>\n<ul><li>Keys, ID, contracts and phone chargers</li><li>Kettle, mugs, snacks and water</li><li>Toilet roll, soap, towels and cleaning cloths</li><li>Medication, and bedding for the first night</li><li>Screwdriver, torch, light bulbs and scissors</li></ul>\n<h2>Moving day</h2>\n<ul><li>Take final meter readings</li><li>Check the loft, shed, cupboards and behind doors before the van leaves</li><li>If you rent, photograph every empty room to support your deposit claim</li><li>Lock up and hand over the keys as agreed</li><li>At the new home, find the stopcock, fuse box and gas meter</li><li>Check big items for damage before the removal team goes</li></ul>\n<p>When you buy, keys are released once the money has arrived, often in the early afternoon. Keep that gap in mind when you book the van.</p>\n<h2>Moving into a new house, the first week</h2>\n<ul><li>Test the smoke and carbon monoxide alarms</li><li>Consider changing the locks</li><li>Check your council tax band on GOV.UK</li><li>Put up curtains or blinds in bedrooms first</li><li>Compare energy tariffs once your opening readings are accepted</li></ul>\n<h2>Things people often forget</h2>\n<ul><li>Updating a pet's microchip details</li><li>Collecting things lent to neighbours or left at the dry cleaner</li><li>Cancelling or moving milk, paper and recipe box deliveries</li><li>Changing the delivery address saved in shopping apps</li><li>Leaving manuals and spare keys for the next people</li></ul>\n<h2>How to cut the cost of moving</h2>\n<p>Midweek dates are often cheaper than Fridays and month ends. Packing your own boxes saves money, but ask whether the firm's insurance still covers them. Give each company the same list of items, so the quotes can be compared fairly.</p>\n<p>Completion can also slip if someone in the chain is late. Ask about storage and waiting charges before you need them.</p>\n<h2>Still deciding where to go?</h2>\n<p>Compare places in our <a href=\"/top-uk-cities\">UK city guides</a>, or see how two big cities differ in <a href=\"/blog/cost-of-living/cost-of-living-london-vs-manchester\">London vs Manchester cost of living</a>. If this is your first purchase, the <a href=\"/blog/home-buying/first-time-buyer-guide-uk\">first-time buyer guide</a> lists the other costs to plan for, and the <a href=\"/calculators/mortgage\">mortgage calculator</a> shows your new monthly payment.</p>",
+    "faqs": [
+      {
+        "q": "What should I do first when moving house?",
+        "a": "Get removal quotes and check your notice period or expected completion date. Those two things set the timetable for everything else."
+      },
+      {
+        "q": "Who do I need to tell when I move house?",
+        "a": "Tell DVLA, both councils, HMRC, your bank, employer, pension providers, GP, insurers, TV Licensing and your utility suppliers. Royal Mail redirection helps catch anyone you miss."
+      },
+      {
+        "q": "How do I move my utilities to a new house?",
+        "a": "Give your current suppliers your moving date, take meter readings at both homes, and send the opening readings to the suppliers already serving the new home. You can switch after that."
+      },
+      {
+        "q": "How far ahead should I book a removal company?",
+        "a": "Ask for quotes six to eight weeks ahead. Book provisionally if you are buying, then confirm once contracts are exchanged."
+      },
+      {
+        "q": "Do I have to tell DVLA that I have moved?",
+        "a": "Yes. Your driving licence and vehicle log book must show your new address. Updating them online is free, and you can be fined for not doing it."
+      },
+      {
+        "q": "What is the cheapest day to move house?",
+        "a": "Midweek days away from the end of the month are usually easier to book and often cheaper than Fridays and weekends."
+      }
+    ]
   },
-
   {
-    slug: "stamp-duty-guide-2026",
-    category: "property-laws-taxes",
-    title: "Stamp Duty Guide: Rates, Reliefs and Examples for England, Scotland and Wales",
-    excerpt:
-      "Current Stamp Duty Land Tax bands, first-time buyer relief, the 5% additional property surcharge, and how LBTT in Scotland and LTT in Wales compare, with worked examples.",
-    metaTitle: "Stamp Duty Guide UK: Current Rates, Reliefs & Examples",
-    metaDescription:
-      "Current UK stamp duty rates: SDLT bands, first-time buyer relief, the 5% second home surcharge, and how LBTT in Scotland and LTT in Wales compare.",
-    author: "HomiqueGuide Editorial Team",
-    date: "2026-02-05",
-    updated: "2026-12-15",
-    content: `
-<p>In England and Northern Ireland, Stamp Duty Land Tax (SDLT) on a home is charged in bands: nothing on the first £125,000, then 2%, 5%, 10% and 12% on successive portions of the price. First-time buyers pay nothing up to £300,000. Buyers of additional homes pay an extra 5 percentage points on every band. Scotland and Wales have their own taxes with different rates.</p>
-<p>These rates have applied since 1 April 2025, and the Autumn Budget on 28 October 2026 left them unchanged. Below are the bands, the main reliefs and worked examples.</p>
-
-<h2>Standard SDLT rates in England and Northern Ireland</h2>
-<table>
-  <thead><tr><th>Portion of the price</th><th>Rate</th></tr></thead>
-  <tbody>
-    <tr><td>Up to £125,000</td><td>0%</td></tr>
-    <tr><td>£125,001 to £250,000</td><td>2%</td></tr>
-    <tr><td>£250,001 to £925,000</td><td>5%</td></tr>
-    <tr><td>£925,001 to £1.5 million</td><td>10%</td></tr>
-    <tr><td>Above £1.5 million</td><td>12%</td></tr>
-  </tbody>
-</table>
-<p>The tax is charged only on the portion of the price within each band, not on the whole price at the highest rate. That is a common misunderstanding.</p>
-
-<h2>Worked examples</h2>
-<table>
-  <thead><tr><th>Price</th><th>Home mover</th><th>First-time buyer</th><th>Additional property</th></tr></thead>
-  <tbody>
-    <tr><td>£250,000</td><td>£2,500</td><td>£0</td><td>£15,000</td></tr>
-    <tr><td>£295,000</td><td>£4,750</td><td>£0</td><td>£19,500</td></tr>
-    <tr><td>£400,000</td><td>£10,000</td><td>£5,000</td><td>£30,000</td></tr>
-    <tr><td>£500,000</td><td>£15,000</td><td>£10,000</td><td>£40,000</td></tr>
-    <tr><td>£600,000</td><td>£20,000</td><td>No relief: £20,000</td><td>£50,000</td></tr>
-  </tbody>
-</table>
-<p>Take £295,000 at standard rates: nothing on the first £125,000, 2% of the next £125,000 (£2,500), and 5% of the remaining £45,000 (£2,250), giving £4,750.</p>
-
-<h2>First-time buyer relief</h2>
-<p>If you and anyone you are buying with have never owned a home anywhere in the world, and you will live in the property, you pay:</p>
-<ul>
-  <li>0% on the first £300,000</li>
-  <li>5% on the portion from £300,001 to £500,000</li>
-</ul>
-<p>If the price is above £500,000, you cannot claim the relief and pay standard rates on the whole price. Buying with a partner who has owned before also rules out the relief. More on this in our <a href="/blog/home-buying/first-time-buyer-guide-uk">first-time buyer guide</a>.</p>
-
-<h2>The higher rates for additional properties</h2>
-<p>If you will own more than one residential property after the purchase, including a buy-to-let or second home, you pay an extra 5 percentage points on each band. This applies to purchases of £40,000 or more.</p>
-<p>If you are buying a new main home before selling your old one, you pay the higher rates at first but can claim a refund if you sell your previous main home within three years. Claims must be made within the time limits HMRC sets. Landlords should read our <a href="/blog/property-investing/buy-to-let-basics">buy-to-let guide</a>, which covers the surcharge alongside other costs.</p>
-
-<h2>Non-UK resident surcharge</h2>
-<p>Buyers who are not UK resident for SDLT purposes pay an extra 2% on top of the rates above. Residence for SDLT is based on time spent in the UK in the 12 months before the purchase, which is different from income tax residence.</p>
-
-<h2>Scotland: Land and Buildings Transaction Tax</h2>
-<p>For a main home in Scotland, LBTT is 0% up to £145,000, 2% to £250,000, 5% to £325,000, 10% to £750,000 and 12% above. First-time buyers have a nil band up to £175,000. Additional homes pay the 8% Additional Dwelling Supplement on the whole price. See our <a href="/blog/city-guides/living-in-edinburgh-guide">Edinburgh guide</a> for worked examples.</p>
-
-<h2>Wales: Land Transaction Tax</h2>
-<p>For a main home in Wales, LTT is 0% up to £225,000, then 6%, 7.5%, 10% and 12% on higher bands. Wales has no special first-time buyer relief, because the higher nil band applies to everyone. Additional properties pay higher rates set by the Welsh Revenue Authority. Check its website for current figures.</p>
-
-<h2>When and how stamp duty is paid</h2>
-<ul>
-  <li>An SDLT return must be filed and the tax paid within 14 days of completion.</li>
-  <li>Your conveyancer usually files the return and collects the tax from you before completion.</li>
-  <li>Stamp duty cannot normally be added to a residential mortgage, so you need the cash.</li>
-</ul>
-
-<h2>How stamp duty affects pricing</h2>
-<p>Because each band adds cost, prices just over a threshold can be harder to achieve. The £500,000 cut-off for first-time buyer relief matters most: at £500,000 a first-time buyer pays £10,000, while at £505,000 they pay £15,250 at standard rates. Sellers near this level should read our <a href="/blog/home-selling/how-to-price-your-home">guide to pricing your home</a>.</p>
-
-<h2>Special cases to check</h2>
-<ul>
-  <li><strong>Shared Ownership:</strong> you can choose to pay stamp duty on the share you buy or on the full market value. The choice affects later staircasing, so ask your conveyancer.</li>
-  <li><strong>Mixed-use property:</strong> a home with a shop or substantial land can be charged at non-residential rates, which are lower.</li>
-  <li><strong>Transfers between spouses</strong> on separation or divorce are often exempt.</li>
-  <li><strong>Gifts:</strong> if no money changes hands and no mortgage is taken on, there is usually no stamp duty, but taking on part of a mortgage counts as payment.</li>
-  <li><strong>Leasehold:</strong> new leases with significant rent can carry an extra charge on the rent element.</li>
-</ul>
-
-<h2>Common stamp duty mistakes</h2>
-<ul>
-  <li>Assuming first-time buyer relief applies when one buyer has owned a home before, even abroad.</li>
-  <li>Forgetting the surcharge when keeping a former home or inherited property.</li>
-  <li>Missing the deadline to reclaim the surcharge after selling a previous main home.</li>
-  <li>Relying on an online calculator for an unusual purchase without checking with a conveyancer.</li>
-</ul>
-
-<h2>Next steps</h2>
-<p>Add stamp duty to your budget before you make an offer, alongside fees and moving costs. Check monthly costs with the <a href="/calculators/mortgage">mortgage calculator</a>, and confirm your figure with the official GOV.UK stamp duty pages or your conveyancer, especially for unusual cases such as mixed-use property or shared ownership.</p>
-`,
-    faqs: [
-      { q: "What are the current stamp duty rates in England?", a: "0% up to £125,000, 2% to £250,000, 5% to £925,000, 10% to £1.5 million and 12% above, charged on each portion of the price." },
-      { q: "Do first-time buyers pay stamp duty?", a: "Not on homes up to £300,000. They pay 5% on the portion between £300,001 and £500,000. Above £500,000, standard rates apply to the whole price." },
-      { q: "How much stamp duty is there on a second home?", a: "An extra 5 percentage points on each band in England and Northern Ireland. On a £250,000 second home, the total is £15,000." },
-      { q: "Did the Autumn Budget 2026 change stamp duty?", a: "No. The 28 October 2026 Budget left residential stamp duty rates and the additional property surcharge unchanged." },
-      { q: "When do I have to pay stamp duty?", a: "Within 14 days of completion. Your conveyancer normally files the return and pays the tax on your behalf." },
-      { q: "Is stamp duty the same in Scotland and Wales?", a: "No. Scotland charges Land and Buildings Transaction Tax and Wales charges Land Transaction Tax, each with different bands and rules." },
-      { q: "Can I get the second home surcharge refunded?", a: "Yes, if you bought a new main home before selling your old one and you sell the old one within three years, subject to HMRC's claim deadlines." },
-    ],
+    "slug": "living-in-edinburgh-guide",
+    "category": "city-guides",
+    "title": "Living in Edinburgh, Best Areas to Live, Rent and Buying Costs",
+    "excerpt": "The best areas to live in Edinburgh for different budgets, what rent and council tax cost, how buying works in Scotland, and the rules for tenants and holiday lets.",
+    "metaTitle": "Living in Edinburgh, the Best Areas to Live and Costs",
+    "metaDescription": "Moving to Edinburgh? Compare the best areas to live by budget and lifestyle, see rents, tax and how buying a home in Scotland works, and plan your move.",
+    "author": "HomiqueGuide Editorial Team",
+    "date": "2026-02-15",
+    "updated": "2027-01-01",
+    "content": "<p>Edinburgh is a compact capital where most areas are a short bus, tram or bike ride from the centre. Families often look at Morningside, Corstorphine and Portobello, while Leith and Gorgie tend to give you more space for the money. An average home cost £305,000 in October 2026, and average private rent in the wider Lothian area was £1,408 a month.</p>\n<p>Scotland has its own property taxes, buying process and tenancy law, so advice written for England will not always apply.</p>\n<h2>Best areas to live in Edinburgh</h2>\n<table><thead><tr><th>Area</th><th>What it is like</th><th>Often suits</th></tr></thead><tbody><tr><td>Stockbridge and New Town</td><td>Georgian streets, independent shops, central</td><td>Professionals with a bigger budget</td></tr><tr><td>Marchmont and Bruntsfield</td><td>Tenement flats next to the Meadows</td><td>Students, sharers and couples</td></tr><tr><td>Morningside</td><td>Leafy, settled, good shopping street</td><td>Families</td></tr><tr><td>Leith</td><td>Waterfront, restaurants, tram to the centre</td><td>Buyers who want more space</td></tr><tr><td>Portobello</td><td>Beach, promenade, village feel</td><td>Families and sea swimmers</td></tr><tr><td>Corstorphine</td><td>Suburban houses near the airport and Edinburgh Park</td><td>Commuters and families</td></tr><tr><td>Newington and Southside</td><td>Close to the university, lots of flats</td><td>Students and university staff</td></tr><tr><td>Gorgie and Dalry</td><td>Tenement flats near the centre</td><td>First-time buyers on a tighter budget</td></tr></tbody></table>\n<h3>If you want to live centrally</h3>\n<p>Stockbridge and the New Town are walkable and attractive, and priced to match. Marchmont and Bruntsfield sit beside large parks and have a big student population, so flats there turn over quickly in late summer.</p>\n<h3>If you have children</h3>\n<p>Council schools take pupils by catchment area. Check the boundary on the City of Edinburgh Council website before you choose a home, because a street can fall just outside. Morningside, Corstorphine and Portobello all have family houses and green space or the beach close by.</p>\n<h3>If value comes first</h3>\n<p>Leith has changed quickly since the tram arrived and still has a wide mix of flats. Gorgie and Dalry are close to the centre, with many smaller tenement flats. Visit in the evening as well as the day.</p>\n<h2>What does it cost to live in Edinburgh?</h2>\n<table><thead><tr><th>Cost</th><th>Amount</th></tr></thead><tbody><tr><td>One-bedroom rent</td><td>£1,038 a month</td></tr><tr><td>Two-bedroom rent</td><td>£1,325 a month</td></tr><tr><td>Three-bedroom rent</td><td>£1,691 a month</td></tr><tr><td>Average home price</td><td>£305,000, up 3.1% in a year</td></tr><tr><td>Band D council tax, 2026 to 2027</td><td>£1,626, or about £2,278 with water and waste water</td></tr></tbody></table>\n<p>Rents are ONS averages for Lothian in November 2026, which covers more than the city. Homes in central Edinburgh often cost more. Old tenement flats can also be expensive to heat, so read the energy report before you commit.</p>\n<h2>How does buying a home in Scotland work?</h2>\n<ul><li><strong>Home Report.</strong> The seller must provide one. It includes a survey, a valuation and an energy report.</li><li><strong>Offers over.</strong> Many homes are listed this way, and buyers often bid above the figure.</li><li><strong>Closing date.</strong> When several people are interested, everyone submits one sealed bid through a solicitor.</li><li><strong>Missives.</strong> Once the solicitors conclude these letters, the deal is binding. This is usually earlier than in England.</li></ul>\n<p>Speak to a Scottish solicitor before you start viewing, because only a solicitor can submit your offer. If you have read about the English process, <a href=\"/blog/home-buying/how-long-does-conveyancing-take\">how long conveyancing takes</a> will show you how different the order is.</p>\n<h2>How much tax will you pay on a home?</h2>\n<p>Scotland charges Land and Buildings Transaction Tax, known as LBTT. The Scottish Budget for 2027 to 2028 keeps the home rates the same.</p>\n<table><thead><tr><th>Portion of the price</th><th>Rate</th></tr></thead><tbody><tr><td>Up to £145,000</td><td>0%</td></tr><tr><td>£145,001 to £250,000</td><td>2%</td></tr><tr><td>£250,001 to £325,000</td><td>5%</td></tr><tr><td>£325,001 to £750,000</td><td>10%</td></tr><tr><td>Above £750,000</td><td>12%</td></tr></tbody></table>\n<p>On an average £305,000 home you would pay £4,850, or £4,250 as a first-time buyer. If you already own another home, you usually pay an extra 8% of the whole price, which is £24,400 here. Our <a href=\"/blog/property-laws-taxes/stamp-duty-guide-2026\">stamp duty guide</a> compares this with the rest of the UK.</p>\n<h2>What are your rights if you rent?</h2>\n<p>Private tenancies in Scotland have no end date, and a landlord needs a legal reason to end one. Rent can rise once every 12 months with three months' notice, and you can ask a rent officer to check an increase.</p>\n<p>Councils can now ask for rent control areas, where rises would be limited to inflation plus 1%, up to 6%. We found no area in place at the start of January 2027. Good flats go quickly near the universities, so have your references and proof of income ready.</p>\n<h2>Can you run a holiday let in Edinburgh?</h2>\n<p>It is hard. Every short-term let needs a licence, and the whole city is a control area. If the property is not your main home you generally need planning permission as well, and it is often refused for tenement flats. Visitors have also paid a city levy on overnight stays since July 2026.</p>\n<p>A long-term let is usually simpler. Scottish taxpayers will pay higher rates on rental income from April 2027, so run the figures in our <a href=\"/blog/property-investing/buy-to-let-basics\">buy-to-let guide</a> with Scottish rates before you buy.</p>\n<h2>Getting around</h2>\n<p>Lothian buses cover most of the city, and the tram runs from the airport through the centre to Leith and Newhaven. Waverley station has direct trains to Glasgow and London. Many people live here without a car, and parking in the centre is controlled.</p>\n<p>For more on each part of the city, see the <a href=\"/top-uk-cities/edinburgh\">Edinburgh city guide</a>. If you are open to the west, <a href=\"/top-uk-cities/glasgow\">Glasgow</a> is under an hour away by train.</p>",
+    "faqs": [
+      {
+        "q": "What are the best areas to live in Edinburgh?",
+        "a": "Stockbridge and the New Town for central living, Morningside and Corstorphine for families, Portobello for the beach, and Leith or Gorgie for more affordable flats."
+      },
+      {
+        "q": "How much is rent in Edinburgh?",
+        "a": "Average private rent in Lothian, which includes Edinburgh, was £1,408 a month in November 2026. One-bedroom homes averaged £1,038 and two-bedroom homes £1,325."
+      },
+      {
+        "q": "Is buying a home in Scotland different from England?",
+        "a": "Yes. The seller provides a Home Report, many homes are sold at offers over, and the deal becomes binding when missives are concluded."
+      },
+      {
+        "q": "How much is LBTT on a £250,000 flat?",
+        "a": "£2,100 for a home mover and £1,500 for a first-time buyer. An additional home costs another £20,000."
+      },
+      {
+        "q": "Can I run an Airbnb in Edinburgh?",
+        "a": "You need a licence and, if it is not your main home, usually planning permission too. Permission is often refused for tenement flats."
+      },
+      {
+        "q": "Can my landlord evict me without a reason in Scotland?",
+        "a": "No. A landlord must use one of the legal grounds to end a private tenancy."
+      }
+    ]
   },
-
   {
-    slug: "uk-property-market-outlook-2026",
-    category: "property-market",
-    title: "UK Property Market Outlook: Where Prices, Rates and Rents Stand",
-    excerpt:
-      "The latest UK house price data, what the November 2026 Bank Rate rise means for mortgages, the effect of the Autumn Budget and Renters' Rights Act, and what to watch next.",
-    metaTitle: "UK Property Market Outlook: Prices, Rates & What to Watch",
-    metaDescription:
-      "UK housing market in December 2026: Nationwide and Lloyds price data, Bank Rate at 4%, Budget changes for landlords, renting reforms and dates to watch.",
-    author: "HomiqueGuide Editorial Team",
-    date: "2026-01-28",
-    updated: "2026-12-15",
-    content: `
-<p>As of mid-December 2026, the UK housing market has stalled rather than fallen sharply. Nationwide reported average prices flat on a year earlier in November, Lloyds (formerly Halifax) recorded a small annual fall, and borrowing costs rose after the Bank of England lifted Bank Rate to 4%. For buyers, that means more negotiating room; for sellers, it means pricing realistically matters more than it has for some time.</p>
-<p>This page sets out the current data and the policy changes shaping the market. It does not try to predict prices, because forecasts in a changing rate environment are unreliable. Instead it shows what to watch and how each development affects buyers, sellers and landlords.</p>
-
-<h2>House prices: the latest figures</h2>
-<table>
-  <thead><tr><th>Index</th><th>Latest reading</th><th>Annual change</th></tr></thead>
-  <tbody>
-    <tr><td>Nationwide (November 2026)</td><td>£273,104 average</td><td>0.0%, the weakest since January 2024</td></tr>
-    <tr><td>Lloyds, formerly Halifax (November 2026)</td><td>£297,055 average</td><td>-0.7%</td></tr>
-    <tr><td>ONS / HM Land Registry (September 2026)</td><td>Based on completed sales</td><td>+2.6%</td></tr>
-  </tbody>
-</table>
-<p>The indices differ because they measure different things. Nationwide and Lloyds use their own mortgage approvals at the offer stage, so they react faster. The official Land Registry figures use completed sales and arrive with a delay of about two months, which is why they still show growth.</p>
-<p>National averages hide large regional differences. Check local sold prices before drawing conclusions about your own area, and compare cities in our <a href="/top-uk-cities">UK city guides</a>.</p>
-
-<h2>Interest rates and mortgages</h2>
-<p>The Bank of England raised Bank Rate from 3.75% to 4% on 5 November 2026. The next decision is due on 17 December 2026, the day after November inflation figures are published, with the following one on 4 February 2027.</p>
-<p>For borrowers, the effects are:</p>
-<ul>
-  <li><strong>Tracker and SVR borrowers</strong> see payments rise directly with Bank Rate.</li>
-  <li><strong>Fixed-rate deals</strong> are priced from swap rates, which move on expectations. They can rise before any Bank Rate decision.</li>
-  <li><strong>People coming off older fixes</strong> taken when rates were lower face a payment jump when they remortgage.</li>
-</ul>
-<p>Our <a href="/blog/mortgages/fixed-vs-variable-mortgages">fixed vs variable guide</a> explains how to choose in this environment, and the <a href="/calculators/mortgage">mortgage calculator</a> shows what a rate change does to your payment.</p>
-
-<h2>What the Autumn Budget changed</h2>
-<p>The Budget on 28 October 2026 left stamp duty unchanged, including the 5% surcharge on additional homes and the 2% non-resident surcharge. Residential capital gains tax also stayed at 18% and 24%.</p>
-<p>For landlords, the main change is to income tax on property income. Separate property income rates were already legislated to start in April 2027 after the November 2025 Budget; landlords should check the final rates on GOV.UK when modelling returns. The Budget also confirmed that a new First Time Buyer ISA will replace the Lifetime ISA for new savers from April 2029.</p>
-<p>Earlier decisions still in the pipeline include a High Value Council Tax Surcharge on homes in England worth over £2 million, announced for April 2028.</p>
-
-<h2>The rental market and the Renters' Rights Act</h2>
-<p>The first phase of the Renters' Rights Act took effect in England on 1 May 2026, ending section 21 evictions and converting tenancies to periodic agreements. Rent increases are limited to once a year through a process tenants can challenge.</p>
-<p>The effect on supply is still being measured. Some smaller landlords have sold, citing tax and regulation, while others are staying and adjusting. A national landlord database and ombudsman are due to follow from late 2026 into 2028. Tenants should read our <a href="/blog/renting/tenant-rights-england">tenant rights guide</a>, and landlords our <a href="/blog/property-investing/buy-to-let-basics">buy-to-let guide</a>.</p>
-
-<h2>What this means for you</h2>
-<h3>Buyers</h3>
-<ul>
-  <li>Flat prices and fewer competing buyers can give you room to negotiate.</li>
-  <li>Get a mortgage offer secured, since rates can move before you complete.</li>
-  <li>Stress-test your budget at a rate one or two points higher than today's.</li>
-</ul>
-<h3>Sellers</h3>
-<ul>
-  <li>Price from recent sold evidence, not last year's peak asking prices.</li>
-  <li>Present the home well and have paperwork ready so buyers can move quickly.</li>
-</ul>
-<h3>Landlords</h3>
-<ul>
-  <li>Re-run your numbers with current rates and the April 2027 property income tax rates.</li>
-  <li>Check compliance under the Renters' Rights Act, and plan for registration on the new database.</li>
-</ul>
-
-<h2>Key dates to watch</h2>
-<ul>
-  <li><strong>17 December 2026:</strong> Bank of England rate decision.</li>
-  <li><strong>Early each month:</strong> Nationwide and Lloyds house price indices.</li>
-  <li><strong>4 February 2027:</strong> next scheduled Bank Rate decision.</li>
-  <li><strong>April 2027:</strong> new property income tax rates take effect.</li>
-</ul>
-
-<h2>Regional picture</h2>
-<p>Recent years have seen northern England, Scotland and Northern Ireland generally outperform London and the South East on price growth, partly because prices there started from a lower base relative to incomes. In a flatter market, areas where affordability is stretched tend to feel higher rates first. Use local sold prices and time-on-market data, rather than national headlines, to judge conditions where you are buying or selling.</p>
-
-<h2>How to read forecasts</h2>
-<p>Lenders, estate agents and economists publish annual price forecasts, and they often differ widely. Treat them as scenarios rather than predictions: most depend on assumptions about interest rates, which can change quickly. A forecast from a source with a commercial interest in more transactions deserves extra scepticism. Your own plans, budget and time horizon matter far more than any single prediction.</p>
-
-<h2>Next steps</h2>
-<p>Markets change month to month, so base decisions on your own numbers and local evidence rather than headlines. Use the <a href="/calculators/mortgage">mortgage calculator</a> and <a href="/calculators/roi">ROI calculator</a> to test your plans, and see our <a href="/advisor/buying">buying</a> and <a href="/advisor/selling">selling</a> advisors for step-by-step guidance.</p>
-`,
-    faqs: [
-      { q: "Are UK house prices falling?", a: "Broadly flat. Nationwide reported prices unchanged on a year earlier in November 2026, while Lloyds recorded a 0.7% annual fall. Regional trends vary." },
-      { q: "What is the Bank of England base rate now?", a: "Bank Rate is 4% after a rise from 3.75% on 5 November 2026. The next decision is on 17 December 2026." },
-      { q: "Why do house price indices show different figures?", a: "Nationwide and Lloyds use their own mortgage approvals and react quickly. Official Land Registry data uses completed sales and lags by about two months." },
-      { q: "Did the Autumn Budget 2026 change stamp duty?", a: "No. Stamp duty rates and surcharges were unchanged. The main property change was to income tax on rental income from April 2027." },
-      { q: "Is now a good time to buy a house in the UK?", a: "It depends on your finances and plans rather than market timing. Flat prices can help buyers negotiate, but check that you can afford payments if rates rise further." },
-      { q: "How has the Renters' Rights Act affected landlords?", a: "Since 1 May 2026, landlords in England cannot use section 21, tenancies are periodic, and rent can rise only once a year. A landlord database and ombudsman are due to follow." },
-    ],
+    "slug": "fixed-vs-variable-mortgages",
+    "category": "mortgages",
+    "title": "Fixed vs Tracker vs Variable Mortgage, Which Should You Choose?",
+    "excerpt": "Compare fixed, tracker, discount and standard variable rate mortgages in one table, see what a Bank Rate change does to your payment, and decide which one suits you.",
+    "metaTitle": "Fixed vs Tracker vs Variable Mortgage UK, How to Choose",
+    "metaDescription": "Fixed, tracker, discount or SVR? Compare how each UK mortgage rate works, what a base rate change does to your payment, and which one suits your plans.",
+    "author": "HomiqueGuide Editorial Team",
+    "date": "2026-02-10",
+    "updated": "2027-01-01",
+    "content": "<p>A fixed mortgage keeps your payment the same for a set period. A tracker moves up and down with the Bank of England's Bank Rate. Discount and standard variable rates move when your lender decides. Pick a fix if a higher payment would strain your budget. Consider a tracker if you could absorb a rise and want the freedom to leave early.</p>\n<p>Bank Rate is 4%. The Bank of England held it there on 17 December 2026 by five votes to four, with the other four members voting for 4.25%. The next decision is due on 4 February 2027.</p>\n<h2>Fixed, tracker, discount and SVR compared</h2>\n<table><thead><tr><th>Type</th><th>What sets the rate</th><th>Can your payment change?</th><th>Charge for leaving early</th></tr></thead><tbody>\n<tr><td>Fixed</td><td>Agreed at the start</td><td>No, until the fix ends</td><td>Usually yes</td></tr>\n<tr><td>Tracker</td><td>Bank Rate plus a set margin</td><td>Yes, when Bank Rate moves</td><td>Often low or none</td></tr>\n<tr><td>Discount</td><td>A set amount below the lender's SVR</td><td>Yes, when the lender changes its SVR</td><td>Varies by deal</td></tr>\n<tr><td>Standard variable rate (SVR)</td><td>The lender</td><td>Yes, at any time</td><td>Usually none</td></tr></tbody></table>\n<p>People often say \"variable mortgage\" when they mean any of the last three. The difference matters, because only a tracker is tied to a rate the lender does not control.</p>\n<h2>Fixed vs tracker mortgage</h2>\n<p>This is the choice most borrowers face. With a fix you know the cost for two, five or ten years, whatever the Bank of England does. You also give something up. If rates fall you keep paying the old rate, and leaving early usually means an early repayment charge, often a percentage of the loan that drops each year.</p>\n<p>A tracker might be set at Bank Rate plus 0.75%. With Bank Rate at 4%, you would pay 4.75%. If Bank Rate rose to 4.25%, you would pay 5%, normally from the following month. Check the small print for a collar, which is a floor your rate cannot drop below.</p>\n<h2>Tracker vs variable, what is the difference?</h2>\n<p>A tracker follows Bank Rate by a fixed margin written into your contract. A discount mortgage follows your lender's SVR, and the lender can move that by more or less than Bank Rate, or when Bank Rate has not changed at all. Two deals with the same starting rate can therefore behave very differently.</p>\n<p>The SVR itself is what you drop onto when a deal ends. It is usually much higher than the deals on offer, so few people benefit from staying on it for long. It can suit someone about to sell or repay the loan, since there is usually no exit charge.</p>\n<h2>What a rate rise does to your payment</h2>\n<p>These figures are for a £200,000 repayment mortgage over 25 years.</p>\n<table><thead><tr><th>Interest rate</th><th>Monthly payment</th></tr></thead><tbody>\n<tr><td>4.5%</td><td>£1,112</td></tr><tr><td>4.75%</td><td>£1,140</td></tr><tr><td>5%</td><td>£1,169</td></tr><tr><td>5.5%</td><td>£1,228</td></tr></tbody></table>\n<p>Each quarter-point rise adds close to £29 a month on this loan. Put your own balance into the <a href=\"/calculators/mortgage\">mortgage calculator</a> and test a rate two points higher. If that payment would mean missing other bills, a tracker is a risk you may not want.</p>\n<h2>Which one suits you?</h2>\n<p>A fix is likely to suit you if your budget is tight, you plan to stay put for the length of the deal, or you would worry every time rates are in the news.</p>\n<p>A tracker may suit you if you have savings to cover higher payments, expect to sell or repay a large sum soon, or want to switch to a fix later without a charge.</p>\n<h3>Two, five or ten years?</h3>\n<ul><li>Two years lets you review sooner, but you pay fees more often and take whatever rates are available then</li><li>Five years gives longer certainty and suits people settled in their home</li><li>Ten years gives the most certainty, though exit charges can last most of the term</li></ul>\n<p>Ask whether the deal is portable. A portable mortgage can move with you to a new home, if the lender approves the new loan.</p>\n<h2>Why fixed rates move when Bank Rate does not</h2>\n<p>Lenders price fixed deals from swap rates, which reflect where markets think Bank Rate is heading. By the time a change is announced, much of it may already be in the price. Waiting for a decision day does not guarantee a better deal.</p>\n<h2>Compare the whole cost</h2>\n<p>A low rate with a £1,499 fee can cost more than a slightly higher rate with no fee, especially on a smaller loan. Add up the payments over the deal period, then add the fees. Also check these points.</p>\n<ul><li>How much you can overpay each year, which is often 10% of the balance on a fix</li><li>How the early repayment charge falls year by year</li><li>Whether fees are added to the loan, because you then pay interest on them</li></ul>\n<h2>When your deal ends</h2>\n<p>Many lenders let you lock in a new deal three to six months ahead. You can take a product transfer with your current lender or remortgage elsewhere. Start early, since moving to a new lender involves checks and legal work.</p>\n<p>If you are struggling to pay, speak to your lender before you miss a payment. Under the Mortgage Charter, many borrowers can switch to interest-only payments for a short time or extend their term.</p>\n<h2>Next steps</h2>\n<p>Buying your first home? Start with the <a href=\"/blog/home-buying/first-time-buyer-guide-uk\">first-time buyer guide</a>, which covers deposits and borrowing limits. Landlords should read the <a href=\"/blog/property-investing/buy-to-let-basics\">buy-to-let guide</a>, because lenders test those loans differently. For the wider picture, see our <a href=\"/blog/property-market/uk-property-market-outlook-2026\">UK property market outlook</a>.</p>",
+    "faqs": [
+      {
+        "q": "Is a fixed or tracker mortgage better right now?",
+        "a": "It depends on how much risk your budget can take. Bank Rate is 4% and four of the nine rate setters voted for a rise in December 2026. A fix protects you from that, while a tracker gives flexibility if you can afford higher payments."
+      },
+      {
+        "q": "What is the difference between a tracker and a variable mortgage?",
+        "a": "A tracker follows Bank Rate by a set margin. Other variable mortgages follow the lender's own standard variable rate, which the lender can change when it chooses."
+      },
+      {
+        "q": "How does a variable rate mortgage work?",
+        "a": "Your interest rate can go up or down during the deal, so your monthly payment changes too. What triggers the change depends on whether it is a tracker, a discount deal or the lender's SVR."
+      },
+      {
+        "q": "What is a standard variable rate?",
+        "a": "It is the rate a lender moves you to when a fixed, tracker or discount deal ends. It is usually much higher than the deals on offer, so most people switch."
+      },
+      {
+        "q": "Can I leave a fixed mortgage early?",
+        "a": "Yes, but you will usually pay an early repayment charge. Check the schedule in your offer, and ask whether you can take the deal with you if you move."
+      },
+      {
+        "q": "Can I switch from a tracker to a fixed rate?",
+        "a": "Often yes. Many trackers have low or no early repayment charges, and some lenders let you move to one of their fixes. Check the terms before you sign up."
+      }
+    ]
   },
+  {
+    "slug": "stamp-duty-guide-2026",
+    "category": "property-laws-taxes",
+    "title": "Stamp Duty Rates 2027, How Much You Pay Across the UK",
+    "excerpt": "Current stamp duty bands for England and Northern Ireland, first-time buyer relief, second home rates, and the separate taxes in Scotland and Wales, with worked examples.",
+    "metaTitle": "Stamp Duty Rates 2027 with Bands, Reliefs and Examples",
+    "metaDescription": "See current stamp duty bands for England and Northern Ireland, first-time buyer relief, second home rates, plus Scotland and Wales, with worked examples.",
+    "author": "HomiqueGuide Editorial Team",
+    "date": "2026-02-05",
+    "updated": "2027-01-01",
+    "content": "<p>Stamp duty in England and Northern Ireland starts once a home costs more than £125,000. You pay 2% on the next part up to £250,000, 5% up to £925,000, 10% up to £1.5 million and 12% above that. First-time buyers pay nothing up to £300,000, and buyers of a second home pay 5 percentage points more on every band.</p>\n<p>These rates have applied since 1 April 2025, and the Budget on 28 October 2026 did not change them. Scotland and Wales have their own taxes.</p>\n<h2>Stamp duty rates for 2027</h2>\n<table><thead><tr><th>Portion of the price</th><th>Moving home</th><th>Second home or buy-to-let</th></tr></thead><tbody><tr><td>Up to £125,000</td><td>0%</td><td>5%</td></tr><tr><td>£125,001 to £250,000</td><td>2%</td><td>7%</td></tr><tr><td>£250,001 to £925,000</td><td>5%</td><td>10%</td></tr><tr><td>£925,001 to £1.5 million</td><td>10%</td><td>15%</td></tr><tr><td>Above £1.5 million</td><td>12%</td><td>17%</td></tr></tbody></table>\n<p>You pay each rate only on the part of the price inside that band. Going £1 over a limit does not raise the tax on the rest.</p>\n<h2>How much stamp duty will you pay?</h2>\n<table><thead><tr><th>Price</th><th>Moving home</th><th>First-time buyer</th><th>Second home</th></tr></thead><tbody><tr><td>£250,000</td><td>£2,500</td><td>£0</td><td>£15,000</td></tr><tr><td>£295,000</td><td>£4,750</td><td>£0</td><td>£19,500</td></tr><tr><td>£400,000</td><td>£10,000</td><td>£5,000</td><td>£30,000</td></tr><tr><td>£500,000</td><td>£15,000</td><td>£10,000</td><td>£40,000</td></tr><tr><td>£600,000</td><td>£20,000</td><td>£20,000, no relief</td><td>£50,000</td></tr></tbody></table>\n<p>Here is how £295,000 works for someone moving home. The first £125,000 is free. The next £125,000 at 2% is £2,500. The last £45,000 at 5% is £2,250. The total is £4,750.</p>\n<h2>First-time buyer stamp duty relief</h2>\n<p>You pay 0% up to £300,000 and 5% on the part from £300,001 to £500,000. Three conditions apply.</p>\n<ul><li>Nobody buying has ever owned a home, in the UK or abroad</li><li>You will live in the home</li><li>The price is £500,000 or less</li></ul>\n<p>Above £500,000 the relief disappears and you pay normal rates on everything. At £500,000 the bill is £10,000, and at £505,000 it is £15,250. Buying with a partner who has owned before also rules it out. To see where this tax sits among your other costs, use the budget in our <a href=\"/blog/home-buying/first-time-buyer-guide-uk\">first-time buyer guide</a>.</p>\n<h2>Stamp duty on a second home</h2>\n<p>The higher rates apply if you will own more than one home after the purchase and the price is £40,000 or more.</p>\n<p>If you buy a new main home before you sell the old one, you pay the higher rates first. You can claim the extra back if you sell the old home within three years, and HMRC sets a deadline for the claim. For a rental property there is no refund, so it has to be part of your <a href=\"/blog/property-investing/buy-to-let-basics\">buy-to-let sums</a>.</p>\n<h3>Buyers who live outside the UK</h3>\n<p>You pay another 2 percentage points on top. HMRC looks at how many days you spent in the UK in the 12 months before the purchase, which is not the same test as for income tax.</p>\n<h2>Scotland and Wales</h2>\n<table><thead><tr><th>Portion of the price in Scotland</th><th>LBTT rate</th></tr></thead><tbody><tr><td>Up to £145,000</td><td>0%</td></tr><tr><td>£145,001 to £250,000</td><td>2%</td></tr><tr><td>£250,001 to £325,000</td><td>5%</td></tr><tr><td>£325,001 to £750,000</td><td>10%</td></tr><tr><td>Above £750,000</td><td>12%</td></tr></tbody></table>\n<p>First-time buyers in Scotland pay nothing up to £175,000. A second home costs an extra 8% of the whole price. If you are moving north, our <a href=\"/blog/city-guides/living-in-edinburgh-guide\">guide to living in Edinburgh</a> explains how buying there works.</p>\n<table><thead><tr><th>Portion of the price in Wales</th><th>LTT, main home</th><th>LTT, second home</th></tr></thead><tbody><tr><td>Up to £180,000</td><td>0%</td><td>5%</td></tr><tr><td>£180,001 to £225,000</td><td>0%</td><td>8.5%</td></tr><tr><td>£225,001 to £250,000</td><td>6%</td><td>8.5%</td></tr><tr><td>£250,001 to £400,000</td><td>6%</td><td>10%</td></tr><tr><td>£400,001 to £750,000</td><td>7.5%</td><td>12.5%</td></tr><tr><td>£750,001 to £1.5 million</td><td>10%</td><td>15%</td></tr><tr><td>Above £1.5 million</td><td>12%</td><td>17%</td></tr></tbody></table>\n<p>Wales has no separate first-time buyer relief. The Welsh draft budget for 2027 to 2028 leaves these rates alone.</p>\n<h3>The same £300,000 home in each country</h3>\n<table><thead><tr><th>Buyer</th><th>England or Northern Ireland</th><th>Scotland</th><th>Wales</th></tr></thead><tbody><tr><td>Moving home</td><td>£5,000</td><td>£4,600</td><td>£4,500</td></tr><tr><td>First-time buyer</td><td>£0</td><td>£4,000</td><td>£4,500</td></tr><tr><td>Second home</td><td>£20,000</td><td>£28,600</td><td>£19,950</td></tr></tbody></table>\n<h2>When do you pay stamp duty?</h2>\n<p>You must file a return and pay within 14 days of completion in England and Northern Ireland. Your conveyancer normally does this and asks for the money before the completion date. You cannot usually add it to your mortgage, so keep it in cash along with the other bills that arrive in the <a href=\"/blog/home-buying/how-long-does-conveyancing-take\">final weeks of conveyancing</a>.</p>\n<h2>Special cases to check</h2>\n<ul><li><strong>Shared Ownership.</strong> You can pay on the share you buy or on the full value. The choice affects later steps, so ask your conveyancer.</li><li><strong>Home with a shop or large land.</strong> Lower non-residential rates may apply.</li><li><strong>Divorce or separation.</strong> Transfers between spouses are often exempt.</li><li><strong>Gifts.</strong> There is usually no tax if no money changes hands, but taking on part of a mortgage counts as payment.</li></ul>\n<h2>Mistakes to avoid</h2>\n<ul><li>Claiming first-time buyer relief when one of you once owned a home abroad</li><li>Forgetting the second home rates when you keep or inherit a property</li><li>Missing the deadline to claim a refund</li></ul>\n<p>If you are selling, note that buyers think about these limits too. Our guide to <a href=\"/blog/home-selling/how-to-price-your-home\">pricing your house</a> shows how a figure just above a tax limit can cost you viewings. Confirm your own bill with your conveyancer or the calculator on GOV.UK.</p>",
+    "faqs": [
+      {
+        "q": "What are the stamp duty rates in 2027?",
+        "a": "In England and Northern Ireland you pay 0% up to £125,000, 2% to £250,000, 5% to £925,000, 10% to £1.5 million and 12% above that."
+      },
+      {
+        "q": "Do first-time buyers pay stamp duty?",
+        "a": "Not on homes up to £300,000. They pay 5% on the part from £300,001 to £500,000. Above £500,000 there is no relief."
+      },
+      {
+        "q": "How much is stamp duty on a £300,000 house?",
+        "a": "£5,000 if you are moving home, nothing if you are a first-time buyer, and £20,000 for a second home in England or Northern Ireland."
+      },
+      {
+        "q": "How much is stamp duty on a second home?",
+        "a": "You pay 5 percentage points more on each band. A £250,000 second home costs £15,000 in stamp duty."
+      },
+      {
+        "q": "Did the Autumn Budget 2026 change stamp duty?",
+        "a": "No. Residential rates and the second home surcharge stayed the same."
+      },
+      {
+        "q": "When do I have to pay stamp duty?",
+        "a": "Within 14 days of completion. Your conveyancer usually files the return and pays it for you."
+      },
+      {
+        "q": "Can I get the second home surcharge back?",
+        "a": "Yes, if you bought a new main home first and sell the old one within three years. You must claim within HMRC's deadline."
+      }
+    ]
+  },
+  {
+    "slug": "uk-property-market-outlook-2026",
+    "category": "property-market",
+    "title": "UK House Price Forecast 2027, Will Prices Rise or Fall?",
+    "excerpt": "What Savills, Lloyds, Nationwide, Zoopla and the OBR expect for UK house prices in 2027, where prices stand now, and what it means if you are buying or selling.",
+    "metaTitle": "UK House Price Forecast 2027 and What Experts Expect",
+    "metaDescription": "Will UK house prices rise or fall in 2027? Compare forecasts from Savills, Lloyds, Nationwide and the OBR, with regional detail and what it means for you.",
+    "author": "HomiqueGuide Editorial Team",
+    "date": "2026-01-28",
+    "updated": "2027-01-01",
+    "content": "<p>Most forecasters expect UK house prices to barely move in 2027. Their figures run from a fall of 1.5% at Savills to a rise of up to 3% at Lloyds, and most sit close to 1%. Mortgage rates are the main reason they disagree.</p>\n<h2>UK house price forecasts for 2027</h2>\n<table><thead><tr><th>Forecaster</th><th>2027 forecast</th><th>Note</th></tr></thead><tbody><tr><td>Lloyds</td><td>0% to 3%</td><td>Published 16 December 2026</td></tr><tr><td>Office for Budget Responsibility</td><td>2.4%</td><td>October 2026 Budget forecast</td></tr><tr><td>Hamptons</td><td>1.5%</td><td>Great Britain</td></tr><tr><td>Nationwide</td><td>1%</td><td>Slow start, then a gradual recovery</td></tr><tr><td>Knight Frank</td><td>1%</td><td>Cut from 3%, existing homes only</td></tr><tr><td>Zoopla</td><td>0.5%</td><td>UK</td></tr><tr><td>Rightmove</td><td>A fall of 1%</td><td>Asking prices, not sale prices</td></tr><tr><td>Savills</td><td>A fall of 1.5%</td><td>Then growth of 3.5% in 2028</td></tr></tbody></table>\n<p>We checked these on 2 January 2027. Forecasts are often wrong. Nationwide started 2026 expecting growth of 3.5%, and its own index ended the year with none.</p>\n<h2>Where are UK house prices now?</h2>\n<table><thead><tr><th>Measure</th><th>Latest figure</th><th>Change in a year</th></tr></thead><tbody><tr><td>Official ONS average, October 2026</td><td>£273,000</td><td>Up 1.1%</td></tr><tr><td>Nationwide, November 2026</td><td>£273,104</td><td>No change</td></tr><tr><td>Lloyds, formerly Halifax, November 2026</td><td>£297,055</td><td>Down 0.7%</td></tr></tbody></table>\n<p>They differ because they count different things. Nationwide and Lloyds use their own mortgage approvals, so they react faster. The official figure uses completed sales and runs about two months behind.</p>\n<h2>What will decide house prices in 2027?</h2>\n<h3>Mortgage rates</h3>\n<p>The Bank of England raised its rate to 4% in November 2026 and held it there on 17 December by five votes to four. The four wanted another rise. The next decision is on 4 February 2027. If mortgage rates stay around 5%, Hamptons says small price falls become more likely.</p>\n<p>If your current deal ends this year, sort it out early. Our guide to <a href=\"/blog/mortgages/fixed-vs-variable-mortgages\">fixed and variable mortgages</a> helps you choose between certainty and flexibility.</p>\n<h3>Number of homes for sale</h3>\n<p>Rightmove counted 7% more homes on the market in December than a year before. More choice gives buyers room to negotiate.</p>\n<h3>Tax on landlords</h3>\n<p>Tax on rental income rises by 2 percentage points from April 2027 in England, Wales and Northern Ireland. Some landlords may sell. If you let a home or plan to, see what the change does to profit in our <a href=\"/blog/property-investing/buy-to-let-basics\">buy-to-let guide</a>.</p>\n<p>Stamp duty did not change in the October Budget. A yearly surcharge on homes worth over £2 million in England is planned for April 2028.</p>\n<h2>Which regions may do better?</h2>\n<p>London and the South are weaker than the rest. London prices fell 3.8% in the year to October 2026, and Inner London fell 6.9%. Over the same year prices rose 3.1% in Scotland and 3.0% in Wales.</p>\n<p>Forecasters expect cheaper areas to keep doing better, because buyers there are less stretched. Knight Frank expects a 3% fall in the most expensive parts of central London. A national figure tells you little about your street, so check local sold prices too.</p>\n<h2>What it means for you</h2>\n<h3>If you are buying</h3>\n<ul><li>You have time to compare homes and room to offer below the asking price.</li><li>Get a mortgage offer in place, since rates can change before you complete.</li><li>Test your budget at a rate one or two points higher in the <a href=\"/calculators/mortgage\">mortgage calculator</a>.</li></ul>\n<p>If this is your first home, start with the deposit and costs in our <a href=\"/blog/home-buying/first-time-buyer-guide-uk\">first-time buyer guide</a>. Saving £10,000 on the price helps less if the monthly payment is too high.</p>\n<h3>If you are selling</h3>\n<ul><li>Use sold prices from the last few months, not what homes were listed at last spring.</li><li>Set the right figure on day one, because reductions are common in a slow market. Here is how to <a href=\"/blog/home-selling/how-to-price-your-home\">price a house to sell</a>.</li></ul>\n<h3>If you are staying put</h3>\n<p>A flat year changes little. What matters is the rate on your next mortgage deal.</p>\n<h2>Should you wait to buy?</h2>\n<p>Waiting for a big fall is a gamble, because no major forecaster expects one. Waiting does make sense if your job is uncertain, your deposit is thin, or you may move again within a few years. Otherwise, choose a home you can afford at today's rate and plan to stay long enough to ride out a flat spell.</p>\n<h2>Dates to watch</h2>\n<table><thead><tr><th>Date</th><th>What happens</th></tr></thead><tbody><tr><td>Early each month</td><td>Nationwide and Lloyds house price reports</td></tr><tr><td>4 February 2027</td><td>Bank of England decision</td></tr><tr><td>6 April 2027</td><td>New tax rates on rental income</td></tr></tbody></table>",
+    "faqs": [
+      {
+        "q": "Will UK house prices fall in 2027?",
+        "a": "Most forecasters expect little change. Savills expects a 1.5% fall and Lloyds a rise of up to 3%. Falls are more likely in London and the South than in the North and Scotland."
+      },
+      {
+        "q": "What is the average UK house price?",
+        "a": "£273,000 in October 2026 on the official ONS measure, up 1.1% in a year."
+      },
+      {
+        "q": "Will mortgage rates go down in 2027?",
+        "a": "Nobody knows. The Bank of England held its rate at 4% in December 2026, but four of nine members wanted a rise, so do not plan around a cut."
+      },
+      {
+        "q": "Is 2027 a good time to buy a house in the UK?",
+        "a": "It can be if you can afford the payment at today's rate and plan to stay for several years. Buyers have more choice and more room to negotiate than in recent years."
+      },
+      {
+        "q": "What happens to house prices after 2027?",
+        "a": "Savills expects growth to return in 2028, with a rise of 3.5% that year. Forecasts that far ahead are very uncertain."
+      },
+      {
+        "q": "Why do house price figures differ?",
+        "a": "Nationwide and Lloyds use their own mortgage approvals. The official figure uses completed sales and arrives about two months later."
+      }
+    ]
+  }
 ];

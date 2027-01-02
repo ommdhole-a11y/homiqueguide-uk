@@ -5,6 +5,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import http from "node:http";
 import { spawn, spawnSync } from "node:child_process";
+import { ukPostsA } from "../src/data/blogPostsA.js";
+import { ukPostsB } from "../src/data/blogPostsB.js";
 
 const API = 4997, WEB = 4998, SITE = `http://127.0.0.1:${WEB}`;
 const NEXT = "node_modules/next/dist/bin/next";
@@ -12,7 +14,9 @@ const env = { ...process.env, NODE_ENV: "production", NEXT_DIST: ".next-test", N
 
 const story = { slug: "test-story", title: "Test story about rates", category: "rates", date: "2026-12-20", updatedAt: "2026-12-20", excerpt: "A short summary that is long enough to be a search description.", content: "<p>The story text.</p>", words: 4 };
 const post = { slug: "test-guide", title: "Test guide to buying", category: "home-buying", date: "2026-12-20", updatedAt: "2026-12-20", excerpt: "A short summary that is long enough to be a search description.", content: "<p>The guide text. <a href=\"https://example.com/\">Outside</a></p>", words: 4, faqs: [] };
-const answers = { "/news": [story], "/news/test-story": story, "/news/never-read": story, "/posts": [post], "/posts/home-buying/test-guide": post, "/faqs": [], "/seo-pages": [], "/settings": {} };
+// The live guides come from the admin panel; the copies in the code stand in for them.
+const guides = [...ukPostsA, ...ukPostsB];
+const answers = { "/news": [story], "/news/test-story": story, "/news/never-read": story, "/posts": [post, ...guides], "/posts/home-buying/test-guide": post, ...Object.fromEntries(guides.map((g) => [`/posts/${g.category}/${g.slug}`, g])), "/faqs": [], "/seo-pages": [], "/settings": {} };
 let down = false, web;
 const api = http.createServer((req, res) => {
   const data = answers[req.url.replace("/api/public/UK", "")];
@@ -57,9 +61,7 @@ test("every page in the sitemap opens, with one heading, a title and no broken l
     for (const m of html.matchAll(/<img [^>]*>/g)) for (const f of m[0].matchAll(/\/images\/[\w./-]+\.webp/g)) images.add(f[0]);
   }));
   for (const f of images) if (!fs.existsSync(`public${f}`)) bad.push(`missing ${f}`);
-  // Guides kept in the admin panel are not in the made-up API, so those links are left out.
-  const inAdmin = (l) => /^\/blog\/[^/]+\/[^/]+$/.test(l);
-  for (const l of links) if (!inAdmin(l) && !pages.includes(l)) { const { status } = await get(l); if (status !== 200) bad.push(`link ${l} ${status}`); }
+  for (const l of links) if (!pages.includes(l)) { const { status } = await get(l); if (status !== 200) bad.push(`link ${l} ${status}`); }
   assert.deepEqual(bad, []);
 });
 

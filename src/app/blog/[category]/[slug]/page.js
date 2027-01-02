@@ -50,7 +50,7 @@ export default async function BlogPostPage({ params: paramsPromise }) {
       <div className="relative z-10 -mt-20 px-4 pb-16 sm:px-6">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
           <article className="min-w-0">
-            <div className="aspect-[21/9] overflow-hidden rounded-3xl shadow-[0_24px_60px_-24px_rgba(30,27,75,0.35)]">
+            <div className="aspect-video overflow-hidden rounded-3xl shadow-[0_24px_60px_-24px_rgba(30,27,75,0.35)]">
               <PostCover post={post} big />
             </div>
             <div className="mt-7">

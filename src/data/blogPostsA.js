@@ -1,468 +1,297 @@
-// UK blog posts, part A. Rewritten December 2026 against current rules.
-// Figures are checked against GOV.UK and lender data at the time of writing.
+// UK blog posts, part A. A spare copy of the live posts, taken on 2 January 2027 and
+// shown only when the API has never answered. Edit posts in the admin panel, not here.
 
 export const ukPostsA = [
   {
-    slug: "first-time-buyer-guide-uk",
-    category: "home-buying",
-    title: "First-Time Buyer Guide UK: Deposits, Schemes, Costs and Steps",
-    excerpt:
-      "How much deposit you really need, which schemes still help first-time buyers, what you pay on top of the price, and the order of steps from saving to getting the keys.",
-    metaTitle: "First-Time Buyer Guide UK (2026): Deposit, Schemes & Costs",
-    metaDescription:
-      "UK first-time buyer guide: deposits, 95% mortgages, the Lifetime ISA, Shared Ownership, stamp duty relief, hidden costs and every step to completion.",
-    author: "HomiqueGuide Editorial Team",
-    date: "2026-03-15",
-    updated: "2026-12-15",
-    content: `
-<p>Most first-time buyers in the UK need a deposit of at least 5% of the purchase price, a mortgage of roughly four to four-and-a-half times their household income, and a separate pot of a few thousand pounds for fees. If you are buying in England or Northern Ireland for £300,000 or less, you pay no stamp duty at all.</p>
-<p>That is the short answer. The rest of this guide explains how each piece works, which government schemes are still open, and the order in which things happen so you are not caught out halfway through.</p>
-
-<h2>How much can you borrow?</h2>
-<p>Lenders start with income. A common cap is 4.5 times your gross annual income, or the combined income of two applicants. Some lenders go to 5 or 5.5 times for higher earners or certain professions, but they then look harder at your spending.</p>
-<p>Income is only the starting point. Lenders also check:</p>
-<ul>
-  <li><strong>Committed spending</strong> such as car finance, credit card balances, student loan repayments and childcare.</li>
-  <li><strong>Your credit file</strong>, including missed payments, defaults and how much of your available credit you use.</li>
-  <li><strong>Whether you could cope if rates rose</strong>. Lenders test repayments at a higher rate than the one you will actually pay.</li>
-</ul>
-<p>Our <a href="/calculators/mortgage">mortgage calculator</a> shows the monthly cost at different rates and terms. As a rough guide, a £200,000 repayment mortgage over 25 years costs about £1,112 a month at 4.5% and about £1,228 at 5.5%. Bank Rate rose to 4% in November 2026, so check live rates before you rely on any figure.</p>
-
-<h2>How big a deposit do you need?</h2>
-<p>The minimum is usually 5%, through a 95% loan-to-value (LTV) mortgage. The government's Mortgage Guarantee Scheme, which supports these loans, was made permanent in 2025, so 95% products remain widely available.</p>
-<p>A bigger deposit still pays. Rates tend to fall at each 5% step (90%, 85%, 75% LTV and so on), and a larger deposit leaves you less exposed if prices dip. With UK prices broadly flat over the year to November 2026 according to Nationwide, a thin deposit can leave little equity when you come to remortgage.</p>
-
-<table>
-  <thead><tr><th>Deposit</th><th>On a £250,000 home</th><th>What it usually means</th></tr></thead>
-  <tbody>
-    <tr><td>5%</td><td>£12,500</td><td>Fewer lenders, higher rates, strict affordability checks</td></tr>
-    <tr><td>10%</td><td>£25,000</td><td>Wider choice and noticeably better rates</td></tr>
-    <tr><td>15% or more</td><td>£37,500+</td><td>Access to most mainstream deals</td></tr>
-  </tbody>
-</table>
-
-<h2>Schemes that can help first-time buyers</h2>
-<h3>Lifetime ISA</h3>
-<p>If you are aged 18 to 39 you can open a Lifetime ISA and pay in up to £4,000 a year. The government adds a 25% bonus, worth up to £1,000 a year. The account must be open for at least 12 months before you use it, and the home must cost £450,000 or less. Buying above that cap triggers a withdrawal charge, which the government reduced from October 2026.</p>
-<p>The government has also confirmed that a new First Time Buyer ISA will replace the Lifetime ISA for new savers from April 2029, keeping the £450,000 cap and removing the upper age limit. Existing accounts are not affected yet. Check GOV.UK for the current rules.</p>
-<h3>Shared Ownership</h3>
-<p>You buy a share of a home, typically between 10% and 75%, and pay rent to a housing association on the rest. You can buy more shares later, a process called staircasing. It lowers the deposit and mortgage you need, but you pay rent, service charges and ground rent on top, so compare the total monthly cost with buying outright on a smaller home.</p>
-<h3>Help to Buy</h3>
-<p>The Help to Buy equity loan closed to new buyers in 2023. If a website still promotes it, the information is out of date.</p>
-
-<h2>Stamp duty for first-time buyers</h2>
-<p>In England and Northern Ireland, first-time buyers pay no Stamp Duty Land Tax on the first £300,000 and 5% on the portion between £300,001 and £500,000. If the price is above £500,000, the relief disappears and you pay standard rates on the whole amount.</p>
-<ul>
-  <li>£295,000 purchase: £0 for a first-time buyer, compared with £4,750 at standard rates.</li>
-  <li>£400,000 purchase: £5,000 for a first-time buyer, compared with £10,000.</li>
-</ul>
-<p>Scotland and Wales use their own taxes, Land and Buildings Transaction Tax and Land Transaction Tax, with different bands. Our <a href="/blog/property-laws-taxes/stamp-duty-guide-2026">stamp duty guide</a> covers all three.</p>
-
-<h2>The costs on top of your deposit</h2>
-<p>Budget for these before you start viewing:</p>
-<ul>
-  <li><strong><a href="/blog/home-buying/how-long-does-conveyancing-take">Conveyancing</a>:</strong> solicitor or licensed conveyancer fees plus searches and Land Registry fees.</li>
-  <li><strong>Survey:</strong> a RICS Level 2 survey suits most modern homes; choose Level 3 for older or altered properties. See <a href="/blog/home-buying/what-house-survey-do-i-need">which house survey you need</a>.</li>
-  <li><strong>Mortgage fees:</strong> arrangement fees can be added to the loan, but you then pay interest on them.</li>
-  <li><strong>Moving costs:</strong> removals, basic furniture, and buildings insurance from exchange of contracts.</li>
-  <li><strong>Leasehold costs:</strong> on flats, service charges and ground rent can change what is affordable.</li>
-</ul>
-
-<h2>The buying process, step by step</h2>
-<ol>
-  <li><strong>Check your credit file</strong> with the main agencies and fix errors early.</li>
-  <li><strong>Get an agreement in principle</strong> so agents take your offers seriously.</li>
-  <li><strong>Choose an area</strong> using our <a href="/top-uk-cities">UK city guides</a> and local transport, school and flood-risk information.</li>
-  <li><strong>View and offer.</strong> Your offer in England and Wales is not legally binding until exchange.</li>
-  <li><strong>Instruct a conveyancer and book a survey</strong> as soon as the offer is accepted.</li>
-  <li><strong>Apply for the full mortgage</strong>; the lender will value the property.</li>
-  <li><strong>Exchange contracts</strong>, pay the deposit to your conveyancer, and arrange buildings insurance.</li>
-  <li><strong>Complete</strong>, collect the keys, and file the stamp duty return within 14 days (your conveyancer normally does this).</li>
-</ol>
-<p>In Scotland the order differs: sellers provide a Home Report up front, and a deal becomes binding earlier when missives are concluded.</p>
-
-<h2>Common mistakes first-time buyers make</h2>
-<ul>
-  <li>Spending the whole budget on the price and leaving nothing for fees or furniture.</li>
-  <li>Taking out new credit, such as a car loan, between the agreement in principle and completion.</li>
-  <li>Skipping the survey on a lender valuation alone. A valuation protects the lender, not you.</li>
-  <li>Not reading the lease on a flat, including the years remaining and service charge history.</li>
-  <li>Choosing a mortgage on rate alone without comparing fees and early repayment charges.</li>
-</ul>
-
-<h2>Leasehold, new builds and other things to check</h2>
-<p>Many first homes are flats, and most flats in England and Wales are leasehold. Ask for the lease length early: lenders can be cautious below about 80 to 85 years, and extending a short lease costs money. Check the service charge history and any planned major works, which can mean large one-off bills. Our <a href="/blog/property-laws-taxes/leasehold-vs-freehold">leasehold vs freehold guide</a> lists the questions to ask. If you are the only buyer, read <a href="/blog/home-buying/buying-a-house-on-your-own">buying a house on your own</a> too.</p>
-<p>New-build homes can come with incentives such as paid legal fees, but compare the price with resales nearby, and check the warranty and the timescale for completion before you commit.</p>
-
-<h2>Where to go next</h2>
-<p>Start with numbers you can trust: run your budget through the <a href="/calculators/mortgage">mortgage calculator</a>, then read our <a href="/blog/mortgages/fixed-vs-variable-mortgages">fixed vs variable mortgage guide</a> before you speak to a broker. For a structured plan from saving to completion, our <a href="/advisor/buying">home buying advisor</a> walks through each stage in order.</p>
-`,
-    faqs: [
-      { q: "What is the minimum deposit for a first-time buyer in the UK?", a: "Usually 5% of the purchase price, through a 95% loan-to-value mortgage. A 10% or larger deposit opens up more lenders and lower rates." },
-      { q: "Do first-time buyers pay stamp duty in England?", a: "Not on homes up to £300,000. Between £300,001 and £500,000 they pay 5% on the part above £300,000. Above £500,000 the relief does not apply and standard rates are charged." },
-      { q: "Is Help to Buy still available?", a: "No. The Help to Buy equity loan closed to new applications in 2023. The Lifetime ISA, Shared Ownership and 95% mortgages backed by the Mortgage Guarantee Scheme are the main routes now." },
-      { q: "How much can I borrow on my salary?", a: "Most lenders cap borrowing at around 4.5 times gross income, sometimes up to 5.5 times for higher earners. Your credit history and monthly commitments can reduce that figure." },
-      { q: "Can I use a Lifetime ISA if the home costs more than £450,000?", a: "You can withdraw the money, but you pay a withdrawal charge because the home is over the cap. The government reduced this charge from October 2026; check GOV.UK for the current rate." },
-      { q: "How long does buying a first home take?", a: "Often three to four months from accepted offer to completion in England and Wales, but chains, leasehold enquiries and mortgage delays can make it longer." },
-    ],
+    "slug": "what-house-survey-do-i-need",
+    "category": "home-buying",
+    "title": "What House Survey Do I Need? Level 2 vs Level 3 Compared",
+    "excerpt": "Match the survey to the home you are buying, compare Level 2 and Level 3 side by side, and see what to do when the report brings bad news.",
+    "metaTitle": "What House Survey Do I Need? Level 2 vs Level 3 Guide",
+    "metaDescription": "Choose the right RICS house survey for your home. Compare Level 1, 2 and 3 by age, condition and cost, and see what to do if the report finds problems.",
+    "author": "HomiqueGuide Editorial",
+    "date": "2027-01-04",
+    "updated": "2027-01-01",
+    "content": "<p>Most buyers of a conventional home in reasonable condition need a Level 2 survey. Choose a Level 3 if the home is more than about 50 years old, unusual, in poor condition or due for major work. A Level 1 only suits a standard, modern home that already looks sound, and a brand-new home needs a snagging survey instead.</p>\n<p>A survey is your choice, not a legal requirement. It is also one of the few checks in the buying process that works purely for you.</p>\n<h2>Which survey suits your home?</h2>\n<table><thead><tr><th>The home you are buying</th><th>Survey to consider</th><th>Why</th></tr></thead><tbody><tr><td>New build</td><td>Snagging survey</td><td>Looks for unfinished or poor work the builder should put right</td></tr><tr><td>Modern, standard, good condition</td><td>Level 1 or Level 2</td><td>Level 1 confirms the basics. Level 2 adds advice</td></tr><tr><td>Conventional house or flat, reasonable condition</td><td>Level 2</td><td>Covers visible defects, repairs and upkeep</td></tr><tr><td>Over about 50 years old, altered or run-down</td><td>Level 3</td><td>Goes further into structure and condition</td></tr><tr><td>Listed, thatched, timber-framed or otherwise unusual</td><td>Level 3</td><td>Needs a surveyor who knows that type of building</td></tr></tbody></table>\n<p>Age is a guide rather than a rule. A well-kept 1970s semi may be fine with a Level 2, while a 1990s house with a large extension and cracked walls may deserve a Level 3. If you are torn, describe the home to the surveyor and ask which level they would use, and why.</p>\n<h2>Level 2 vs Level 3 survey, side by side</h2>\n<table><thead><tr><th>Point</th><th>Level 2</th><th>Level 3</th></tr></thead><tbody><tr><td>Older name</td><td>HomeBuyer Report</td><td>Building Survey</td></tr><tr><td>Best for</td><td>Conventional homes in reasonable condition</td><td>Older, altered, unusual or run-down homes</td></tr><tr><td>How deep it goes</td><td>Visible defects, with advice on repairs and upkeep</td><td>Closer look at structure, with more on causes and repairs</td></tr><tr><td>Valuation</td><td>Optional</td><td>Not usually included, so ask</td></tr><tr><td>Typical price</td><td>About £400 to £1,000</td><td>About £600 to £1,500 or more</td></tr></tbody></table>\n<p>The prices are ranges quoted by UK comparison and conveyancing sites in 2026. Large or unusual homes cost more. If the gap between two quotes is small and the home is old, the Level 3 is usually the better buy.</p>\n<h2>What does each survey level cover?</h2>\n<h3>Level 1</h3>\n<p>The simplest report. It gives traffic-light ratings for the condition of the home and flags significant problems, without much detail or advice. It used to be called a Condition Report.</p>\n<h3>Level 2</h3>\n<p>The usual choice. It covers everything in Level 1 and adds advice on repairs and maintenance. It should point out issues such as damp and subsidence, along with anything that may affect the value. You may still hear it called a HomeBuyer Report. You can buy it with or without a valuation.</p>\n<h3>Level 3</h3>\n<p>The most thorough option, once known as a Building Survey. The surveyor examines the structure and condition more closely, lists defects and advises on repairs. You can ask for likely repair costs and timings, but agree that before you book.</p>\n<h2>What will a survey miss?</h2>\n<p>A Level 2 is non-intrusive. The surveyor will not move heavy furniture or lift floorboards, so a hidden problem can stay hidden. A surveyor is also not an electrician, a gas engineer or a drainage contractor.</p>\n<p>If the report recommends a specialist check, treat it as part of the survey rather than an optional extra. These are the common ones.</p>\n<ul><li>an electrical inspection of old or altered wiring</li><li>a boiler and gas safety check</li><li>a CCTV drain survey</li><li>a structural engineer's view on cracks or movement</li><li>an independent damp report from someone who is not selling the treatment</li></ul>\n<h2>How much does a house survey cost?</h2>\n<p>Expect to pay from a few hundred pounds for a Level 1 to more than £1,000 for more detailed work, according to Which?. The price depends on the size, type and location of the home. Which? puts a snagging survey at around £300 to £600.</p>\n<p>Get at least three quotes for the same level, and check whether VAT and a valuation are included. A cheap quote is poor value if the surveyor has never worked on your type of home.</p>\n<h2>Is a mortgage valuation the same as a survey?</h2>\n<p>No. The valuation is for your lender, which wants to know that the home is worth roughly what you are paying. Sometimes nobody visits the property at all. A valuation will not give you a list of defects, so do not read \"valuation approved\" as \"the house is fine\".</p>\n<h2>When should you book the survey?</h2>\n<p>Book it once your offer is accepted, and get the report back before you exchange contracts. In England and Wales an offer is not legally binding until exchange, so this is your window to ask questions, renegotiate or walk away.</p>\n<p>Before the visit, tell the surveyor about anything that worried you at the viewing, such as a musty room, a sloping floor, fresh paint on one wall. Afterwards, ask for a phone call. Ten minutes of conversation often tells you which red ratings matter and which are routine.</p>\n<h2>What should you do if the survey is bad?</h2>\n<ol><li><strong>Sort the findings.</strong> Separate urgent and costly problems from ordinary maintenance. Almost every older home will have some of the second kind.</li><li><strong>Price the big items.</strong> Get written quotes from suitable trades, not guesses.</li><li><strong>Go back to the seller.</strong> You can ask for a lower price, or for the work to be done before exchange. A £10,000 repair backed by a quote is a much stronger case than \"the survey was bad\".</li><li><strong>Tell your conveyancer.</strong> Missing building regulations approval, shared drains and guarantees are legal questions as well as practical ones. Expect them to add time to the <a href=\"/blog/home-buying/how-long-does-conveyancing-take\">conveyancing</a>.</li><li><strong>Be ready to leave.</strong> Losing the survey fee hurts less than buying a problem you cannot afford to fix.</li></ol>\n<h2>Do you need a survey in Scotland?</h2>\n<p>Usually you start with the seller's Home Report. It includes a single survey, an energy report and a property questionnaire. Some homes are exempt, including new builds. Read the date and the repair categories carefully, and consider your own specialist checks for an older or altered property.</p>\n<h2>Do you need a survey on a flat?</h2>\n<p>It is worth having one, but a surveyor may see little of the roof, outside walls and shared areas. Most flats are leasehold, so you could still be billed for work on them. Ask for the service charge accounts and any planned works, and read how <a href=\"/blog/property-laws-taxes/leasehold-vs-freehold\">leasehold and freehold</a> differ before you commit.</p>\n<h2>How to choose a surveyor</h2>\n<p>If the home was built before 1919, make sure the surveyor has the right experience, because older buildings are put together differently. Look for someone who is regulated by RICS or belongs to the Residential Property Surveyors Association. An estate agent or lender may recommend one. They must tell you if they receive a referral fee, and you do not have to use their suggestion.</p>\n<p>Ask who will carry out the visit, how many similar homes they have surveyed nearby, when you will get the report and whether you can call them about it. </p>\n<p>The survey fee is one of several costs that fall due before you move, and our <a href=\"/blog/home-buying/first-time-buyer-guide-uk\">first-time buyer guide</a> lists the rest. For the wider process, follow the <a href=\"/advisor/buying\">home buying advisor</a>.</p>",
+    "faqs": [
+      {
+        "q": "Is a Level 2 survey enough?",
+        "a": "Usually, if the home is a conventional type in reasonable condition. For a home over about 50 years old, or one that is altered, unusual or in poor repair, a Level 3 is the safer choice."
+      },
+      {
+        "q": "Do I legally need a survey to buy a house?",
+        "a": "No. A survey is optional. Your lender will arrange its own valuation, but that is for the lender and does not replace a survey."
+      },
+      {
+        "q": "Can I renegotiate after a survey?",
+        "a": "Yes. In England and Wales the price can still be negotiated until contracts are exchanged. Written repair quotes make your case stronger."
+      },
+      {
+        "q": "Does a new build need a survey?",
+        "a": "A snagging survey is the better fit. It lists unfinished or faulty work for the developer to correct."
+      },
+      {
+        "q": "Do I need a survey on a flat?",
+        "a": "It is worth having one. Ask how much of the roof, outside walls and shared areas the surveyor can see, and ask your conveyancer about planned major works."
+      }
+    ]
   },
-
   {
-    slug: "how-to-price-your-home",
-    category: "home-selling",
-    title: "How to Price Your Home to Sell in the UK Without Underselling",
-    excerpt:
-      "A step-by-step way to set an asking price that attracts buyers: using sold prices, agent valuations, portal search brackets and stamp duty thresholds.",
-    metaTitle: "How to Price Your Home to Sell in the UK | Seller's Guide",
-    metaDescription:
-      "Set the right asking price for your UK home using sold prices, three agent valuations, portal search bands and stamp duty thresholds, and know when to reduce.",
-    author: "HomiqueGuide Editorial Team",
-    date: "2026-03-10",
-    updated: "2026-12-15",
-    content: `
-<p>The right asking price for your home is the figure that matches what similar homes nearby have actually sold for recently, adjusted honestly for condition, and positioned so it appears in the online searches buyers are running. Set it from sold evidence, not from the highest agent valuation or the price your neighbour is asking.</p>
-<p>Pricing matters more when the market is slow. Nationwide reported UK prices flat on a year earlier in November 2026, and borrowing costs rose again when Bank Rate went to 4%. In that kind of market, buyers have choice and an overpriced home simply gets ignored.</p>
-
-<h2>Why the first two weeks matter most</h2>
-<p>A new listing gets the most attention in its first days on Rightmove, Zoopla and OnTheMarket, because buyers with saved searches are alerted immediately. If the price is too high, those alerted buyers look, decide it is poor value, and move on. When you later reduce the price, the people most likely to buy have already formed a view.</p>
-<p>Overpricing rarely gets you a higher result. It usually means more time on the market, a price cut, and buyers asking why the home has not sold.</p>
-
-<h2>Step 1: Look at what has actually sold</h2>
-<p>Asking prices show what sellers hope for. Sold prices show what buyers paid. Use HM Land Registry price paid data, which property portals display on their sold-price pages, and filter for:</p>
-<ul>
-  <li>Homes of the same type (terraced, semi-detached, flat) with the same number of bedrooms.</li>
-  <li>Sales within roughly the last 12 months, since older sales may not reflect current conditions.</li>
-  <li>The same street or immediate area, because price can change sharply between neighbouring roads.</li>
-</ul>
-<p>Remember that Land Registry data appears with a delay of a few months, so the most recent sales near you may not show yet. Your agent can tell you about deals agreed but not yet completed.</p>
-
-<h2>Step 2: Adjust for the differences that matter</h2>
-<p>No two homes are identical. Be realistic about how yours compares with each sold example:</p>
-<ul>
-  <li><strong>Condition:</strong> a dated kitchen and bathroom will be priced in by every buyer.</li>
-  <li><strong>Space:</strong> floor area matters more than bedroom count. Check the EPC for the recorded size.</li>
-  <li><strong>Parking and outdoor space</strong>, which carry real weight in most towns and cities.</li>
-  <li><strong>Energy rating:</strong> buyers increasingly ask about running costs, and lenders and landlords watch EPC ratings closely.</li>
-  <li><strong>Tenure:</strong> for leasehold flats, a short lease or high service charge reduces value and can limit mortgage options.</li>
-</ul>
-
-<h2>Step 3: Get three agent valuations, then question them</h2>
-<p>Invite at least three local agents. Valuations are free, and the spread between them tells you a lot. Ask each agent to show you the sold comparables behind their figure. An agent who quotes high without evidence may simply be trying to win your instruction, a practice often called buying the listing.</p>
-<p>Ask every agent the same questions:</p>
-<ul>
-  <li>Which recent sales support your figure?</li>
-  <li>How long have similar homes taken to sell this year?</li>
-  <li>What proportion of your listings have needed a price reduction?</li>
-  <li>How would you market the home, and what are the fees and contract length?</li>
-</ul>
-
-<h2>Step 4: Price for how buyers search</h2>
-<p>Buyers filter portals by price bands, such as up to £250,000 or up to £300,000. A home listed at £305,000 is invisible to anyone whose maximum is £300,000. Pricing just under a common search bracket can widen your audience at little real cost.</p>
-<p>Stamp duty thresholds affect buyers too. In England and Northern Ireland, first-time buyers pay nothing on homes up to £300,000 and lose their relief entirely above £500,000. A first-time buyer pays £10,000 at £500,000 but £15,250 at £505,000, so prices just above £500,000 can be harder to achieve with this group. See our <a href="/blog/property-laws-taxes/stamp-duty-guide-2026">stamp duty guide</a> for the full bands.</p>
-
-<h2>Choosing the type of asking price</h2>
-<table>
-  <thead><tr><th>Format</th><th>What it signals</th><th>Best used when</th></tr></thead>
-  <tbody>
-    <tr><td>Asking price</td><td>A straightforward target</td><td>Most sales in a normal market</td></tr>
-    <tr><td>Offers in excess of (OIEO)</td><td>You expect competition</td><td>Strong demand and limited supply locally</td></tr>
-    <tr><td>Guide price</td><td>A range to start conversations</td><td>Unusual homes that are hard to compare</td></tr>
-    <tr><td>Offers over (Scotland)</td><td>The standard Scottish format</td><td>Sales in Scotland, often with a closing date</td></tr>
-  </tbody>
-</table>
-
-<h2>Step 5: Prepare the information buyers will ask for</h2>
-<p>Agents in England must give buyers material information in listings, including council tax band, tenure, price and key details such as lease length and charges. Have these ready, along with a valid EPC, so the listing goes live complete and buyers can make decisions quickly. Our <a href="/blog/home-selling">selling guides</a> cover preparation in more detail.</p>
-
-<h2>When to reduce the price</h2>
-<p>Review progress with your agent after two to four weeks. Clear signs that the price is wrong include:</p>
-<ul>
-  <li>Plenty of portal views but few viewing requests: the price looks poor value.</li>
-  <li>Viewings but no offers: the home does not match what buyers expect at that price.</li>
-  <li>Feedback that repeatedly mentions the same issue, such as the kitchen or parking.</li>
-</ul>
-<p>One meaningful reduction that moves the home into a new search band usually works better than several small cuts.</p>
-
-<h2>How buyers judge your price</h2>
-<p>Buyers rarely look at a home in isolation. They compare it with every similar listing in their search, and with what their mortgage will buy. A buyer's lender will also send a surveyor to value the home. If the agreed price is well above recent sold evidence, the valuation may come in low, and the buyer may need to find extra deposit or renegotiate. Pricing in line with evidence from the start reduces the risk of a sale falling through late on.</p>
-<p>Finally, think about timing. Spring and early autumn are traditionally busy, but a well-priced, well-presented home can sell at any time of year.</p>
-
-<h2>Next steps</h2>
-<p>Before you call agents, spend an hour on sold prices for your street and note the three closest matches. If you are selling to buy elsewhere, compare areas in our <a href="/top-uk-cities">UK city guides</a> and check what your next mortgage will cost with the <a href="/calculators/mortgage">mortgage calculator</a>. For a full selling plan, see the <a href="/advisor/selling">home selling advisor</a>.</p>
-`,
-    faqs: [
-      { q: "How do I find out what my house is worth in the UK?", a: "Check HM Land Registry sold prices for similar homes on your street, then invite three local estate agents to value it and show the sold evidence behind their figures." },
-      { q: "Should I go with the agent who gives the highest valuation?", a: "Not automatically. A high figure without sold evidence may be designed to win your business. Choose the agent whose valuation is best supported and whose marketing plan is strongest." },
-      { q: "Is it better to price high and reduce later?", a: "Usually not. A listing gets most attention in its first weeks, and an overpriced home tends to sit, then sell after a reduction anyway." },
-      { q: "What does offers in excess of mean?", a: "It tells buyers you expect offers above the stated figure, which suits areas with strong demand. It can put buyers off if demand turns out to be weak." },
-      { q: "How do stamp duty bands affect my asking price?", a: "Buyers pay more tax once the price crosses certain thresholds. For first-time buyers in England, relief ends above £500,000, so a price just over that figure costs them significantly more." },
-      { q: "How long should I wait before reducing the price?", a: "Review with your agent after two to four weeks. Many views but few viewings, or viewings but no offers, are common signs the price needs to change." },
-    ],
+    "slug": "how-long-does-conveyancing-take",
+    "category": "home-buying",
+    "title": "How Long Does Conveyancing Take? Timeline by Stage and Case",
+    "excerpt": "A realistic conveyancing timeline for England and Wales, with times for freehold, leasehold and chains, and a list of what to ask your solicitor each week.",
+    "metaTitle": "How Long Does Conveyancing Take? Timeline by Stage",
+    "metaDescription": "See how long conveyancing takes in the UK at each stage, from offer to completion, why leaseholds and chains are slower, and what you can do to speed it up.",
+    "author": "HomiqueGuide Editorial",
+    "date": "2027-01-03",
+    "updated": "2027-01-01",
+    "content": "<p>In the UK it takes around 120 days on average to complete a purchase after an offer is accepted, according to the government's 2026 home buying roadmap. That is roughly four months. A simple purchase with no chain can be quicker, while a leasehold flat or a long chain can take longer.</p>\n<p>This guide covers England and Wales. Scotland uses a different process, and the deal usually becomes binding sooner.</p>\n<h2>How long does it take for your type of purchase?</h2>\n<table><thead><tr><th>Your purchase</th><th>Typical time from offer to completion</th></tr></thead><tbody><tr><td>Freehold, no chain, cash buyer</td><td>4 to 8 weeks</td></tr><tr><td>Freehold, no chain, with a mortgage</td><td>8 to 12 weeks</td></tr><tr><td>Freehold in a chain</td><td>10 to 16 weeks</td></tr><tr><td>Leasehold, no chain</td><td>12 to 16 weeks</td></tr><tr><td>Leasehold in a chain</td><td>16 to 20 weeks or more</td></tr></tbody></table>\n<p>These are estimates published by conveyancing firms and guides in 2026, and they lean towards purchases that go well. Real averages are longer. Connells Group found that freehold sales took about 98 days just to reach exchange in 2026, and leasehold sales 155 days.</p>\n<h2>What is conveyancing?</h2>\n<p>Conveyancing is the legal work that moves a home from the seller's name into yours. A solicitor, licensed conveyancer or chartered legal executive can do it. They check who owns the property, order searches, question the seller's side, handle the contract and send the money.</p>\n<h2>The conveyancing timeline, stage by stage</h2>\n<table><thead><tr><th>Stage</th><th>What happens</th><th>What usually sets the pace</th></tr></thead><tbody><tr><td>1. Instruction</td><td>You choose a conveyancer, prove your identity and show where your money came from</td><td>How fast you return the forms</td></tr><tr><td>2. Draft contract</td><td>The seller's side sends the contract, title and property forms</td><td>Whether the seller prepared early</td></tr><tr><td>3. Searches</td><td>Local authority, water and drainage, and environmental searches are ordered</td><td>The local council and search provider</td></tr><tr><td>4. Survey and mortgage</td><td>You book a survey. The lender values the home and makes its offer</td><td>Surveyor and lender availability</td></tr><tr><td>5. Enquiries</td><td>Your conveyancer asks questions until the answers are good enough</td><td>The seller, the freeholder and missing paperwork</td></tr><tr><td>6. Exchange</td><td>Both sides are legally committed and you pay the deposit</td><td>The slowest buyer or seller in the chain</td></tr><tr><td>7. Completion</td><td>The balance is paid and you collect the keys</td><td>The date agreed at exchange</td></tr></tbody></table>\n<p>Stages 2 to 5 overlap. We have not put a fixed number of weeks against each one, because the time varies too much between councils, lenders and chains for a single figure to be honest.</p>\n<h2>How long is it between exchange and completion?</h2>\n<p>Often two to four weeks, according to the government's How to Buy guide, although both can happen on the same day. Exchange is the point that matters most. Before it, either side can walk away. After it, a buyer who pulls out may lose the deposit and owe the seller compensation.</p>\n<p>You also need buildings insurance in place at exchange, because you become legally responsible for the property when the contract is signed and swapped.</p>\n<h2>Why does conveyancing take so long?</h2>\n<ul><li><strong>A chain.</strong> Everyone has to be ready on the same day, so one late mortgage offer holds up several homes.</li><li><strong>Leasehold information.</strong> Buying a leasehold home can take a few weeks longer, as the freeholder or managing agent must answer questions too. Our <a href=\"/blog/property-laws-taxes/leasehold-vs-freehold\">leasehold and freehold guide</a> lists the questions worth asking early.</li><li><strong>Missing documents.</strong> An extension without building regulations approval can lead to weeks of messages.</li><li><strong>Survey problems.</strong> New quotes and a revised price take time to agree.</li><li><strong>Slow replies.</strong> Forms that sit unsigned in an inbox are one of the few delays entirely within your control.</li></ul>\n<h2>How can you speed up conveyancing?</h2>\n<ol><li>Choose your conveyancer before you offer, and ask who will handle the file day to day.</li><li>Gather your identity papers, proof of address and bank statements showing how you saved the deposit. If money was a gift, get the letter from the giver now.</li><li>Get a mortgage decision in principle first, then submit the full application as soon as the offer is accepted.</li><li>Decide with your conveyancer when to order searches. Going early can save time, but you may lose the fee if the sale fails.</li><li>Book the survey early. Our guide to <a href=\"/blog/home-buying/what-house-survey-do-i-need\">which house survey you need</a> helps you pick the level.</li><li>Ask for one weekly update that says what is outstanding and who is holding it.</li></ol>\n<h2>What to ask when your solicitor goes quiet</h2>\n<p>Send one short email a week with the questions that fit your stage. A specific question is easier to answer than a request for an update.</p>\n<table><thead><tr><th>Stage</th><th>Ask this</th></tr></thead><tbody><tr><td>First two weeks</td><td>Have you received the contract pack? Is anything missing from me?</td></tr><tr><td>Searches</td><td>Which searches are ordered, on what date, and what wait did the council quote?</td></tr><tr><td>Enquiries</td><td>How many are still open, and who has to answer each one?</td></tr><tr><td>Mortgage</td><td>Have you received the offer, and when does it expire?</td></tr><tr><td>Before exchange</td><td>Is every buyer and seller in the chain ready? What date are they suggesting?</td></tr></tbody></table>\n<p>If you hear nothing after two emails, phone and ask for the file handler's supervisor. Your estate agent can also chase the other side.</p>\n<h2>Can the seller still accept another offer?</h2>\n<p>Yes. This is called gazumping, and it is legal in England and Wales because an accepted offer is not binding until exchange. You can ask the seller to take the home off the market and stop viewings once your offer is agreed. Some buyers and sellers also sign a reservation agreement, but have a conveyancer read it first.</p>\n<p>Around one in three transactions falls through, so keep your non-refundable spending in a sensible order and do not give notice on a rented home until you have exchanged.</p>\n<h2>How much does conveyancing cost?</h2>\n<p>The government put average conveyancing costs at about £1,540 for buyers and £930 for sellers in its 2025 consultation. Your own bill depends on the price, the tenure and the searches. Ask for a written quote that separates the legal fee from searches, Land Registry fees and VAT, and ask what you would owe if the sale fell through.</p>\n<h2>Is the process about to change?</h2>\n<p>The government published a reform roadmap in June 2026. It plans fuller information packs before a home is listed and, later, binding conditional contracts. It estimates that purchases could move around four weeks faster. These changes come in steps and some need new laws, so plan your move around the current process.</p>\n<p>For what to budget beyond legal fees, see our <a href=\"/blog/home-buying/first-time-buyer-guide-uk\">first-time buyer guide</a>. When you have a completion date, use the <a href=\"/blog/moving-house/moving-house-checklist\">moving house checklist</a>.</p>",
+    "faqs": [
+      {
+        "q": "How long does conveyancing take with no chain?",
+        "a": "It is often quicker than the 120-day average because fewer people have to be ready at once. Searches, the mortgage offer and enquiries still take time, so nobody can promise a date at the start."
+      },
+      {
+        "q": "What takes the longest in conveyancing?",
+        "a": "Usually the enquiries stage and waiting for other people, such as the council's searches, a freeholder's replies or another buyer in the chain."
+      },
+      {
+        "q": "What happens after exchange of contracts?",
+        "a": "You are legally committed. Your conveyancer prepares the final transfer and collects the money, you confirm removals, and the keys are released on the completion date."
+      },
+      {
+        "q": "Can you exchange and complete on the same day?",
+        "a": "Yes, but there is no certainty until that day, so booking removals and giving notice become riskier."
+      },
+      {
+        "q": "Is an accepted offer legally binding?",
+        "a": "Not in England and Wales. Either side can withdraw until contracts are exchanged."
+      }
+    ]
   },
-
   {
-    slug: "tenant-rights-england",
-    category: "renting",
-    title: "Tenant Rights in England After the Renters' Rights Act",
-    excerpt:
-      "What changed for private renters from 1 May 2026: the end of section 21, periodic tenancies, rent increase rules, deposits, repairs and how to challenge a landlord.",
-    metaTitle: "Tenant Rights in England 2026: Renters' Rights Act Explained",
-    metaDescription:
-      "Tenant rights in England after the Renters' Rights Act: no section 21, periodic tenancies, one rent rise a year, deposits, repairs, pets and notice periods.",
-    author: "HomiqueGuide Editorial Team",
-    date: "2026-03-08",
-    updated: "2026-12-15",
-    content: `
-<p>Since 1 May 2026, private landlords in England can no longer evict tenants using a section 21 no-fault notice. Most private tenancies are now open-ended periodic tenancies, rent can only rise once a year through a formal process you can challenge, and landlords cannot ask for more than one month's rent in advance.</p>
-<p>These changes come from the Renters' Rights Act 2025. This guide explains what they mean day to day, together with the long-standing rights on deposits and repairs that still apply. It covers England only; Scotland, Wales and Northern Ireland have separate laws.</p>
-
-<h2>What changed on 1 May 2026</h2>
-<ul>
-  <li><strong>No more section 21.</strong> Landlords must now rely on a specific legal ground, such as rent arrears or wanting to sell, to end a tenancy.</li>
-  <li><strong>Periodic tenancies.</strong> Assured shorthold tenancies were converted into assured periodic tenancies that run month to month with no fixed end date.</li>
-  <li><strong>Rent in advance capped</strong> at one month.</li>
-  <li><strong>No rental bidding.</strong> Landlords and agents must state an asking rent and cannot invite or accept offers above it.</li>
-  <li><strong>Rent review clauses</strong> in old agreements no longer work. Increases must follow the statutory process.</li>
-  <li><strong>Fairer access.</strong> Landlords cannot refuse tenants simply because they receive benefits or have children.</li>
-</ul>
-<p>Section 21 notices served before 1 May 2026 had to reach court by 31 July 2026. That deadline has passed, so old notices can no longer be used.</p>
-
-<h2>How a landlord can end your tenancy now</h2>
-<p>A landlord must serve a section 8 notice naming a ground for possession and then, if you do not leave, get a court order. Only a court-appointed bailiff can carry out an eviction. Changing the locks or removing your belongings without a court order is illegal eviction.</p>
-<table>
-  <thead><tr><th>Ground</th><th>Typical notice</th><th>Key condition</th></tr></thead>
-  <tbody>
-    <tr><td>Landlord wants to sell</td><td>4 months</td><td>Not usable in the first 12 months of the tenancy</td></tr>
-    <tr><td>Landlord or family moving in</td><td>4 months</td><td>Not usable in the first 12 months of the tenancy</td></tr>
-    <tr><td>Serious rent arrears</td><td>4 weeks</td><td>At least 3 months' rent owed</td></tr>
-    <tr><td>Antisocial behaviour</td><td>Can be immediate</td><td>Court still decides</td></tr>
-  </tbody>
-</table>
-<p>Notice periods and grounds have detailed conditions. If you receive a notice, get advice quickly from Shelter or Citizens Advice, or your council's housing team.</p>
-
-<h2>Leaving as a tenant</h2>
-<p>You can end a periodic tenancy by giving two months' written notice. You no longer need to wait for a fixed term to end, which makes moving for work or family easier. Read our <a href="/blog/moving-house/moving-house-checklist">moving house checklist</a> before you hand in notice.</p>
-
-<h2>Rent increases: the rules</h2>
-<p>A landlord can raise the rent once a year using a section 13 notice, with at least two months' notice. If you think the new rent is above the market rate for similar homes, you can apply to the First-tier Tribunal before the increase takes effect. The tribunal cannot set a rent above what the landlord proposed.</p>
-<p>To judge whether an increase is fair, compare similar homes advertised nearby. The <a href="/calculators/uk-income-tax">income tax calculator</a> helps you check your take-home pay so you can see how much rent you can sustain.</p>
-
-<h2>Your deposit</h2>
-<p>Under the Tenant Fees Act 2019, a deposit is capped at five weeks' rent where annual rent is below £50,000, or six weeks' rent above that. Your landlord must protect it in a government-approved scheme (Deposit Protection Service, mydeposits or the Tenancy Deposit Scheme) within 30 days and give you the prescribed information.</p>
-<p>At the end of the tenancy, deductions must be justified by damage beyond fair wear and tear, unpaid rent or similar costs. If you disagree, use the scheme's free dispute service. A dated photo inventory at move-in is the best protection you have.</p>
-
-<h2>Repairs and safety</h2>
-<p>Landlords are legally responsible for the structure and exterior, heating and hot water, and the supply of water, gas and electricity. They must also:</p>
-<ul>
-  <li>Arrange an annual gas safety check and give you the certificate.</li>
-  <li>Have the electrical installation inspected at least every five years.</li>
-  <li>Fit smoke alarms on every storey and carbon monoxide alarms where required.</li>
-  <li>Provide a valid EPC; most rentals must be rated E or above.</li>
-</ul>
-<p>Report problems in writing and keep copies. If your landlord does not act, contact your council's private housing team, which can inspect and take enforcement action. With section 21 gone, a landlord can no longer use a no-fault notice in response to a repair request.</p>
-
-<h2>Pets</h2>
-<p>You can ask to keep a pet, and the landlord must not unreasonably refuse. They must respond in writing within a set period and can require insurance covering pet damage. Make the request in writing and keep the reply.</p>
-
-<h2>What is still coming</h2>
-<p>Later phases of the Act include a national private rented sector database for landlords and a landlord ombudsman, expected to roll out from late 2026 into 2028, and a Decent Homes Standard for private rentals on a longer timetable. Check the GOV.UK overview for tenants for current dates.</p>
-
-<h2>Before you sign: checks that protect you</h2>
-<ul>
-  <li><strong>Confirm the landlord:</strong> check who owns the property on HM Land Registry if you have doubts, and whether the council requires the property to be licensed.</li>
-  <li><strong>Get the paperwork:</strong> a written statement of terms, the EPC, the gas safety certificate and the electrical inspection report.</li>
-  <li><strong>Agree an inventory</strong> with photos, signed by both sides at move-in.</li>
-  <li><strong>Never pay cash without a receipt</strong>, and be wary of anyone asking for money before a viewing.</li>
-</ul>
-<p>If you rent through an agent, the agent must belong to a redress scheme, which gives you a free route to complain if things go wrong.</p>
-
-<h2>Next steps</h2>
-<p>Keep your tenancy paperwork, deposit certificate and any correspondence in one place. If you are weighing renting against buying, our <a href="/advisor/renting">renting advisor</a> and <a href="/blog/home-buying/first-time-buyer-guide-uk">first-time buyer guide</a> set out the costs side by side, and our <a href="/top-uk-cities">city guides</a> help you compare places to live.</p>
-`,
-    faqs: [
-      { q: "Can my landlord still use a section 21 notice?", a: "No. Section 21 no-fault evictions ended in England on 1 May 2026. Landlords must use a section 8 notice with a legal ground and get a court order." },
-      { q: "How often can my landlord increase the rent?", a: "Once a year, using a section 13 notice with at least two months' notice. You can challenge an increase you think is above market rate at the First-tier Tribunal." },
-      { q: "How much notice do I need to give to leave?", a: "Two months' written notice for a periodic tenancy. There is no longer a fixed term you have to wait out." },
-      { q: "Can a landlord ask for six months' rent in advance?", a: "No. Since 1 May 2026, landlords in England cannot require more than one month's rent in advance." },
-      { q: "What happens if my deposit was not protected?", a: "Your landlord can be ordered to pay you between one and three times the deposit amount. Check the three scheme websites to see whether it was registered." },
-      { q: "Can my landlord refuse to let me have a pet?", a: "They must not unreasonably refuse a written request and must reply in writing. They can require insurance that covers damage caused by the pet." },
-      { q: "Do these rules apply in Scotland or Wales?", a: "No. The Renters' Rights Act applies to England. Scotland and Wales have their own tenancy laws with different rules." },
-    ],
+    "slug": "buying-a-house-on-your-own",
+    "category": "home-buying",
+    "title": "Buying a House on Your Own in the UK, a Guide for Solo Buyers",
+    "excerpt": "How much you can borrow on one income, a worked monthly budget, the help open to solo buyers and how to protect yourself if your income stops.",
+    "metaTitle": "Buying a House on Your Own in the UK, a Solo Buyer Guide",
+    "metaDescription": "Buying a house alone in the UK? See how much one income can borrow, the full costs, help for solo buyers, and how to protect yourself if your income stops.",
+    "author": "HomiqueGuide Editorial",
+    "date": "2027-01-02",
+    "updated": "2027-01-01",
+    "content": "<p>Yes, you can buy a house on your own in the UK. Lenders judge a single applicant in the same way as a couple. They look at income, spending, credit history and deposit. The difference is that one salary has to carry the loan, the bills and any bad luck. Your price limit is therefore likely to be lower, and your savings buffer matters more.</p>\n<h2>How much can you borrow on one income?</h2>\n<p>As a rough guide, many lenders work around 4.5 times gross annual income, then adjust for your outgoings. Some lend more to certain borrowers and some less.</p>\n<table><thead><tr><th>Example salary</th><th>4.5 times income</th><th>Price with a 10% deposit</th></tr></thead><tbody><tr><td>£30,000</td><td>£135,000</td><td>£150,000</td></tr><tr><td>£40,000</td><td>£180,000</td><td>£200,000</td></tr><tr><td>£50,000</td><td>£225,000</td><td>£250,000</td></tr></tbody></table>\n<p>These are worked examples, not offers. Paying off a car loan or credit card before you apply can raise the figure, since lenders count those monthly payments against you. Try your own numbers, including a higher interest rate, on the <a href=\"/calculators/mortgage\">mortgage calculator</a>.</p>\n<h2>What does a one-income budget look like?</h2>\n<p>Here is an example for someone in England earning £40,000, with a £20,000 deposit on a £200,000 home. It uses a mortgage of £180,000 over 30 years at 5.5%.</p>\n<table><thead><tr><th>Monthly item</th><th>Example amount</th></tr></thead><tbody><tr><td>Take-home pay</td><td>£2,693</td></tr><tr><td>Mortgage</td><td>£1,022</td></tr><tr><td>Council tax after the 25% discount</td><td>£130</td></tr><tr><td>Energy, water and broadband</td><td>£200</td></tr><tr><td>Home insurance and a repair fund</td><td>£125</td></tr><tr><td>Food, transport and phone</td><td>£600</td></tr><tr><td>Left over</td><td>£616</td></tr></tbody></table>\n<p>Take-home pay is for 2026 to 2027, before any pension or student loan payments. The other figures are assumptions, so replace them with your own. If the rate were 7.5%, the mortgage would be about £1,259 and you would have £379 left. A <a href=\"/blog/mortgages/fixed-vs-variable-mortgages\">fixed or variable rate</a> decides how soon a change like that could reach you.</p>\n<h2>Which costs fall entirely on you?</h2>\n<p>A couple can halve the deposit, the legal bill and the broadband. You cannot, so budget for all three of these.</p>\n<ul><li><strong>Before you move.</strong> Deposit, conveyancing and searches, survey, mortgage fees, removals and any stamp duty.</li><li><strong>Every month.</strong> Mortgage, energy, water, insurance, council tax, and a service charge if it is a flat.</li><li><strong>Now and then.</strong> The boiler, the roof and the washing machine that all fail in the same winter.</li></ul>\n<p>One bill does shrink. If you are the only adult in the home, you can apply for 25% off your council tax. It is not automatic, so contact the council when you move in.</p>\n<h2>What help is there for a solo buyer?</h2>\n<h3>First-time buyer stamp duty relief</h3>\n<p>In England and Northern Ireland, a first-time buyer pays no stamp duty up to £300,000, then 5% on the part from £300,001 to £500,000. There is no relief if the price is above £500,000. Scotland and Wales have their own taxes, and the <a href=\"/blog/property-laws-taxes/stamp-duty-guide-2026\">stamp duty guide</a> covers all three.</p>\n<h3>Lifetime ISA</h3>\n<p>You can save up to £4,000 a year and receive a 25% government bonus, as long as you make your first payment before you turn 40. For a first home, the property must cost £450,000 or less, you must buy with a mortgage, and your first payment must be at least 12 months old. If the home costs more than £450,000, there is a 20% charge on the money you take out. The government plans to replace the account for new savers from April 2029, while existing savers can carry on.</p>\n<h3>Your First Home</h3>\n<p>This is a new equity loan scheme for first-time buyers of new-build homes in England. You need a smaller deposit and mortgage because the government lends part of the price, and you repay that share later. Price and income limits apply. First applications are expected in February 2027, so check GOV.UK for the final rules.</p>\n<h3>Shared ownership</h3>\n<p>Buying a share cuts the deposit and mortgage, but you pay rent on the rest, plus charges. Compare the whole monthly cost with a smaller home you could own outright.</p>\n<h3>Family support</h3>\n<p>A gifted deposit usually needs a signed letter. A joint mortgage where only you own the home is another route. The other person shares responsibility for the debt, so they should take their own legal advice.</p>\n<h2>Can you buy a house alone if you are married?</h2>\n<p>You can, but marriage still affects the purchase in two ways.</p>\n<p><strong>Tax.</strong> For the higher rates of stamp duty, a married couple or civil partners are treated as buying together, even when only one of you is. If your spouse already owns a home, you may have to pay the extra 5%, unless you are permanently separated.</p>\n<p><strong>Rights.</strong> A husband, wife or civil partner who is not on the title can usually register home rights, which can help stop the home being sold without them. A home in one name may also be counted if you divorce. Speak to a solicitor before you rely on sole ownership.</p>\n<p>If a partner you are not married to will move in and pay towards the home, agree in writing what those payments mean. If you would rather own it together, compare <a href=\"/blog/property-laws-taxes/joint-tenants-vs-tenants-in-common\">joint tenants and tenants in common</a> first.</p>\n<h2>How do you protect yourself without a second income?</h2>\n<ol><li><strong>Keep an emergency fund back.</strong> Aim for several months of essential bills after completion, not before it.</li><li><strong>Check your sick pay.</strong> Then decide whether income protection insurance is worth the premium for you.</li><li><strong>Think about life cover.</strong> It matters most if someone depends on you or would struggle to repay the loan.</li><li><strong>Write a will.</strong> Without one, the law decides who inherits, and an unmarried partner is not on that list.</li><li><strong>Test the budget.</strong> Live on the planned mortgage cost for three months while renting and save the difference.</li></ol>\n<h2>Should you get a lodger?</h2>\n<p>It can help, but treat it as a bonus, not as the reason you can afford the home. Under the Rent a Room Scheme you can earn up to £7,500 a year tax-free from letting furnished space in your own home. Tell your mortgage lender and insurer first, and check the lease if you own a flat.</p>\n<h2>Viewing and deciding by yourself</h2>\n<p>Take a friend to second viewings. They will notice what you skip because you like the kitchen. If you go alone, tell someone the address and time. Visit again after dark, try the journey to work, and listen for neighbours.</p>\n<p>Let the survey be your second opinion. Our guide explains <a href=\"/blog/home-buying/what-house-survey-do-i-need\">which house survey to choose</a>, and the <a href=\"/blog/home-buying/how-long-does-conveyancing-take\">conveyancing timeline</a> shows what happens after your offer is accepted.</p>",
+    "faqs": [
+      {
+        "q": "Is it harder to get a mortgage on your own?",
+        "a": "The checks are the same, but the loan is based on one income, so the amount is usually smaller. Low debts, a steady income and a larger deposit all help."
+      },
+      {
+        "q": "How much deposit does a single person need?",
+        "a": "The same percentage as anyone else. Some mortgages accept 5%, and 10% or more normally gives a wider choice of deals."
+      },
+      {
+        "q": "Can I buy a house without my husband or wife?",
+        "a": "Yes. However, higher stamp duty rates can apply if your spouse already owns a home, and they may have rights in the home even if they are not on the title."
+      },
+      {
+        "q": "Do I get a council tax discount if I live alone?",
+        "a": "Yes, 25% off the full bill if you are the only adult who counts. You need to apply to your council."
+      },
+      {
+        "q": "Is it better to buy alone or with a partner?",
+        "a": "It depends on trust, timing and money. Buying alone gives you control of the decisions and the full risk. Buying together increases the budget but needs a clear agreement on shares."
+      }
+    ]
   },
-
   {
-    slug: "buy-to-let-basics",
-    category: "property-investing",
-    title: "Buy-to-Let Investing UK: A Beginner's Guide to Costs, Tax and Returns",
-    excerpt:
-      "What it really costs to become a landlord: deposits and lender stress tests, the 5% stamp duty surcharge, Section 24 tax rules, the Renters' Rights Act and how to calculate yield.",
-    metaTitle: "Buy-to-Let for Beginners UK: Costs, Tax, Yield & Rules",
-    metaDescription:
-      "Beginner's buy-to-let guide for the UK: deposits, rental cover tests, the 5% stamp duty surcharge, Section 24, company ownership, yields and landlord rules.",
-    author: "HomiqueGuide Editorial Team",
-    date: "2026-03-05",
-    updated: "2026-12-15",
-    content: `
-<p>Buy-to-let can still work in the UK, but the margin for error is thinner than it was a decade ago. You typically need a 25% deposit, the property must pass a lender's rental cover test, you pay an extra 5% stamp duty in England and Northern Ireland, and individual landlords can no longer deduct mortgage interest from rental income. The numbers need to work after all of that, not before.</p>
-<p>This guide sets out each cost and rule so you can test a deal properly before committing.</p>
-
-<h2>How buy-to-let mortgages work</h2>
-<p>Buy-to-let lenders focus on the rent the property will earn rather than just your salary. Typical features are:</p>
-<ul>
-  <li><strong>Deposit:</strong> commonly 25%, with some lenders accepting 20% at higher rates.</li>
-  <li><strong>Interest-only</strong> is common, which keeps monthly payments down but leaves the full loan to repay at the end.</li>
-  <li><strong>Rental cover test (ICR):</strong> expected rent must usually cover 125% to 145% of the mortgage interest, calculated at a stressed rate rather than the rate you pay. Basic-rate taxpayers and limited companies often face the lower ratio; higher-rate taxpayers the higher one.</li>
-</ul>
-<p>The stress test is often what limits borrowing. If rents in an area are low relative to prices, you may need a larger deposit to make the loan work.</p>
-
-<h2>The upfront costs</h2>
-<h3>Stamp duty surcharge</h3>
-<p>Buying an additional residential property in England or Northern Ireland adds 5 percentage points to every band of Stamp Duty Land Tax. On a £250,000 buy-to-let, that means £15,000 in stamp duty, against £2,500 for a home mover. The Autumn Budget in October 2026 left these rates unchanged. Scotland charges an 8% Additional Dwelling Supplement, and Wales has its own higher rates.</p>
-<h3>Other costs</h3>
-<ul>
-  <li>Legal fees and searches, survey, and mortgage arrangement fees.</li>
-  <li>Safety certificates (gas, electrical inspection), an EPC, and smoke and carbon monoxide alarms.</li>
-  <li>Furnishing or refurbishment before the first tenant moves in.</li>
-  <li>A cash buffer for empty periods and repairs.</li>
-</ul>
-
-<h2>How to calculate yield</h2>
-<p><strong>Gross yield</strong> is annual rent divided by the purchase price. A £200,000 flat let at £1,000 a month earns £12,000 a year, a gross yield of 6%.</p>
-<p><strong>Net yield</strong> deducts running costs first: letting agent fees, insurance, repairs, service charge and ground rent, compliance certificates and an allowance for void months. That same flat could easily lose a quarter or more of its rent to these costs, before mortgage interest and tax.</p>
-<p>Our <a href="/calculators/roi">rental ROI calculator</a> lets you plug in rent, costs and finance to see the return on the cash you actually put in.</p>
-
-<h2>Tax: Section 24 and what you pay</h2>
-<p>If you own a buy-to-let in your own name, you pay income tax on rental profit, but you cannot deduct mortgage interest as an expense. Instead you get a tax credit worth 20% of the interest. This is known as Section 24. For higher-rate taxpayers in particular, it can turn a modest cash profit into a tax bill larger than the profit itself.</p>
-<p>The November 2025 Budget also introduced separate, higher income tax rates for property income from April 2027. Check the current property income rates on GOV.UK before you model a purchase, and use the <a href="/calculators/uk-income-tax">income tax calculator</a> to see which band your total income falls into.</p>
-<p>When you sell, capital gains tax on residential property is charged at 18% or 24% depending on your income, and you must report and pay it within 60 days of completion.</p>
-
-<h2>Personal ownership or a limited company?</h2>
-<table>
-  <thead><tr><th></th><th>Personal name</th><th>Limited company</th></tr></thead>
-  <tbody>
-    <tr><td>Mortgage interest</td><td>20% tax credit only</td><td>Deductible as a business cost</td></tr>
-    <tr><td>Tax on profit</td><td>Income tax</td><td>Corporation tax, then tax on dividends you take out</td></tr>
-    <tr><td>Mortgage rates</td><td>Wider choice</td><td>Often slightly higher</td></tr>
-    <tr><td>Running costs</td><td>Low</td><td>Accounts, filing and accountancy fees</td></tr>
-  </tbody>
-</table>
-<p>Moving properties you already own into a company usually triggers stamp duty and capital gains tax, so the structure decision is best made before you buy. Get advice from an accountant who specialises in property.</p>
-
-<h2>The rules you must follow as a landlord</h2>
-<p>The Renters' Rights Act changed letting in England from 1 May 2026. Section 21 no-fault evictions have ended, tenancies are periodic, rent can rise only once a year via a section 13 notice, and you cannot take more than one month's rent in advance. Selling or moving in yourself is a valid ground for possession, but not in the first 12 months and with four months' notice. Our <a href="/blog/renting/tenant-rights-england">guide to tenant rights</a> sets out the tenant side in detail.</p>
-<p>Other obligations include protecting deposits in an approved scheme within 30 days, Right to Rent checks, licensing where your council requires it (always for larger HMOs), and a minimum EPC rating of E. A national landlord database and ombudsman are due to follow, which will mean registration and fees.</p>
-
-<h2>Choosing where to invest</h2>
-<p>Look for areas with steady tenant demand: employment, universities, hospitals and good transport links. Yields are often higher in northern cities than in London, where prices are high relative to rents. Compare <a href="/top-uk-cities/manchester">Manchester</a>, <a href="/top-uk-cities/leeds">Leeds</a> and <a href="/top-uk-cities/newcastle">Newcastle</a> in our city guides, and check local licensing schemes before you buy.</p>
-
-<h2>Common beginner mistakes</h2>
-<ul>
-  <li>Judging a deal on gross yield and ignoring voids, repairs and tax.</li>
-  <li>Buying where you live rather than where tenants want to rent.</li>
-  <li>Having no cash reserve for a boiler failure or a few empty months.</li>
-  <li>Underestimating the time compliance and tenant management take.</li>
-</ul>
-
-<h2>Running costs to budget for every year</h2>
-<p>Experienced landlords plan for costs that do not appear in a simple yield calculation: letting or management fees, landlord insurance, gas safety checks, repairs, replacement of carpets and appliances, accountancy, and a void month or two. Leasehold flats add service charges and ground rent. Building these into your monthly budget from the outset is the best protection against a deal that looks profitable on paper but drains cash in practice.</p>
-
-<h2>Next steps</h2>
-<p>Pick a real listing, find comparable rents, and run it through the <a href="/calculators/roi">ROI calculator</a> with honest costs. If it still works after a stressed interest rate and a void month each year, it is worth a closer look. The <a href="/advisor/investing">property investing advisor</a> covers the wider options, including alternatives to direct ownership.</p>
-`,
-    faqs: [
-      { q: "How much deposit do I need for a buy-to-let?", a: "Usually 25% of the purchase price, though some lenders accept 20%. The rental cover test can mean you need more if rent is low compared with the price." },
-      { q: "Is buy-to-let still worth it in the UK?", a: "It can be, but only if the numbers work after the stamp duty surcharge, mortgage interest, Section 24, running costs and empty periods. Many deals that look good on gross yield do not." },
-      { q: "What is the stamp duty surcharge on a buy-to-let?", a: "In England and Northern Ireland, an extra 5 percentage points on each band. On a £250,000 property the total is £15,000." },
-      { q: "What is Section 24?", a: "It stops individual landlords deducting mortgage interest from rental income. Instead they receive a tax credit of 20% of the interest, which costs higher-rate taxpayers more." },
-      { q: "Should I buy through a limited company?", a: "It can suit higher-rate taxpayers building a portfolio, because interest is deductible, but mortgages and running costs are higher. Take specialist tax advice before buying." },
-      { q: "What is a good rental yield in the UK?", a: "There is no single figure. Gross yields tend to be higher in northern cities than in London. What matters is the net return after all costs and tax." },
-    ],
+    "slug": "leasehold-vs-freehold",
+    "category": "property-laws-taxes",
+    "title": "Leasehold vs Freehold, What You Own and What It Costs",
+    "excerpt": "The difference between leasehold and freehold in England and Wales, what a lease costs each year, why 80 years matters, and what leasehold reform has changed so far.",
+    "metaTitle": "Leasehold vs Freehold Costs, Lease Length and Reform",
+    "metaDescription": "Leasehold or freehold? Compare yearly costs, lease length and control, see what leasehold reform has and has not changed, and get questions to ask first.",
+    "author": "HomiqueGuide",
+    "date": "2027-01-01",
+    "updated": "2027-01-01",
+    "content": "<p>With a freehold you own the building and the land it stands on, with no end date. With a leasehold you own the right to live in the home for a fixed number of years, and a landlord, often called the freeholder, owns the building or land. Most houses are freehold and most flats are leasehold.</p>\n<p>This guide covers England and Wales. Flats in Scotland are normally owned outright.</p>\n<h2>Leasehold vs freehold at a glance</h2>\n<table><thead><tr><th>Question</th><th>Freehold</th><th>Leasehold</th></tr></thead><tbody><tr><td>What do you own?</td><td>The building and land</td><td>The home, for the years left on the lease</td></tr><tr><td>Regular charges</td><td>None to a landlord, though some estates charge fees</td><td>Service charge, and ground rent on some leases</td></tr><tr><td>Repairs</td><td>All yours to arrange and pay for</td><td>You look after the inside, and share the cost of the rest</td></tr><tr><td>Alterations</td><td>Usually only planning and building rules</td><td>You may need the landlord's permission too</td></tr><tr><td>Main risk</td><td>One large bill lands on you alone</td><td>Rising charges and a shortening lease</td></tr></tbody></table>\n<h2>What does a leasehold cost each year?</h2>\n<h3>Service charge</h3>\n<p>This pays for repairs, cleaning, insurance and management of the building. You can ask for a summary of the costs and see the receipts. You must be consulted if you would pay more than £250 for planned work, or more than £100 a year for a longer contract.</p>\n<h3>Ground rent</h3>\n<p>New leases granted on or after 30 June 2022 usually cannot charge any real ground rent. Older leases still can, and buying one does not remove it. Look for clauses that double or raise the rent.</p>\n<h3>Reserve fund</h3>\n<p>Some buildings save for future work such as a new roof. You will not normally get your share back when you sell.</p>\n<h2>Why does the length of the lease matter?</h2>\n<p>A lease gets shorter every year. Extending costs much more once 80 years or fewer remain, and many lenders are reluctant to lend below that point. If a flat has 82 years left, deal with the extension before you buy or take the cost off your offer.</p>\n<p>Under the rules in force today, qualifying leaseholders can add 90 years to the lease of a flat or 50 years to the lease of a house. Ask your conveyancer what it would cost and whether the seller can start the process.</p>\n<h2>Leasehold reform, what has changed and what has not</h2>\n<table><thead><tr><th>Change</th><th>Position on 2 January 2027</th></tr></thead><tbody><tr><td>No ground rent on most new leases</td><td>In force since June 2022</td></tr><tr><td>No need to own for two years before extending</td><td>In force</td></tr><tr><td>Easier route to take over building management</td><td>In force since March 2025</td></tr><tr><td>Clearer service charge bills</td><td>Due in stages from April 2027, if Parliament approves</td></tr><tr><td>Ground rent capped at £250 a year</td><td>In a Bill, and expected in 2028</td></tr><tr><td>990-year extensions and no marriage value</td><td>Not yet in force</td></tr><tr><td>End of forfeiture</td><td>In a Bill</td></tr><tr><td>Ban on selling new leasehold flats</td><td>In a Bill, and expected from around 2031</td></tr></tbody></table>\n<p>The Commonhold and Leasehold Reform Bill entered Parliament on 19 November 2026 and MPs debated it in December. Dates can move. Do not pay more for a flat today because you expect a future law to fix its lease.</p>\n<p>Marriage value is the extra charge that applies when a lease has 80 years or fewer left. Forfeiture is the process that can cost a leaseholder their home over a debt.</p>\n<h2>What are commonhold and share of freehold?</h2>\n<p>Commonhold means each owner has their flat for good and the owners run the shared parts together. It has existed since 2002 but is still very rare. The government wants it to become normal for new flats.</p>\n<p>Share of freehold means the flat owners jointly own the freehold, often through a company. You normally still have a lease, but you have a say in the charges. Ask how decisions are made and whether everyone pays on time.</p>\n<h2>Questions to ask before you buy a leasehold</h2>\n<ul><li>Exactly how many years are left on the lease?</li><li>What is the ground rent, and when can it rise?</li><li>What were the last three years of service charges?</li><li>Are major works planned, and how much is in the reserve fund?</li><li>Has the seller paid everything that is due?</li><li>If the building is over 11 metres or five storeys, are there open fire-safety problems?</li><li>Does the lease limit pets, subletting, flooring or working from home?</li></ul>\n<p>Get the answers in writing. They usually arrive on a form called LPE1, and waiting for it is a common reason a <a href=\"/blog/home-buying/how-long-does-conveyancing-take\">flat purchase takes longer</a> than a house.</p>\n<h2>Do freehold houses have hidden charges?</h2>\n<p>They can. On many newer estates, freeholders pay a company to look after private roads, drains and green space. Ask what the charge is, who controls it and what happens if it goes unpaid.</p>\n<h2>Which one should you choose?</h2>\n<p>For a house, freehold is usually simpler. If a house is leasehold, ask why. For a flat, a long lease and steady charges in a well-run building can make a very good home, while a cheap flat with a short lease may cost more in the end.</p>\n<p>Put the service charge and ground rent next to the mortgage payment when you compare homes. First-time buyers can see where these fit in the full budget in our <a href=\"/blog/home-buying/first-time-buyer-guide-uk\">first-time buyer guide</a>. If you are buying with someone else, you will also need to decide <a href=\"/blog/property-laws-taxes/joint-tenants-vs-tenants-in-common\">how you own the home together</a>, and that applies to both types.</p>",
+    "faqs": [
+      {
+        "q": "What is the difference between leasehold and freehold?",
+        "a": "A freeholder owns the building and land with no end date. A leaseholder owns the home for a fixed number of years and usually pays service charges to a landlord."
+      },
+      {
+        "q": "Is it bad to buy a leasehold property?",
+        "a": "Not in itself. Most flats in England and Wales are leasehold. A long lease, reasonable charges and good management matter more than the label."
+      },
+      {
+        "q": "How many years should be left on a lease?",
+        "a": "The more the better. Treat anything close to 80 years as a warning, because extending costs much more at 80 years or fewer."
+      },
+      {
+        "q": "What happens when a leasehold runs out?",
+        "a": "Ownership returns to the landlord. You do not automatically have to leave, but you have fewer rights, so get advice long before that point."
+      },
+      {
+        "q": "Is the £250 ground rent cap in force?",
+        "a": "No. It is in a Bill that was still going through Parliament at the start of January 2027. The government expects the cap to start in 2028."
+      },
+      {
+        "q": "Can I turn a leasehold into a freehold?",
+        "a": "Sometimes. Owners of leasehold houses may be able to buy the freehold, and flat owners can do so together if enough of them qualify. Take specialist legal advice on the cost."
+      }
+    ]
   },
-
   {
-    slug: "cost-of-living-london-vs-manchester",
-    category: "cost-of-living",
-    title: "Cost of Living: London vs Manchester Compared for Renters and Buyers",
-    excerpt:
-      "How housing, council tax, transport, energy and salaries compare between London and Manchester, with a simple way to work out which city leaves you better off.",
-    metaTitle: "London vs Manchester Cost of Living: Rent, Transport & Pay",
-    metaDescription:
-      "London vs Manchester cost of living: rents and house prices, council tax, transport, salaries and lifestyle, plus a simple way to compare your own budget.",
-    author: "HomiqueGuide Editorial Team",
-    date: "2026-02-28",
-    updated: "2026-12-15",
-    content: `
-<p>Living in Manchester is generally cheaper than living in London, and the biggest difference by far is housing. Rents and house prices in London are considerably higher, while day-to-day costs such as groceries and energy are much closer between the two cities. Whether you end up better off depends on how much higher your London salary would be.</p>
-<p>Rather than quote averages that change month to month, this guide shows where the real differences lie and how to compare them for your own situation using current official figures.</p>
-
-<h2>Housing: the biggest gap</h2>
-<h3>Renting</h3>
-<p>Rent is usually the largest monthly cost in both cities, and London rents are substantially higher for the same size of home. The Office for National Statistics publishes monthly rental figures by local authority in its Price Index of Private Rents. Compare your target London borough with Manchester directly, since the gap varies greatly between, say, outer and inner London.</p>
-<p>In London, many renters trade space for location, sharing or choosing a smaller flat to stay within a reasonable commute. In Manchester, the same budget often stretches to an extra bedroom or a home closer to the centre.</p>
-<h3>Buying</h3>
-<p>House prices in London are far higher relative to local incomes, which means larger deposits and higher stamp duty. A first-time buyer in England pays no stamp duty up to £300,000, a threshold that covers many more homes in Greater Manchester than in London. Use HM Land Registry sold prices to compare like-for-like homes, and test repayments with our <a href="/calculators/mortgage">mortgage calculator</a>.</p>
-
-<h2>Council tax</h2>
-<p>Council tax depends on your property's band and your local authority. Some London boroughs charge relatively low Band D rates, so do not assume London is always more expensive here. Look up the actual band of any home you are considering on GOV.UK and check the council's current charges. Single occupants get a 25% discount in both cities.</p>
-
-<h2>Transport</h2>
-<table>
-  <thead><tr><th></th><th>London</th><th>Manchester</th></tr></thead>
-  <tbody>
-    <tr><td>Main network</td><td>Underground, Overground, Elizabeth line, buses, trams</td><td>Bee Network buses, Metrolink trams, local rail</td></tr>
-    <tr><td>Fares</td><td>Zone-based, with daily and weekly caps on contactless</td><td>Integrated Bee Network fares and caps</td></tr>
-    <tr><td>Car needed?</td><td>Rarely in inner areas</td><td>Less often in the centre; more useful in outer suburbs</td></tr>
-  </tbody>
-</table>
-<p>London commuting costs climb with each zone you travel through. If a cheaper outer-zone rent adds an expensive daily commute, part of the saving disappears. In Manchester, buses were brought under public control as the Bee Network, and fares across buses and trams are being integrated. Check TfL and Bee Network fare finders for your actual journey.</p>
-
-<h2>Salaries and London weighting</h2>
-<p>Average pay is higher in London, and many employers add London weighting to reflect costs. The question is whether the extra pay covers the extra housing and commuting costs. For higher earners it often does; for many on middle incomes the gap in rent outweighs the gap in pay. Use our <a href="/calculators/uk-income-tax">UK income tax calculator</a> to compare take-home pay on two job offers, because a higher salary also means more tax and student loan repayment.</p>
-
-<h2>Everyday costs</h2>
-<p>Supermarket prices are broadly similar across the UK because the big chains price nationally. Energy bills follow the same Ofgem price cap in both cities, so differences come from the size and efficiency of your home rather than your location. Eating out, drinks and leisure tend to cost more in central London, though both cities have a wide range.</p>
-
-<h2>How to compare your own budget</h2>
-<p>Work through this list with real figures for each city:</p>
-<ol>
-  <li><strong>Net monthly pay</strong> for the job you would have in each city.</li>
-  <li><strong>Rent or mortgage</strong> for the home you would actually choose.</li>
-  <li><strong>Council tax</strong> for that property's band and council.</li>
-  <li><strong>Commuting cost</strong> for your real route, five days or hybrid.</li>
-  <li><strong>Energy and broadband</strong>, based on the home's size and EPC.</li>
-  <li><strong>Childcare</strong>, if relevant, which varies by provider and area.</li>
-</ol>
-<p>Subtract items two to six from item one in each city. The city with the larger amount left over is cheaper for you, whatever the averages say.</p>
-
-<h2>Lifestyle factors worth weighing</h2>
-<ul>
-  <li><strong>Career depth:</strong> London has more roles in finance, law, media and government. Manchester has a strong and growing base in digital, media at MediaCityUK, professional services and universities.</li>
-  <li><strong>Space and green areas:</strong> Manchester puts the Peak District within easy reach.</li>
-  <li><strong>Travel:</strong> both have major airports and fast rail links between them.</li>
-</ul>
-
-<h2>Buying versus renting in each city</h2>
-<p>The gap between renting and buying differs between the two cities. In London, high prices mean deposits take longer to save, and many people rent for longer as a result. In Greater Manchester, lower prices mean a 5% or 10% deposit is a smaller sum, so buying can become realistic sooner. Compare the monthly mortgage cost of a home you would buy with the rent on a similar home, then add maintenance, insurance and service charges to the buying side for a fair comparison.</p>
-<p>Our <a href="/blog/home-buying/first-time-buyer-guide-uk">first-time buyer guide</a> explains deposits, schemes and costs in detail.</p>
-
-<h2>Hidden costs people forget</h2>
-<ul>
-  <li><strong>Parking permits</strong> in controlled zones, which can be significant in parts of London.</li>
-  <li><strong>Service charges</strong> on flats, which are often higher in large London developments with concierge services.</li>
-  <li><strong>Train travel home</strong> if your family lives elsewhere in the UK.</li>
-  <li><strong>Higher contents insurance</strong> in some postcodes.</li>
-</ul>
-
-<h2>Next steps</h2>
-<p>Read our full city guides for <a href="/top-uk-cities/london">London</a> and <a href="/top-uk-cities/manchester">Manchester</a>, and compare other options such as <a href="/top-uk-cities/leeds">Leeds</a> and <a href="/top-uk-cities/bristol">Bristol</a>. If a move is likely, the <a href="/blog/moving-house/moving-house-checklist">moving house checklist</a> will keep the practical side on track.</p>
-`,
-    faqs: [
-      { q: "Is Manchester cheaper than London?", a: "Generally yes, mainly because rents and house prices are much lower. Everyday costs such as groceries and energy are similar in both cities." },
-      { q: "Where can I find current rent figures for each city?", a: "The Office for National Statistics publishes monthly rents by local authority in its Price Index of Private Rents. Compare your chosen London borough with Manchester directly." },
-      { q: "Is council tax higher in London than Manchester?", a: "Not always. It depends on the property's band and the council. Some London boroughs charge relatively low rates, so check the specific council before you decide." },
-      { q: "Do London salaries make up for the higher costs?", a: "Sometimes. Higher earners often come out ahead, but for many middle incomes the extra rent and commuting costs outweigh the extra pay. Compare take-home pay after tax." },
-      { q: "Is it cheaper to commute in London or Manchester?", a: "It depends on your route. London fares rise with each zone you cross. Manchester's Bee Network integrates bus and tram fares. Check each operator's fare finder for your actual journey." },
-      { q: "Are energy bills cheaper in Manchester?", a: "Both cities sit under the same Ofgem price cap, so the difference comes mainly from the size and energy efficiency of your home." },
-    ],
+    "slug": "joint-tenants-vs-tenants-in-common",
+    "category": "property-laws-taxes",
+    "title": "Joint Tenants vs Tenants in Common, Which Should You Choose?",
+    "excerpt": "Compare the two ways to own a home together, see four ways to split a sale when deposits differ, and learn how to check or change what you have.",
+    "metaTitle": "Joint Tenants vs Tenants in Common and Which to Choose",
+    "metaDescription": "Buying with someone else? See who inherits under joint tenancy and tenancy in common, how to protect unequal deposits, and how to change your ownership type.",
+    "author": "HomiqueGuide Editorial",
+    "date": "2026-12-29",
+    "updated": "2027-01-01",
+    "content": "<p>Joint tenants own the whole home together, and if one of them dies it passes to the other automatically. Tenants in common each own a share, which can be unequal and can be left to anyone in a will. As a rough guide, joint tenants suits couples who want the survivor to have everything. Tenants in common suits friends, relatives, or partners putting in different amounts.</p>\n<p>The word \"tenant\" here has nothing to do with renting. Both types are full owners. This guide covers England and Wales, with a short section on Scotland and Northern Ireland, and shows what each choice does to the money when you sell.</p>\n<h2>Joint tenants vs tenants in common at a glance</h2>\n<table><thead><tr><th>Question</th><th>Joint tenants</th><th>Tenants in common</th></tr></thead><tbody><tr><td>Who owns what?</td><td>Everyone owns the whole, with no separate shares</td><td>Each owner has a share, such as 50/50 or 70/30</td></tr><tr><td>What happens when one owner dies?</td><td>The home goes to the surviving owner or owners</td><td>That share follows the will, or the intestacy rules if there is no will</td></tr><tr><td>Can you leave your part in a will?</td><td>No</td><td>Yes</td></tr><tr><td>Can unequal deposits be recorded?</td><td>No</td><td>Yes, in a declaration of trust</td></tr><tr><td>Can you switch later?</td><td>Yes, one owner can do it alone</td><td>Yes, but all owners must agree</td></tr></tbody></table>\n<p>These rules come from GOV.UK's guide to joint property ownership. Neither type changes your position with the lender. You may be responsible for the whole of a debt in joint names, so owning 30% of the home does not mean you owe the bank only 30% of the mortgage.</p>\n<h2>What happens if one owner dies?</h2>\n<p>For joint tenants, a will makes no difference to the home. It goes to the surviving owner even if the will names someone else.</p>\n<p>For tenants in common, the will decides. Without one, the law does, and this can go badly for unmarried couples. Under the intestacy rules in England and Wales, an unmarried partner does not inherit. You could end up owning your home with your late partner's parents or children.</p>\n<p>Married couples are better protected, but not always fully. If the person who died had children, the spouse or civil partner takes belongings, the first £322,000 and half of anything above that. The children take the other half. The £322,000 figure was set in 2023 and was still the one Citizens Advice gave when we checked on 29 December 2026.</p>\n<p>So if you choose tenants in common, make a will at the same time.</p>\n<h2>What if we put in different deposits?</h2>\n<p>Calling yourselves \"tenants in common\" does not settle how a sale will be split. You have to choose a method, and the methods give very different results.</p>\n<p>Here is a made-up example. Priya and Tom buy a £300,000 flat. Priya puts in £45,000 and Tom £15,000. They borrow £240,000 and pay the mortgage equally. Years later they sell for £330,000, with £220,000 left on the mortgage and £5,000 of selling costs. That leaves £105,000 to share.</p>\n<table><thead><tr><th>What they agreed</th><th>Priya gets</th><th>Tom gets</th></tr></thead><tbody><tr><td>Joint tenants, or equal shares</td><td>£52,500</td><td>£52,500</td></tr><tr><td>Shares by total contribution (55/45)</td><td>£57,750</td><td>£47,250</td></tr><tr><td>Deposits back first, then split equally</td><td>£67,500</td><td>£37,500</td></tr><tr><td>Shares by deposit only (75/25)</td><td>£78,750</td><td>£26,250</td></tr></tbody></table>\n<p>The 55/45 split counts each person's deposit plus half the mortgage, which is £165,000 for Priya and £135,000 for Tom. The 75/25 split looks natural because it matches the deposits, yet it ignores the fact that Tom pays half the mortgage. Between the first and last rows, Priya's figure moves by £26,250.</p>\n<p>Now test a bad year. If they sold for £270,000 with the same mortgage and costs, only £45,000 would be left. That is less than the £60,000 they put in, so \"deposits back first\" cannot be paid in full. Your agreement should say who carries the shortfall.</p>\n<p>To run your own version, use the <a href=\"/calculators/mortgage\">mortgage calculator</a> to see how repayments fit with the price and deposit you have in mind.</p>\n<h2>Do tenants in common need a declaration of trust?</h2>\n<p>It is not compulsory, but with unequal money it is the document that counts. A declaration of trust, also called a deed of trust, is a written record of who owns what. Ask your conveyancer to cover these points.</p>\n<ul><li>each person's share, or the formula for working it out</li><li>who pays the mortgage, repairs and insurance, and what happens if someone stops</li><li>whether paying for an extension or overpaying the mortgage changes the shares</li><li>how one owner can buy the other out, and how the price is set</li><li>how a loss is divided.</li></ul>\n<p>Leaving it unwritten is risky. In Jones v Kernott, an unmarried couple bought a house in joint names in 1985 with no statement of shares. Their dispute reached the Supreme Court, which in 2011 restored a 90/10 split. The court's starting point was that a family home in joint names is owned jointly, unless evidence shows the couple meant something else.</p>\n<h2>When do you have to choose?</h2>\n<p>Before the purchase is registered. Your conveyancer will ask, and the answer goes on the transfer form. HM Land Registry's standard forms offer three choices. They are joint tenants, tenants in common in equal shares, or another arrangement that you spell out.</p>\n<p>Work through these questions together first.</p>\n<ol><li>If one of us died, who should get their part of the home?</li><li>Are we putting in the same deposit and paying the same each month?</li><li>Does either of us have children from an earlier relationship?</li><li>Has a parent given money that they expect to stay with their child?</li><li>What happens if one of us wants to leave in two years?</li></ol>\n<p>If you are paying equal amounts, have no children from earlier relationships and each want the other to have everything, joint tenants may fit. Otherwise, ask about tenants in common. If you are at an early stage, our <a href=\"/blog/home-buying/first-time-buyer-guide-uk\">first-time buyer guide</a> explains where this fits in the purchase.</p>\n<h2>How do I check which one I have?</h2>\n<p>Buy the title register from HM Land Registry. It cost £7 in December 2026. Look for a restriction that begins \"No disposition by a sole proprietor of the registered estate\". It is known as a Form A restriction.</p>\n<p>If it is there, you probably hold as tenants in common. The Land Registry also adds it when nobody said how the home was held, so it is a strong clue and not proof. The register will not show your percentages. Look for those in the transfer form or the declaration of trust, and ask a conveyancer if the papers disagree.</p>\n<h2>Can you change from one to the other?</h2>\n<p><strong>Joint tenants to tenants in common.</strong> This is called severance. You do not need the other owner's agreement, but you must give them written notice. You then send form SEV to HM Land Registry, which charges no fee. People often do this after separating, because until then the home would still pass to the other owner on death. Update your will too.</p>\n<p><strong>Tenants in common to joint tenants.</strong> Everyone must agree and sign a new or updated trust deed. There is no Land Registry fee for this either, though a conveyancer will charge for their work.</p>\n<h2>Is it different in Scotland and Northern Ireland?</h2>\n<p>In Scotland, the wording of the title decides. If it names both owners \"and the survivor of them\", the share of the first to die passes automatically to the other. This is called a survivorship destination. Without it, each share passes by will or intestacy. Changing it can be complicated, so ask a Scottish solicitor.</p>\n<p>Northern Ireland has the same two types as England and Wales, but its own land registry and forms.</p>\n<p>Buying in Scotland or Wales also means a different property tax, which our <a href=\"/blog/property-laws-taxes/stamp-duty-guide-2026\">stamp duty guide</a> covers. If you plan to let the home with someone else, read our <a href=\"/blog/property-investing/buy-to-let-basics\">buy-to-let basics</a> as well.</p>\n<h2>Could the law for unmarried couples change?</h2>\n<p>Possibly. The government consulted on stronger protection for cohabiting couples in England and Wales between 5 June and 14 August 2026, including when a partner dies without a will. On 29 December 2026 the page still said the responses were being analysed. Until a new law is passed, your ownership type, declaration of trust and will do the work. This article is general information, so get advice from a solicitor on your own case.</p>",
+    "faqs": [
+      {
+        "q": "Is it better to be joint tenants or tenants in common?",
+        "a": "It depends on what you want to happen on death and whether you are paying equal amounts. Joint tenants suits people who want the survivor to own the whole home. Tenants in common suits unequal deposits, friends, or anyone who wants to leave their share to someone else."
+      },
+      {
+        "q": "Can unmarried couples be joint tenants?",
+        "a": "Yes. Marriage is not required. For an unmarried couple it also means the home passes to the survivor, who would otherwise inherit nothing automatically under the intestacy rules in England and Wales."
+      },
+      {
+        "q": "Can tenants in common own unequal shares?",
+        "a": "Yes. Shares can be split in any way you agree, such as 60/40 or 75/25. Record the split in a declaration of trust, because the title register does not show percentages."
+      },
+      {
+        "q": "Can one joint owner force the sale of a house?",
+        "a": "Not on their own. In England and Wales, if you cannot agree, an owner can apply to the court under section 14 of the Trusts of Land and Appointment of Trustees Act 1996. The court looks at matters such as why the home was bought and the welfare of any child living there."
+      },
+      {
+        "q": "Does tenants in common change how much stamp duty we pay?",
+        "a": "Choosing one type over the other does not unlock first-time buyer relief. In England and Northern Ireland, you can claim it only if everyone buying is a first-time buyer, however the shares are split."
+      },
+      {
+        "q": "Can a married couple split rental income unequally?",
+        "a": "HMRC normally taxes spouses and civil partners who live together on half each. To be taxed on unequal shares they must really own the property that way and send HMRC form 17 with evidence. Joint tenants cannot use form 17."
+      }
+    ]
   },
+  {
+    "slug": "first-time-buyer-guide-uk",
+    "category": "home-buying",
+    "title": "First-Time Buyer Guide UK 2027, Every Step from Deposit to Keys",
+    "excerpt": "A step-by-step guide to buying your first home in the UK, with deposit sizes, borrowing limits, upfront costs, stamp duty and a realistic timeline.",
+    "metaTitle": "First-Time Buyer Guide UK 2027 from Deposit to Keys",
+    "metaDescription": "Buying your first home in the UK in 2027? Follow each step from deposit and mortgage to survey, exchange and keys, with current costs, schemes and tax bands.",
+    "author": "HomiqueGuide Editorial Team",
+    "date": "2026-03-15",
+    "updated": "2027-01-01",
+    "content": "<p>To buy your first home in the UK you usually need a deposit of at least 5% of the price, a mortgage of up to about 4.5 times your income, and a few thousand pounds for fees. The process then runs from a credit check to collecting the keys, and most buyers need three to four months once an offer is accepted.</p>\n<p>The ten steps below follow the order things happen in England and Wales. Scotland works differently, and we point out where.</p>\n<h2>How much deposit does a first-time buyer need?</h2>\n<p>The usual minimum is 5%, which means a 95% loan-to-value mortgage. The government made its Mortgage Guarantee Scheme permanent in 2025 to support these loans. A bigger deposit normally gets you a lower rate, because lenders price in steps.</p>\n<table><thead><tr><th>Home price</th><th>5% deposit</th><th>10% deposit</th><th>15% deposit</th></tr></thead><tbody>\n<tr><td>£200,000</td><td>£10,000</td><td>£20,000</td><td>£30,000</td></tr>\n<tr><td>£250,000</td><td>£12,500</td><td>£25,000</td><td>£37,500</td></tr>\n<tr><td>£300,000</td><td>£15,000</td><td>£30,000</td><td>£45,000</td></tr>\n<tr><td>£400,000</td><td>£20,000</td><td>£40,000</td><td>£60,000</td></tr></tbody></table>\n<p>At 5% you will have fewer lenders to choose from and stricter checks. You also have little equity if prices dip, which can limit your options when your first deal ends.</p>\n<h2>Buying your first home in 10 steps</h2>\n<h3>1. Check your credit file</h3>\n<p>Look at your report with the main credit agencies, correct any errors and register to vote at your current address. Avoid taking new credit from now until you complete.</p>\n<h3>2. Work out what you can borrow</h3>\n<p>Many lenders cap loans at about 4.5 times gross income, and some go to 5 or 5.5 times for certain borrowers. On a £50,000 salary, 4.5 times is £225,000. Over 25 years at 5%, that costs about £1,315 a month. Childcare, car finance and card balances all reduce the figure. Try your own numbers in the <a href=\"/calculators/mortgage\">mortgage calculator</a>.</p>\n<h3>3. Choose how to save the deposit</h3>\n<p>If you are aged 18 to 39 you can open a Lifetime ISA, pay in up to £4,000 a year and get a 25% bonus. The account must be at least 12 months old and the home must cost £450,000 or less. Since 29 October 2026, a first-time buyer who goes over that price pays a 20% withdrawal charge instead of 25%. That still takes back the bonus.</p>\n<h3>4. Get an agreement in principle</h3>\n<p>This is a lender's statement of what it may lend you. Estate agents often ask for it before they take an offer seriously. Ask whether the lender uses a soft credit check.</p>\n<h3>5. View homes and make an offer</h3>\n<p>Compare places with our <a href=\"/top-uk-cities\">UK city guides</a>, and look at sold prices on the same street before you name a figure. In England and Wales neither side is committed until contracts are exchanged.</p>\n<h3>6. Apply for the mortgage</h3>\n<p>Once your offer is accepted, make the full application. You will need payslips, bank statements, ID and proof of where your deposit came from. If you are unsure about the type of deal, read our guide to <a href=\"/blog/mortgages/fixed-vs-variable-mortgages\">fixed, tracker and variable mortgages</a>.</p>\n<h3>7. Appoint a conveyancer</h3>\n<p>They check the legal title, run searches and handle the money. Ask for a fixed quote that lists every extra. Our guide explains <a href=\"/blog/home-buying/how-long-does-conveyancing-take\">how long conveyancing takes</a> and what slows it down.</p>\n<h3>8. Book a survey</h3>\n<p>The lender's valuation is for the lender. A RICS Level 2 survey suits most modern homes, and Level 3 suits older or altered ones. See <a href=\"/blog/home-buying/what-house-survey-do-i-need\">which house survey you need</a>.</p>\n<h3>9. Exchange contracts</h3>\n<p>You pay the deposit, usually 10% of the price or whatever you have agreed, and the purchase becomes binding. Have buildings insurance in place from this day.</p>\n<h3>10. Complete and collect the keys</h3>\n<p>The lender sends the money, your conveyancer pays the seller, and you get the keys. Any stamp duty return is due within 14 days, and your conveyancer normally files it.</p>\n<h2>What does it cost on top of the deposit?</h2>\n<ul><li>Conveyancing fees, searches and Land Registry fees</li><li>A survey</li><li>Mortgage arrangement and broker fees, if your deal has them</li><li>Removals, basic furniture and insurance</li><li>Service charge and ground rent if the home is leasehold</li></ul>\n<p>Get written quotes early. Prices vary a lot by area and by the value of the home, so a national average will not tell you much about your own bill.</p>\n<h2>Do first-time buyers pay stamp duty?</h2>\n<p>In England and Northern Ireland you pay nothing on the first £300,000 and 5% on the part from £300,001 to £500,000. Above £500,000 the relief is lost completely and you pay standard rates on the whole price.</p>\n<table><thead><tr><th>Price</th><th>First-time buyer</th><th>Standard rate</th></tr></thead><tbody>\n<tr><td>£295,000</td><td>£0</td><td>£4,750</td></tr><tr><td>£400,000</td><td>£5,000</td><td>£10,000</td></tr></tbody></table>\n<p>Scotland and Wales have their own taxes. Our <a href=\"/blog/property-laws-taxes/stamp-duty-guide-2026\">stamp duty guide</a> covers all of them.</p>\n<h2>Which schemes still help first-time buyers?</h2>\n<p>Shared Ownership lets you buy a share of a home, typically 10% to 75%, and pay rent on the rest. Add up mortgage, rent and service charge before you compare it with a smaller home you would own outright.</p>\n<p>The Help to Buy equity loan closed to new buyers in 2023. The government also plans a First Time Buyer ISA to replace the Lifetime ISA for new savers from April 2029.</p>\n<h2>How long does it take to buy a first home?</h2>\n<table><thead><tr><th>Stage</th><th>Rough time</th></tr></thead><tbody>\n<tr><td>Credit check and agreement in principle</td><td>A few days to a few weeks</td></tr>\n<tr><td>Viewing and offers</td><td>Depends on your market</td></tr>\n<tr><td>Accepted offer to completion</td><td>Often three to four months</td></tr></tbody></table>\n<p>Leasehold flats and long chains take longer. In Scotland the seller provides a Home Report at the start, and the deal becomes binding earlier, when missives are concluded.</p>\n<h2>Mistakes that cost first-time buyers money</h2>\n<ul><li>Putting every pound into the deposit and having nothing left for fees</li><li>Taking car finance or a new card between the agreement in principle and completion</li><li>Relying on the lender's valuation and skipping a survey</li><li>Not checking the years left on a lease. Our <a href=\"/blog/property-laws-taxes/leasehold-vs-freehold\">leasehold vs freehold guide</a> lists what to ask</li></ul>\n<p>Buying with someone else? Decide early how you will own the home, because <a href=\"/blog/property-laws-taxes/joint-tenants-vs-tenants-in-common\">joint tenants and tenants in common</a> have very different rights. If you are buying alone, read our <a href=\"/blog/home-buying/buying-a-house-on-your-own\">solo buyer guide</a>. The <a href=\"/advisor/buying\">home buying advisor</a> will then take you through each stage.</p>",
+    "faqs": [
+      {
+        "q": "How much deposit does a first-time buyer need in the UK?",
+        "a": "Usually at least 5% of the price, so £12,500 on a £250,000 home. A deposit of 10% or more gives you more lenders to choose from and normally a lower rate."
+      },
+      {
+        "q": "How much can I borrow as a first-time buyer?",
+        "a": "Many lenders cap loans at about 4.5 times gross income. On £50,000 that is £225,000. Existing debts, childcare and your credit history can bring it down."
+      },
+      {
+        "q": "Do first-time buyers pay stamp duty in England?",
+        "a": "Not on homes up to £300,000. From £300,001 to £500,000 you pay 5% on the part above £300,000. Above £500,000 the relief does not apply."
+      },
+      {
+        "q": "Is Help to Buy still available?",
+        "a": "No. The Help to Buy equity loan closed to new applications in 2023. Shared Ownership, the Lifetime ISA and 95% mortgages are the main routes now."
+      },
+      {
+        "q": "Can I use a Lifetime ISA on a home over £450,000?",
+        "a": "You can withdraw the money, but a first-time buyer pays a 20% charge on it. That rate applies to withdrawals from 29 October 2026 and was 25% before."
+      },
+      {
+        "q": "How long does it take to buy a first home?",
+        "a": "Often three to four months from accepted offer to completion in England and Wales. Chains, leasehold enquiries and mortgage delays can add to that."
+      }
+    ]
+  },
+  {
+    "slug": "how-to-price-your-home",
+    "category": "home-selling",
+    "title": "How to Price Your House to Sell in the UK, 5 Steps That Work",
+    "excerpt": "Set a realistic asking price using sold prices, three valuations and the price bands buyers search in, with a worked example and signs that it is time to reduce.",
+    "metaTitle": "How to Price Your House to Sell in the UK in 5 Steps",
+    "metaDescription": "Set the right asking price for your UK home using sold prices, three valuations and buyer search bands, and know when to cut the price if viewings are slow.",
+    "author": "HomiqueGuide Editorial Team",
+    "date": "2026-03-10",
+    "updated": "2027-01-01",
+    "content": "<p>To price your house to sell, find three to five similar homes nearby that sold in the last 12 months, adjust for condition and size, and check the figure against three agent valuations. Then set the price just inside a common search limit, such as £300,000. Sold prices matter more than what your neighbour is asking.</p>\n<p>This counts for more when the market is slow. Nationwide said UK prices did not grow at all in 2026, and borrowing costs went up in November. Buyers have choice, so an overpriced home gets ignored.</p>\n<h2>Step 1, look at what has sold</h2>\n<p>Search HM Land Registry sold prices, which the property portals also show. Keep to homes that match on these points.</p>\n<ul><li>The same type, such as terraced, semi-detached or flat</li><li>The same number of bedrooms and a similar floor area</li><li>The same street or the next few roads</li><li>A sale in the last 12 months</li></ul>\n<p>The newest sales take a few months to appear. A local agent can tell you about deals agreed since then.</p>\n<h2>Step 2, adjust for your home</h2>\n<p>Take your closest match and be honest about the differences.</p>\n<ul><li><strong>Condition.</strong> Buyers will price in a dated kitchen or bathroom.</li><li><strong>Space.</strong> Floor area tells more than the number of bedrooms. Your energy certificate shows the recorded size.</li><li><strong>Parking and garden.</strong> Both carry real weight in most towns.</li><li><strong>Running costs.</strong> A poor energy rating puts some buyers off.</li><li><strong>Tenure.</strong> A short lease or high service charge lowers the value of a flat, as our <a href=\"/blog/property-laws-taxes/leasehold-vs-freehold\">leasehold guide</a> explains.</li></ul>\n<h2>A worked pricing example</h2>\n<p>This is a made-up three-bed semi.</p>\n<table><thead><tr><th>Step</th><th>Amount</th></tr></thead><tbody><tr><td>Three similar semis nearby sold for £292,000, £300,000 and £305,000</td><td>Average £299,000</td></tr><tr><td>Your kitchen is older than theirs</td><td>Take off £6,000</td></tr><tr><td>You have off-street parking and two of them do not</td><td>Add £3,000</td></tr><tr><td>Evidence-based value</td><td>£296,000</td></tr><tr><td>Asking price, inside the £300,000 search limit</td><td>£300,000</td></tr></tbody></table>\n<p>At £300,000 you leave a little room to negotiate and still appear when buyers set £300,000 as their maximum. At £310,000 those buyers would never see it.</p>\n<h2>Step 3, get three agent valuations</h2>\n<p>They are usually free. Ask every agent the same four questions.</p>\n<ul><li>Which recent sales support your figure?</li><li>How long have similar homes taken to sell this year?</li><li>How many of your listings needed a price cut?</li><li>What are your fees, and how long is the contract?</li></ul>\n<p>Be careful with the highest figure. Some agents quote high to win your business and suggest a cut a few weeks later.</p>\n<h2>Step 4, price for how buyers search</h2>\n<p>Buyers filter by round numbers. A home at £305,000 is hidden from anyone with a £300,000 limit.</p>\n<p>Tax limits work the same way. First-time buyers in England and Northern Ireland pay nothing on homes up to £300,000 and lose their relief above £500,000. At £500,000 a first-time buyer pays £10,000, and at £505,000 the bill is £15,250. If your home is near one of these lines, check the <a href=\"/blog/property-laws-taxes/stamp-duty-guide-2026\">stamp duty bands</a> before you settle on a figure.</p>\n<h3>Which type of asking price should you use?</h3>\n<table><thead><tr><th>Wording</th><th>What it tells buyers</th><th>Best used when</th></tr></thead><tbody><tr><td>Asking price</td><td>A clear target</td><td>Most sales</td></tr><tr><td>Offers in excess of</td><td>You expect competition</td><td>Demand is strong locally</td></tr><tr><td>Guide price</td><td>A starting point</td><td>The home is hard to compare</td></tr><tr><td>Offers over</td><td>Normal practice in Scotland</td><td>You are selling in Scotland</td></tr></tbody></table>\n<h2>Step 5, get the listing ready before launch</h2>\n<p>A listing gets most attention in its first days, when portals alert buyers with saved searches. Have the energy certificate, council tax band, tenure and any lease details ready. Finish small repairs and take the photos before you go live.</p>\n<h2>When should you reduce the asking price?</h2>\n<p>Review it with your agent after two to four weeks.</p>\n<table><thead><tr><th>What you see</th><th>What it usually means</th></tr></thead><tbody><tr><td>Many online views, few viewing requests</td><td>The price looks too high for the photos</td></tr><tr><td>Viewings but no offers</td><td>The home does not match what buyers expect at that price</td></tr><tr><td>The same complaint each time</td><td>Fix it, or take its cost off the price</td></tr></tbody></table>\n<p>One cut that moves you into a new search band works better than several small ones.</p>\n<h2>Will the buyer's lender agree with your price?</h2>\n<p>The lender sends a surveyor or uses its own data to value the home. If the agreed price is well above sold evidence, the valuation can come in low and the buyer may ask to renegotiate. A price backed by sales makes that less likely.</p>\n<p>If you are buying as well as selling, look at the wider picture in our <a href=\"/blog/property-market/uk-property-market-outlook-2026\">UK house price forecast</a>, because a slow market affects both sides of your move. </p>\n<p>The <a href=\"/calculators/mortgage\">mortgage calculator</a> will show what the next home costs each month. Once you accept an offer, the <a href=\"/blog/moving-house/moving-house-checklist\">moving house checklist</a> covers what to do and when.</p>",
+    "faqs": [
+      {
+        "q": "How do I find out what my house is worth?",
+        "a": "Check HM Land Registry sold prices for similar homes nearby, then ask three local agents to value it and show the sales behind their figure."
+      },
+      {
+        "q": "Should I choose the agent with the highest valuation?",
+        "a": "Not automatically. Choose the one whose figure is backed by recent sales and whose marketing plan is strongest."
+      },
+      {
+        "q": "Is it better to price high and reduce later?",
+        "a": "Usually not. Interest is highest in the first days, and buyers start to wonder what is wrong with a home that has been listed for months."
+      },
+      {
+        "q": "What does offers in excess of mean?",
+        "a": "The seller expects offers above the stated figure. It suits areas with strong demand and can put buyers off elsewhere."
+      },
+      {
+        "q": "How long should I wait before reducing the price?",
+        "a": "Review it after two to four weeks. Many views with few viewings, or viewings with no offers, suggest the price needs to change."
+      }
+    ]
+  },
+  {
+    "slug": "tenant-rights-england",
+    "category": "renting",
+    "title": "Tenant Rights in England 2027 Under the Renters' Rights Act",
+    "excerpt": "What private renters in England can expect on eviction, notice, rent increases, deposits, repairs and pets since the Renters' Rights Act changed the rules on 1 May 2026.",
+    "metaTitle": "Tenant Rights in England 2027 Under the Renters' Rights Act",
+    "metaDescription": "Renting in England? See your rights on eviction, notice, rent increases, deposits, repairs and pets under the Renters' Rights Act, and where to get help.",
+    "author": "HomiqueGuide Editorial Team",
+    "date": "2026-03-08",
+    "updated": "2027-01-01",
+    "content": "<p>If you rent privately in England, your landlord can no longer evict you without a legal reason. Your tenancy rolls on with no end date, the rent can go up only once a year, and you can leave with two months' notice. These rules came in on 1 May 2026 under the Renters' Rights Act.</p>\n<p>This guide is for private renters in England. Housing association and council tenants, lodgers and students in halls have different rules. Scotland, Wales and Northern Ireland have their own laws.</p>\n<h2>Your main rights at a glance</h2>\n<table><thead><tr><th>Topic</th><th>The rule</th></tr></thead><tbody>\n<tr><td>Eviction</td><td>Only with a legal reason, the correct notice and a court order</td></tr>\n<tr><td>Leaving</td><td>Two months' written notice</td></tr>\n<tr><td>Rent increase</td><td>Once a year at most, with two months' notice on Form 4A</td></tr>\n<tr><td>Rent in advance</td><td>One month at most, and only after you sign</td></tr>\n<tr><td>Deposit</td><td>Five weeks' rent in most cases, protected within 30 days</td></tr>\n<tr><td>Pets</td><td>You can ask, and the landlord has 28 days to reply in writing</td></tr></tbody></table>\n<h2>Can my landlord evict me?</h2>\n<p>Yes, but only for a reason set out in law. The old section 21 route, which needed no reason, has gone. This applies even if your agreement still mentions it. Your landlord must give you the right form, name the reason and allow the correct notice. If you do not leave, they need a court order, and only court-appointed officers can carry out the eviction.</p>\n<table><thead><tr><th>Reason</th><th>Usual notice</th><th>Main condition</th></tr></thead><tbody>\n<tr><td>Landlord wants to sell</td><td>4 months</td><td>Not in the first 12 months</td></tr>\n<tr><td>Landlord or close family moving in</td><td>4 months</td><td>Not in the first 12 months</td></tr>\n<tr><td>Serious rent arrears</td><td>4 weeks</td><td>At least three months' rent owed</td></tr>\n<tr><td>Antisocial behaviour</td><td>Can be immediate</td><td>A court still decides</td></tr></tbody></table>\n<p>Changing the locks or moving your belongings out to force you to go is illegal. If you get a notice, contact Shelter, Citizens Advice or your council's housing team straight away. Keep paying rent while you get advice.</p>\n<h2>How much can my rent go up?</h2>\n<p>There is no fixed percentage. Your landlord can raise the rent once a year, and not in the first 12 months of a new tenancy. They must use Form 4A and give at least two months' notice. A rent review clause in an older agreement no longer counts.</p>\n<p>If the new figure is above the market rent, you can challenge it at the First-tier Tribunal before it starts. The tribunal cannot set a rent higher than the one your landlord proposed. Save adverts for similar homes nearby, because they are useful evidence.</p>\n<h2>What are my rights without a written contract?</h2>\n<p>You still have rights as a tenant. Paying rent and living in the home as your own is normally enough to create a tenancy, and the eviction, rent and repair rules apply in the same way. Your landlord must also give you certain written information that explains the key terms.</p>\n<p>Keep proof that you live there and pay rent. Bank transfers, messages and letters all help. Lodgers who share a home with the landlord have fewer protections, so check your status with Shelter or Citizens Advice.</p>\n<h2>Do I get extra rights after 5 years?</h2>\n<p>No. Living somewhere for five years does not give you a special status or stop a landlord from selling. What has changed is that every private tenant now has an open-ended tenancy from the start, so a long stay no longer depends on renewing a contract.</p>\n<h2>How do I end my tenancy?</h2>\n<p>Give two months' notice in writing. A letter, email or text will do. The notice should end on the day your rent is due or the day before. You and your landlord can agree a shorter period in writing. Our <a href=\"/blog/moving-house/moving-house-checklist\">moving house checklist</a> covers what to do next.</p>\n<h2>What happens to my deposit?</h2>\n<p>The cap is five weeks' rent if your yearly rent is under £50,000, and six weeks' rent if it is £50,000 or more. The landlord must put it in a government-approved scheme within 30 days and tell you which one. If they do not, a court can order them to pay you between one and three times the deposit.</p>\n<p>When you leave, they can deduct for unpaid rent or damage, but not for fair wear and tear. Each scheme has a free service for disputes. Dated photos from the day you moved in are your best evidence.</p>\n<h2>Repairs and safety</h2>\n<p>Your landlord is responsible for the structure, heating, hot water, pipes and wiring. They must also do the following.</p>\n<ul><li>Have gas appliances checked every year and give you the certificate</li><li>Have the electrics inspected at least every five years</li><li>Fit a smoke alarm on every storey, and carbon monoxide alarms where required</li><li>Provide an energy performance certificate</li></ul>\n<p>Report problems in writing and keep copies. If nothing happens, your council can inspect the home and order repairs.</p>\n<h2>Can I have a pet?</h2>\n<p>You have the right to ask. Your landlord has 28 days to answer in writing and cannot refuse without a good reason. If they ask for more details within that time, they may get a little longer to decide.</p>\n<h2>Before you sign a new tenancy</h2>\n<ul><li>The advert must show a set rent, and the landlord cannot accept offers above it</li><li>They cannot turn you away because you have children or receive benefits</li><li>Do not pay rent before you have signed</li><li>Ask for the gas, electrical and energy certificates</li><li>Agree an inventory with photos</li></ul>\n<h2>What is still to come</h2>\n<p>A national landlord database, an ombudsman and a Decent Homes Standard for private rentals are planned in later stages. Check GOV.UK for dates, since these can move.</p>\n<h2>Plan your next move</h2>\n<p>See what you can afford with the <a href=\"/calculators/uk-income-tax\">income tax calculator</a>, or let the <a href=\"/advisor/renting\">renting advisor</a> guide you through a search. Thinking of buying instead? Our <a href=\"/blog/home-buying/first-time-buyer-guide-uk\">first-time buyer guide</a> sets out the costs, and the <a href=\"/top-uk-cities\">city guides</a> help you compare places.</p>",
+    "faqs": [
+      {
+        "q": "What rights do I have as a tenant without a contract?",
+        "a": "You still have legal protection on eviction, rent increases and repairs. Your landlord must give you written information about the key terms. Keep bank transfers and messages as proof of the tenancy."
+      },
+      {
+        "q": "Can my landlord still use a section 21 notice?",
+        "a": "No. Section 21 ended in England on 1 May 2026. A landlord now needs a legal reason, the right notice and, if you do not leave, a court order."
+      },
+      {
+        "q": "How much can a landlord increase rent in England?",
+        "a": "The law sets no percentage. The rent can rise once a year, with two months' notice on Form 4A, and you can ask a tribunal to check it against the market rent."
+      },
+      {
+        "q": "How much notice do I have to give to leave?",
+        "a": "Two months in writing, ending on the day your rent is due or the day before. Your landlord can agree in writing to a shorter period."
+      },
+      {
+        "q": "Do I have more rights after living somewhere for 5 years?",
+        "a": "No. Your rights do not change after five years. Private tenancies in England are now open-ended from the first day."
+      },
+      {
+        "q": "Can a landlord ask for six months' rent up front?",
+        "a": "No. They can ask for one month's rent in advance at most, and only after you have signed the agreement."
+      },
+      {
+        "q": "Do these rules apply in Scotland and Wales?",
+        "a": "No. This guide covers England. Scotland, Wales and Northern Ireland have separate tenancy laws."
+      }
+    ]
+  }
 ];

@@ -1,7 +1,6 @@
-// Blog posts for this site: the guides kept in the code (src/data/blogPosts*.js)
-// plus posts published in the admin panel, read from the API. A guide in the
-// code wins when both use the same slug. If the API is down, lists show only
-// the guides in the code.
+// Blog posts for this site come from the admin panel, read from the API. The
+// guides in the code (src/data/blogPosts*.js) are only a spare copy, shown while
+// the API is down; edit posts in the admin panel, not there.
 import { API_BASE, createSiteApi } from "@/lib/api";
 import { blogSite } from "@/data/blogSite";
 
@@ -32,17 +31,19 @@ function fromApi(p) {
   };
 }
 
-// Every post, newest first.
+// Every post, newest first. Fails when the API fails.
+export async function readPosts() {
+  const extra = (await api.getPosts()).data || [];
+  return extra.filter((p) => known(p.category) && SLUG.test(p.slug)).map(fromApi).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+}
+
+export const sparePosts = () => blogSite.posts;
 export async function getPosts() {
-  let extra = [];
   try {
-    extra = (await api.getPosts()).data || [];
+    return await readPosts();
   } catch {
-    return blogSite.posts;
+    return sparePosts();
   }
-  const used = new Set(blogSite.posts.map((p) => p.slug));
-  const added = extra.filter((p) => known(p.category) && SLUG.test(p.slug) && !used.has(p.slug)).map(fromApi);
-  return [...blogSite.posts, ...added].sort((a, b) => String(b.date).localeCompare(String(a.date)));
 }
 
 // Guides link to each other, but a guide can still be a draft (or be taken down).
@@ -61,9 +62,7 @@ export function noOutsideLinks(html) {
 // One post with its full text, or null when there is no such post. An API
 // failure throws instead, so a page that is already built stays up and is not
 // replaced by a "not found" page.
-export async function getPost(category, slug) {
-  const own = blogSite.posts.find((p) => p.slug === slug);
-  if (own) return own.category === category ? own : null;
+export async function readPost(category, slug) {
   if (!known(category) || !SLUG.test(slug)) return null;
   try {
     const { data } = await api.getPost(category, slug);
@@ -72,4 +71,11 @@ export async function getPost(category, slug) {
     if (e.status === 404) return null;
     throw e;
   }
+}
+
+// The copy in the code, or the API error when there is none.
+export function sparePost(category, slug, error) {
+  const spare = blogSite.posts.find((p) => p.slug === slug && p.category === category);
+  if (spare) return spare;
+  throw error;
 }
