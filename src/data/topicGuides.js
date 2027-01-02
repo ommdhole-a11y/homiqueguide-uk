@@ -4,12 +4,14 @@
 const L = {
   buying: ["Home Buying Advisor", "/advisor/buying"], selling: ["Home Selling Advisor", "/advisor/selling"], renting: ["Renting Advisor", "/advisor/renting"], investing: ["Property Investing Advisor", "/advisor/investing"],
   mortgage: ["Mortgage calculator", "/calculators/mortgage"], roi: ["Property ROI calculator", "/calculators/roi"], tax: ["Income tax calculator", "/calculators/uk-income-tax"], cities: ["Compare eight UK cities", "/top-uk-cities"],
-  london: ["London property guide", "/top-uk-cities/london"], manchester: ["Manchester property guide", "/top-uk-cities/manchester"], edinburgh: ["Edinburgh property guide", "/top-uk-cities/edinburgh"], glasgow: ["Glasgow property guide", "/top-uk-cities/glasgow"],
-  leeds: ["Leeds property guide", "/top-uk-cities/leeds"], newcastle: ["Newcastle property guide", "/top-uk-cities/newcastle"], nottingham: ["Nottingham property guide", "/top-uk-cities/nottingham"], bristol: ["Bristol property guide", "/top-uk-cities/bristol"],
+  london: ["London house prices", "/top-uk-cities/london"], manchester: ["Manchester house prices", "/top-uk-cities/manchester"], edinburgh: ["Edinburgh house prices", "/top-uk-cities/edinburgh"], glasgow: ["Glasgow house prices", "/top-uk-cities/glasgow"],
+  leeds: ["Leeds house prices", "/top-uk-cities/leeds"], newcastle: ["Newcastle house prices", "/top-uk-cities/newcastle"], nottingham: ["Nottingham house prices", "/top-uk-cities/nottingham"], bristol: ["Bristol house prices", "/top-uk-cities/bristol"],
 };
 
 export const TOPICS = {
   "home-buying": {
+    h1: "Home buying guides", metaTitle: "Home Buying Guides for the UK",
+    description: "Guides to buying a home in the UK: deposits, first-time buyer schemes, surveys, conveyancing times and buying on your own, in the order you need them.",
     intro: "From saving a deposit to collecting the keys: surveys, conveyancing, schemes and buying on your own.",
     links: [L.buying, L.mortgage, L.leeds, L.newcastle],
     faqs: [
@@ -19,6 +21,8 @@ export const TOPICS = {
     ],
   },
   "home-selling": {
+    h1: "Home selling guides", metaTitle: "Home Selling Guides for the UK",
+    description: "Guides to selling a home in the UK: set an asking price from sold prices, get the paperwork ready and keep the sale moving once you accept an offer.",
     intro: "Set a price that brings viewings, prepare the paperwork and keep the sale moving after an offer.",
     links: [L.selling, L.buying, L.cities],
     faqs: [
@@ -28,15 +32,22 @@ export const TOPICS = {
     ],
   },
   renting: {
+    h1: "Renting guides", metaTitle: "Renting Guides for UK Tenants",
+    description: "Guides for UK tenants: your rights, deposits, rent rises, what PW and PCM mean in an advert, and what to do when something goes wrong in a rented home.",
     intro: "Your rights as a tenant, what a landlord can charge, and what to do when something goes wrong.",
     links: [L.renting, L.tax, L.manchester, L.bristol],
     faqs: [
       { q: "Is my old fixed-term tenancy still valid in England?", a: "Most private assured shorthold tenancies became rolling assured periodic tenancies on 1 May 2026, without a new agreement. The rest of your terms usually carry on." },
+      { q: "What do PW and PCM mean in rent?", a: "PW is per week and PCM is per calendar month. To turn a weekly rent into a monthly one, multiply by 52 and divide by 12. £250 a week is about £1,083 a month, not £1,000." },
+      { q: "How much rent can I charge for my property?", a: "Usually what similar homes nearby are let for. In England you must advertise one price and cannot accept more than that, and you can raise the rent only once a year." },
+      { q: "Can I rent out a room in my home tax free?", a: "Up to £7,500 a year from a furnished room in your own home is tax free under the Rent a Room Scheme, or £3,750 if you share the income. Tell your mortgage lender and insurer first." },
       { q: "Who can help me in a dispute with a landlord?", a: "Citizens Advice and Shelter offer free help. Your council's private renting team deals with unsafe homes and missing licences." },
       { q: "Can a landlord enter whenever they like?", a: "No. Except in an emergency they should give you notice, normally at least 24 hours in writing, and visit at a reasonable time." },
     ],
   },
   "property-investing": {
+    h1: "Property investing guides", metaTitle: "Property Investing Guides for the UK",
+    description: "Guides to UK buy-to-let: deposits, lender checks, landlord rules, and what a rental really earns once costs, empty weeks and tax have been paid.",
     intro: "What a rental really earns after costs and tax, and what lenders and councils expect from a landlord.",
     links: [L.investing, L.roi, L.nottingham, L.manchester],
     faqs: [
@@ -46,6 +57,8 @@ export const TOPICS = {
     ],
   },
   "cost-of-living": {
+    h1: "Cost of living guides", metaTitle: "Cost of Living Guides for UK Cities",
+    description: "Compare the cost of living in UK cities: rent, council tax, bills, travel and pay side by side, and what a move would do to your monthly budget.",
     intro: "Rent, bills, travel and pay side by side, to show what a move would do to your monthly budget.",
     links: [L.cities, L.tax, L.london, L.manchester],
     faqs: [
@@ -55,6 +68,8 @@ export const TOPICS = {
     ],
   },
   "moving-house": {
+    h1: "Moving house guides", metaTitle: "Moving House Guides and Checklists",
+    description: "Moving house in the UK? Use our checklists and timings for the weeks before and after, from booking removals to meter readings and changing your address.",
     intro: "Lists and timings for the weeks around a move, whether you own or rent.",
     links: [L.buying, L.selling, L.renting],
     faqs: [
@@ -64,6 +79,8 @@ export const TOPICS = {
     ],
   },
   "city-guides": {
+    h1: "Guides to living in UK cities", metaTitle: "UK City Guides: Where to Live and What It Costs",
+    description: "Guides to living in UK cities: neighbourhoods, rents, buying costs, transport and daily life, with official figures to check before you visit or move.",
     intro: "What it is like to live, rent and buy in a UK city, with figures to check before you visit.",
     links: [L.cities, L.edinburgh, L.glasgow, L.newcastle],
     faqs: [
@@ -73,6 +90,8 @@ export const TOPICS = {
     ],
   },
   mortgages: {
+    h1: "Mortgage guides", metaTitle: "Mortgage Guides for the UK",
+    description: "UK mortgage guides in plain English: how fixed, tracker and variable rates work, what moves your payment, and how to choose between the deals on offer.",
     intro: "How home loans work, what moves the rate, and how to choose between the deals on offer.",
     links: [L.mortgage, L.buying, L.tax],
     faqs: [
@@ -82,6 +101,8 @@ export const TOPICS = {
     ],
   },
   "property-laws-taxes": {
+    h1: "Property law and tax guides", metaTitle: "Property Law and Tax Guides for the UK",
+    description: "Guides to UK property law and tax: stamp duty, LBTT and LTT rates, leasehold and freehold, and how to own a home with someone else in each nation.",
     intro: "Purchase tax, leases and shared ownership of a home, explained for each UK nation.",
     links: [L.buying, L.investing, L.london, L.glasgow],
     faqs: [
@@ -91,6 +112,8 @@ export const TOPICS = {
     ],
   },
   "property-market": {
+    h1: "Property market guides", metaTitle: "UK Property Market Guides",
+    description: "Where UK house prices, rents and interest rates stand, what forecasters expect in 2027, and how to read the market figures without guessing.",
     intro: "Where prices, rents and interest rates stand, and how to read the figures without guessing.",
     links: [L.cities, L.mortgage, L.investing],
     faqs: [

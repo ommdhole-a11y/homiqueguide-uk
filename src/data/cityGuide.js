@@ -28,6 +28,11 @@ export function cityGuide(c) {
     beds: (s.rentBeds || []).map(gbp),
     areas: c.areas,
     bars: (note) => ({ bars: [["Detached", t.detached, gbp(t.detached)], ["Semi-detached", t.semi, gbp(t.semi)], ["Terraced", t.terraced, gbp(t.terraced)], ["Flat or maisonette", t.flat, gbp(t.flat)]], note }),
+    history: (note) => ({ bars: s.history.map(([year, price]) => [`October ${year}`, price, gbp(price)]), note }),
+    boroughs: (note) => {
+      const row = ([name, price, change]) => [name, gbp(price), `${change > 0 ? "up" : "down"} ${Math.abs(change).toFixed(1)}%`];
+      return { table: { head: ["Borough", "Average price", "In a year"], rows: [...s.boroughs.slice(0, 6), ...s.boroughs.slice(-4)].map(row), note } };
+    },
     taxTable: (note) => ({ table: { head: ["Buyer", "Price", tax], rows: [row("First-time buyer", s.ftb, "first"), row("Home mover", s.mover, "mover"), row("Second home or buy-to-let", s.price, "additional")], note } }),
     rentTable: (note) => ({ table: { head: ["Size of home", "A month", "A year"], rows: ["One bedroom", "Two bedrooms", "Three bedrooms", "Four or more"].map((b, i) => [b, gbp(s.rentBeds[i]), gbp(s.rentBeds[i] * 12)]), note } }),
   });

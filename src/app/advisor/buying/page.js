@@ -24,7 +24,7 @@ const COSTS = [
 ];
 
 const BLOCKS = {
-  steps: { look: "wide", icon: "list", title: "What are the steps to buy a home?", blocks: [
+  steps: { look: "wide", icon: "list", title: "What are the steps to buying a house?", blocks: [
     { p: "There are seven, and they take about five months on average in England and Wales. What matters most is the point where you can no longer walk away." },
     { guided: { look: "rail", label: "Steps to buy a home", bind: 6, free: "You can still walk away", bound: "Legally binding from here", steps: [
       ["wallet", "Work out your budget", "Add up your savings, then test a monthly payment in the [mortgage calculator](/calculators/mortgage). Try a rate two points higher, so a future rise does not catch you out.", "your savings total and what you spend in a month"],
@@ -63,8 +63,10 @@ const BLOCKS = {
     { person: { src: "/images/advisor/building-check.webp", width: 498, height: 1122, alt: "A man in a hard hat and orange vest holding rolled plans", title: "Ask the surveyor to call you", text: "A short phone call after the visit often tells you more than the report. Ask what they would fix first, and what they would worry about if they were buying." } },
     { p: "Our guide to [house surveys](/blog/home-buying/what-house-survey-do-i-need) compares all the levels." },
   ] },
-  budget: { icon: "wallet", title: "What else should you budget for?", blocks: [
-    { p: "Tick each cost once you have a real quote for it." },
+  budget: { icon: "wallet", title: "How much does it cost to buy a house?", blocks: [
+    { p: "The deposit is the largest sum, usually 5% to 10% of the price or more. These costs come on top, along with any purchase tax." },
+    { table: { head: ["Cost", "What to allow"], rows: [["Conveyancer and searches", "Up to £1,800"], ["Survey", "£300 to £1,500"], ["Mortgage arrangement fee", "Up to £1,500, or nothing on a fee-free deal"], ["Removals", "£330 to £1,600"]], note: "Typical ranges from the HomeOwners Alliance, December 2026." } },
+    { p: "If every one came in at the top of its range, you would need £6,400 besides the deposit and tax. Tick each cost once you have a real quote for it." },
     { node: <CostList key="costs" items={COSTS.map(([id, name, text, Icon]) => [id, name, text, <Icon key={id} aria-hidden="true" />])} /> },
     { photo: "apartments" },
     { h: "Buying a leasehold flat?" },

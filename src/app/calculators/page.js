@@ -13,8 +13,8 @@ import "@/components/guide/pages.css";
 export const revalidate = 60;
 
 export const metadata = withSeo("/calculators", {
-  title: "Free UK Property Calculators: Mortgage, ROI and Income Tax",
-  description: "Three free UK calculators for mortgage repayments, rental returns and Income Tax, with help on which to use first and how to read the results.",
+  title: "UK Property Calculators: Mortgage, ROI and Tax",
+  description: "Free UK property calculators for mortgage payments, rental ROI and Income Tax, plus where to work out Stamp Duty. No sign-up, with help reading the results.",
 });
 
 const TOOLS = [
@@ -32,7 +32,7 @@ const sections = [
       ["Buying to let", "[Property ROI](/calculators/roi), before any borrowing", "[Mortgage](/calculators/mortgage), to compare repayment costs"],
       ["Moving for a job", "[Income tax](/calculators/uk-income-tax), on the new salary", "[City guides](/top-uk-cities), for local rents"],
     ] } },
-    { p: "Looking for purchase tax? The tool that compares Stamp Duty, LBTT and LTT is part of the [Home Buying Advisor](/advisor/buying#tax)." },
+    { p: "Looking for purchase tax? Use the [Stamp Duty, LBTT and LTT calculator](/advisor/buying#tax) in our buying guide. It compares the bill in each nation." },
   ] },
   { id: "need", icon: "file", title: "What should you have ready?", blocks: [
     { photo: "review" },
@@ -57,7 +57,7 @@ export default function CalculatorsPage() {
         <div className="gd-scene"><Scene name="terraces" first /></div>
         <div className="container-site">
           <nav aria-label="Breadcrumb"><Link href="/">Home</Link> <ChevronRight aria-hidden="true" /> <span aria-current="page">Calculators</span></nav>
-          <h1>Property calculators</h1>
+          <h1>UK property calculators</h1>
           <p>Three quick tools for the sums behind a move. They are free, need no sign-up and give estimates you can plan with.</p>
           <nav aria-label="Calculators" className="pg-tools hm hm-once">
             {TOOLS.map(([slug, question, text]) => (

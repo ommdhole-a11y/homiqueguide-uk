@@ -11,7 +11,7 @@ export const dynamicParams = false;
 export const revalidate = 60;
 export const generateStaticParams = () => ukCities.map(({ slug }) => ({ slug }));
 
-const titleOf = (city) => `${city.name} House Prices, Rents and Areas (2027)`;
+const titleOf = (city) => `${city.name} House Prices and Rents 2027`;
 
 // Cities a reader would compare this one with, and the guides that suit it.
 const NEAR = { london: ["bristol", "manchester"], manchester: ["leeds", "nottingham"], leeds: ["manchester", "newcastle"], newcastle: ["leeds", "edinburgh"], nottingham: ["leeds", "manchester"], glasgow: ["edinburgh", "newcastle"], edinburgh: ["glasgow", "newcastle"], bristol: ["london", "nottingham"] };
@@ -40,7 +40,7 @@ export default async function CityDetailPage({ params: paramsPromise }) {
       <JsonLd data={[breadcrumbLd([["Top UK Cities", "/top-uk-cities"], [city.name, path]]), guideLd({ path, title: titleOf(city), description: city.description, updated: UPDATED, place: city.full || city.name })]} />
       <GuideHero
         crumbs={[["Top UK Cities", "/top-uk-cities"], [city.name, path]]}
-        title={`${city.name} property guide`}
+        title={`${city.full || city.name} house prices and rents`}
         lead={seo.lead || guide.lead}
         stats={cityStatsCards(city)}
         scene={city.slug}
@@ -49,7 +49,7 @@ export default async function CityDetailPage({ params: paramsPromise }) {
         sections={guide.sections}
         checked="House prices and rents come from the Office for National Statistics and HM Land Registry, pay from Nomis, and local rules from the council."
         related={[
-          ...NEAR[city.slug].map((slug) => getCityBySlug(slug)).map((c) => [`${c.name} property guide`, c.summary, `/top-uk-cities/${c.slug}`]),
+          ...NEAR[city.slug].map((slug) => getCityBySlug(slug)).map((c) => [`${c.name} house prices and rents`, c.summary, `/top-uk-cities/${c.slug}`]),
           ["Home Buying Advisor", "The steps from a budget to the keys, with a tax calculator.", "/advisor/buying"],
           ["Renting Advisor", "Deposits, notice and rent rises in each nation.", "/advisor/renting"],
         ]}

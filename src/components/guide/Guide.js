@@ -5,7 +5,7 @@ import Link from "next/link";
 import {
   ArrowRight, BadgeCheck, Banknote, Bus, CalendarClock, Calculator, Check, ChevronRight, CircleAlert, CircleCheck, CircleX,
   ClipboardCheck, Coins, FileText, Gavel, Handshake, House, KeyRound, Landmark, Layers, HandCoins, Lightbulb, ListChecks, Lock, LockOpen, MapPin, MapPinned,
-  PawPrint, Percent, PiggyBank, PoundSterling, ReceiptText, Ruler, Scale, ScrollText, ShieldCheck, Store, TrendingUp, TriangleAlert, Truck, UsersRound, Wallet, Zap,
+  PawPrint, Percent, PiggyBank, PoundSterling, ReceiptText, Ruler, Scale, ScrollText, ShieldCheck, Store, TrendingUp, TriangleAlert, Truck, UsersRound, Wallet, X, Zap,
 } from "lucide-react";
 import { SCENES, linkScenes } from "@/data/scenes";
 import Photo from "@/components/ui/Photo";
@@ -97,8 +97,8 @@ function Block({ b }) {
   }
   // places: [[name, text]], a plain list with pins.
   if (b.places) return <dl className="gd-places">{b.places.map(([t, d]) => <div key={t}><MapPin aria-hidden="true" /><dt>{t}</dt><dd><Rich text={d} /></dd></div>)}</dl>;
-  // split: two lists side by side, [[title, [items], note]].
-  if (b.split) return <div className="gd-split">{b.split.map(([t, list, note]) => <div key={t}><h3>{t}</h3><ul className="gd-ticks">{list.map((x) => <li key={x}><Check aria-hidden="true" /><span><Rich text={x} /></span></li>)}</ul>{note && <p>{note}</p>}</div>)}</div>;
+  // split: two lists side by side, [[title, [items], note, true for a list of things that do not apply]].
+  if (b.split) return <div className="gd-split">{b.split.map(([t, list, note, no]) => <div key={t}><h3>{t}</h3><ul className="gd-ticks">{list.map((x) => <li key={x}>{no ? <X aria-hidden="true" /> : <Check aria-hidden="true" />}<span><Rich text={x} /></span></li>)}</ul>{note && <p>{note}</p>}</div>)}</div>;
   // fixes: [[mistake, what to do]].
   if (b.fixes) return <ul className="gd-fixes">{b.fixes.map(([bad, good]) => <li key={bad}><h3><CircleX aria-hidden="true" />{bad}</h3><p><CircleCheck aria-hidden="true" /><span><Rich text={good} /></span></p></li>)}</ul>;
   // person: a cut-out beside a short note. ({ photo } is placed by GuideBody.)

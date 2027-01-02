@@ -11,7 +11,7 @@ import { NEWS_FAQS } from "@/data/topicGuides";
 import { NewsSidebar } from "@/components/news/NewsParts";
 
 const title = `${NEWS.heroLead}: rates, prices, policy and renting`;
-const description = `The latest ${NEWS.country} property news, from interest rate decisions and house prices to tax and renting rules, with the source named on every story and what it means for you.`;
+const description = `The latest ${NEWS.country} property news on interest rates, house prices, tax and renting rules, with the source named on every story and what it means for you.`;
 
 export const metadata = pageMeta("/news-insights", { title: title.charAt(0).toUpperCase() + title.slice(1), description });
 

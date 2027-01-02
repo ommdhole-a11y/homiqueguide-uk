@@ -22,7 +22,7 @@ export const metadata = withSeo("/", {
   absoluteTitle: true,
   title: "UK Property Guides: Costs, Tax & City Prices | HomiqueGuide UK",
   description:
-    "Free guides to buying, selling, renting and letting in the UK. Work out your property tax, compare eight cities and see figures checked against official data.",
+    "Free UK property guides for buying, selling, renting and letting. Use the stamp duty calculator, compare house prices in eight cities and check your costs.",
   image: "/images/home/couple-with-keys.webp",
   languages: REGION_HOMES,
 });
@@ -41,7 +41,7 @@ export default async function HomePage() {
         <CityTicker cities={cities} />
 
         <section id="property-tax" className="hm-tax scroll-mt-20" data-scene><div className="container-site py-16 lg:py-20">
-          <SectionHead art="tax" title="How much tax will you pay to buy?" lead="Move the price and watch the bill change. The same home can cost thousands more in one nation than the next." />
+          <SectionHead art="tax" title="Stamp duty calculator: how much tax will you pay to buy?" lead="Move the price and watch the bill change. The same home can cost thousands more in one nation than the next." />
           <Reveal from="pop"><TaxTool /></Reveal>
           <p className="mt-5 max-w-3xl text-sm leading-6 text-body">
             An estimate for a UK resident buying a home to live in, or an extra home. Rates from GOV.UK, Revenue Scotland and the Welsh Government. Your solicitor will confirm the final figure.

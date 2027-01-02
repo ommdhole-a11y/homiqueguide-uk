@@ -10,11 +10,19 @@ const london = (k) => ({
       { p: "One number cannot describe 32 boroughs and the City. Prices in Inner London fell 6.9% over the year, while Outer London slipped by only 0.6%. A buyer in Croydon and a buyer in Camden are in two different markets." },
       k.bars("Average sold price by type in London, October 2026. Provisional figures."),
     ] },
+    { id: "history", icon: "trend", title: "How have London prices changed over ten years?", blocks: [
+      { p: "Very little, compared with the rest of the country. The average rose 6% between October 2016 and October 2026, while the UK figure rose 38%. London peaked among these Octobers in 2022 and has lost £38,000 since. Our [house price forecast](/blog/property-market/uk-property-market-outlook-2026) looks at what may come next." },
+      k.history("Average price in London each October. The latest figure is provisional."),
+    ] },
     { id: "flats", icon: "layers", title: "Is now a good time to buy a London flat?", blocks: [
       { photo: "townhouses" },
       { p: "Flats have lost the most value, at 6.1% in a year. That gives buyers room to negotiate, particularly on homes that have been listed for months. It also means a cheap flat may be cheap for a reason, and the reason is usually in the lease." },
       { ul: ["Ask how many years are left. A short lease is harder to mortgage and costs money to extend.", "Read three years of service charge bills, and compare the trend as well as the total.", "Ask if major works are planned, and how much is in the reserve fund.", "In a taller block, ask for the fire safety paperwork your lender will want to see."] },
       { p: "Our guide to [leasehold and freehold](/blog/property-laws-taxes/leasehold-vs-freehold) explains what each of these documents should tell you." },
+    ] },
+    { id: "boroughs", icon: "pound", title: "Which London boroughs are cheapest?", blocks: [
+      { p: "Barking and Dagenham has the lowest average, followed by Newham and Croydon. Here are the six cheapest boroughs, then the four most expensive." },
+      k.boroughs("October 2026, provisional. Few homes sell each month in the central boroughs, so their yearly changes swing widely."),
     ] },
     { id: "tax", icon: "percent", title: "Why does £500,000 matter to first-time buyers here?", blocks: [
       { p: `First-time buyers in London paid ${k.ftb} on average, which puts many of them close to an expensive line. Relief on Stamp Duty applies only to homes priced at £500,000 or less. On that price you pay £10,000. On a home at £505,000 you pay **£15,250**, because the relief disappears completely.` },
@@ -40,6 +48,7 @@ const london = (k) => ({
   ],
   faqs: [
     { q: "What is the average house price in London?", a: `${k.price} in October 2026, which is 3.8% lower than a year before. Flats averaged ${k.type.flat} and terraced houses ${k.type.terraced}.` },
+    { q: "Can I buy a house in London for £300,000?", a: `A whole house is unlikely. No borough has an average below £356,000, and the average London flat costs ${k.type.flat}. At £300,000 you would be looking at smaller flats, mostly in outer boroughs.` },
     { q: "How much deposit does a first-time buyer need in London?", a: `A 10% deposit on the average first home of ${k.ftb} is £45,900. Some lenders accept 5%, but the loan is then larger and the interest rate is usually higher.` },
     { q: "What salary do you need to buy in London?", a: "With a 10% deposit, the average first home needs a loan of about £413,000. At four and a half times income, that is roughly £92,000 a year between the buyers." },
     { q: "Are London house prices falling everywhere?", a: "No. The fall is concentrated in Inner London and in flats. Outer London was almost flat over the year to October 2026." },
@@ -54,6 +63,10 @@ const manchester = (k) => ({
       { p: `An average home in the city sold for **${k.price}** in October 2026. That is £2,000 more than a year earlier, a rise of 0.8%, and 8% below the average for the UK.` },
       { p: "The figure covers Manchester City Council's area and nothing else. Salford Quays, Old Trafford and much of the south side belong to other councils. An agent may describe a home as Manchester when its price trend, schools and council tax bill come from Salford, Trafford or Stockport." },
       k.bars("Average sold price by type within the city council boundary, October 2026. Provisional."),
+    ] },
+    { id: "history", icon: "trend", title: "Ten years of Manchester house prices", blocks: [
+      { p: "Buyers in October 2016 paid £149,000 on average. Ten years later the figure is 69% higher, against 38% for the UK. Nearly all of that came before October 2023. Since then the average has risen by less than 2%." },
+      k.history("Manchester City Council area, average price each October. 2026 is provisional."),
     ] },
     { id: "buy", icon: "calculator", title: "Can one salary buy a home here?", blocks: [
       { p: `Only just, and probably a flat. The typical full-time worker in the city earns ${k.pay}. A flat at the local average of ${k.type.flat}, bought with a 10% deposit, needs a loan of £175,500. At four and a half times income, that calls for a salary of £39,000.` },
@@ -86,6 +99,7 @@ const manchester = (k) => ({
   ],
   faqs: [
     { q: "What is the average rent in Manchester?", a: `${k.rent} a month in November 2026. A two-bedroom home averaged ${k.beds[1]} and a three-bedroom home ${k.beds[2]}.` },
+    { q: "Are house prices dropping in Manchester?", a: "No, but they have almost stopped rising. The average was 0.8% higher in October 2026 than a year before." },
     { q: "Is it cheaper to rent or buy in Manchester?", a: "For an average flat with a 10% deposit and a 6% mortgage, monthly repayments are slightly higher than the rent on a one-bedroom home. Buying can still win over a longer period, because part of each payment reduces the loan." },
     { q: "Is Salford part of Manchester?", a: "No. Salford is a separate city with its own council, council tax and house price figures, although parts of it are a short walk from Manchester city centre." },
     { q: "Does Manchester have a Clean Air Zone charge?", a: "No. The government confirmed in January 2025 that drivers in Greater Manchester would not face one." },
@@ -100,6 +114,10 @@ const leeds = (k) => ({
       { p: `Homes sold for **${k.price}** on average in October 2026, 2.7% more than the year before. A detached house costs three times as much as a flat, which is one of the widest gaps of the cities we compare.` },
       k.bars("Average sold price by type across the Leeds council area, October 2026. Provisional."),
       { p: "The boundary takes in the city centre, inner suburbs, villages and market towns such as Otley and Wetherby. An average drawn from all of them fits none of them, so look up sold prices for the road itself." },
+    ] },
+    { id: "history", icon: "trend", title: "How far have Leeds prices risen since 2016?", blocks: [
+      { p: "By half. The average went from £165,000 to £248,000 in ten years, with the sharpest jump between 2021 and 2022. Growth since then has been slow and fairly steady, which makes it easier to judge a fair price from recent sales." },
+      k.history("Leeds council area, average price each October. The 2026 figure may be revised."),
     ] },
     { id: "backtoback", icon: "ruler", title: "Should you buy a back-to-back terrace?", blocks: [
       { p: "Leeds is known for back-to-backs: terraced houses that share a rear wall with the house behind, so they have windows on one side only. They are usually among the cheapest houses in an area and can make a good first home." },
@@ -131,6 +149,7 @@ const leeds = (k) => ({
   ],
   faqs: [
     { q: "Is Leeds cheaper than Manchester?", a: "House prices are close: £248,000 in Leeds and £252,000 in Manchester. Rent shows a bigger difference, at £1,154 a month in Leeds against £1,393." },
+    { q: "Are house prices going up in Leeds?", a: "Yes, slowly. The average rose 2.7% in the year to October 2026, which is faster than the UK as a whole at 1.1%." },
     { q: "Why is it harder to get a mortgage on a back-to-back house?", a: "Some lenders see a smaller resale market and concerns over light and ventilation. Others lend as normal, so a broker who knows Leeds can save you a wasted application." },
     { q: "Do first-time buyers pay Stamp Duty in Leeds?", a: `Not on a typical purchase. The average first home cost ${k.ftb}, and first-time buyers pay nothing up to £300,000.` },
     { q: "How much is a landlord licence in Leeds?", a: "The selective licence costs £1,100 online or £1,225 on paper, and it applies only in parts of six wards." },
@@ -145,6 +164,10 @@ const newcastle = (k) => ({
       { p: `The average home sold for **${k.price}** in October 2026, up 7.9% from £198,000 a year before. Across the UK the rise was 1.1%. The city is still 22% cheaper than the national average.` },
       { p: "Be careful with that growth rate. Far fewer homes change hands here than in London, so a few expensive sales can move the average. The statisticians themselves suggest looking at longer trends. Treat one strong year as a sign of demand, not as a forecast." },
       k.bars("Average sold price by type in the Newcastle council area, October 2026. Provisional."),
+    ] },
+    { id: "history", icon: "trend", title: "Newcastle house prices over the past decade", blocks: [
+      { p: "The city has gained 37% in ten years, almost exactly the same as the UK. About a third of that increase arrived in the last two years. Anyone who tells you Newcastle always outpaces the country is describing the recent past only." },
+      k.history("Newcastle council area, average price each October, 2026 provisional."),
     ] },
     { id: "flats", icon: "layers", title: "What is a Tyneside flat?", blocks: [
       { p: "Walk down many terraces in Heaton or Jesmond and you will see front doors in pairs. Each leads to one flat, upstairs or downstairs, in what looks like a single house. Owners usually hold the freehold of each other's home, an arrangement called crossover leases." },
@@ -177,6 +200,7 @@ const newcastle = (k) => ({
   ],
   faqs: [
     { q: "Is Newcastle a cheap place to buy a house?", a: `Compared with the UK, yes. The average price of ${k.price} is 22% lower, and a terraced house averages ${k.type.terraced}.` },
+    { q: "Is Newcastle a good place to live?", a: `It suits people who want a compact city with a metro, the coast close by and homes that local pay can stretch to. The average home costs 5.6 times a typical salary of ${k.pay}. Visit on a weekday and a weekend night, since student areas change character.` },
     { q: "Are Tyneside flats hard to sell or mortgage?", a: "Not usually. Lenders who work in the region know the arrangement well. Problems tend to come from missing paperwork, which is why an experienced conveyancer matters." },
     { q: "How much is a two-bedroom flat to rent in Newcastle?", a: `Two-bedroom homes of all kinds averaged ${k.beds[1]} a month in November 2026.` },
     { q: "Do private cars pay to enter Newcastle's Clean Air Zone?", a: "No. Private cars are not charged. Older vans and taxis pay £12.50 a day, and older lorries, buses and coaches pay £50." },
@@ -191,6 +215,10 @@ const nottingham = (k) => ({
       { p: `An average home cost **${k.price}** in October 2026. That is 29% below the UK figure, and £1,000 lower than a year before, so buyers are not being rushed by rising prices.` },
       k.bars("Average sold price by type inside the Nottingham City Council boundary, October 2026. Provisional."),
       { p: "The boundary is unusually tight. West Bridgford, Beeston, Arnold and Carlton feel like part of the city but sit under neighbouring councils. Homes there are missing from these figures, and some of those suburbs cost a good deal more." },
+    ] },
+    { id: "history", icon: "trend", title: "Have Nottingham prices stopped rising?", blocks: [
+      { p: "For now, yes. They climbed quickly until October 2022 and have hardly moved since, so the average today is the same to within £1,000 or so. Over the full ten years the gain is 57%. A flat market gives you time to view twice and check the paperwork." },
+      k.history("Nottingham City Council area, average price each October. 2026 is a provisional figure."),
     ] },
     { id: "counciltax", icon: "receipt", title: "Why is council tax so high?", blocks: [
       { p: `A full Band D bill is **${k.bandD}** for 2026 to 2027, the highest of the English cities outside London on this site. It is £472 a year more than in Leeds.` },
@@ -237,6 +265,10 @@ const glasgow = (k) => ({
       k.bars("Average sold price by type in Glasgow City, October 2026. Provisional."),
       { p: "Flats dominate. Tenements in particular set the tone of most inner neighbourhoods, which is why the average for all homes sits so close to the price of a flat." },
     ] },
+    { id: "history", icon: "trend", title: "Glasgow house prices: a ten-year view", blocks: [
+      { p: "Glasgow has grown faster than any other city we compare, up 72% since October 2016. The average has been higher every October than the one before. It started from only £116,000, though, so the rise in pounds is smaller than in Edinburgh." },
+      k.history("Glasgow City, average price each October. The last figure is provisional."),
+    ] },
     { id: "process", icon: "list", title: "How does buying work in Scotland?", blocks: [
       { photo: "team" },
       { steps: [["Read the Home Report", "The seller provides it up front. It contains a survey, a valuation, an energy report and a questionnaire about the home."], ["Ask a solicitor to note your interest", "This tells the selling agent you may make an offer, so you should hear about a closing date."], ["Make the offer through your solicitor", "Many homes are marketed at \"offers over\" a figure. Sealed bids are common when several people want the same flat."], ["Conclude missives", "The solicitors exchange formal letters. Once they agree every point, both sides are committed."]] },
@@ -264,8 +296,10 @@ const glasgow = (k) => ({
   ],
   faqs: [
     { q: "How much is a flat in Glasgow?", a: `The average flat sold for ${k.type.flat} in October 2026. With a 10% deposit of £16,600, repayments are about £963 a month at 6% over 25 years.` },
+    { q: "Is Glasgow a good place to buy property?", a: "Prices are low against local pay, and they rose 2.7% in the year to October 2026. Check the building as carefully as the flat, because repairs to a tenement are shared between the owners. Past growth does not promise more." },
     { q: "What does \"offers over\" mean in Scotland?", a: "The seller wants offers above the stated price. How far above depends on demand, so ask your solicitor what similar flats have sold for and compare it with the Home Report valuation." },
     { q: "Do first-time buyers pay LBTT in Glasgow?", a: `Only above £175,000. On the average first purchase of ${k.ftb} the tax is £60.` },
+    { q: "Does Greater Glasgow mean the same as Glasgow?", a: "No. Greater Glasgow takes in towns and suburbs under neighbouring councils. On this page, house prices cover Glasgow City only and rents cover Greater Glasgow." },
     { q: "How do I check a landlord in Glasgow?", a: "Private landlords must register with the council. You can search for the name or address on the public Scottish Landlord Register." },
     { q: "Is there a tourist tax in Glasgow?", a: "A 5% levy on overnight stays is due to start on 25 January 2027. Anyone planning a short-term let should allow for it and check the licence rules." },
   ],
@@ -277,6 +311,10 @@ const edinburgh = (k) => ({
     { id: "prices", icon: "home", title: "What does property cost in Edinburgh?", blocks: [
       { p: `Buyers paid **${k.price}** on average in October 2026, up 3.1% in a year and 12% above the UK average. Houses are where the city gets expensive: a semi costs ${k.type.semi}, almost double the price of one in Newcastle.` },
       k.bars("Average sold price by type in the City of Edinburgh, October 2026. Provisional."),
+    ] },
+    { id: "history", icon: "trend", title: "Are Edinburgh prices still climbing?", blocks: [
+      { p: "Yes, after a pause in 2023. The average has added £107,000 in ten years, a rise of 54%. Waiting for a fall has rarely helped buyers here, but nobody can promise the next ten years will match. See our [UK price forecast](/blog/property-market/uk-property-market-outlook-2026) for the wider picture." },
+      k.history("City of Edinburgh, average price each October. Provisional for 2026."),
     ] },
     { id: "closing", icon: "deal", title: "How do you win at a closing date?", blocks: [
       { photo: "agent" },
@@ -323,6 +361,10 @@ const bristol = (k) => ({
       { p: `The average sale was **${k.price}** in October 2026, level with the year before and 29% above the UK. Measured against local pay of ${k.pay}, a home costs 8.4 years of salary. Only London is harder to reach.` },
       k.bars("Average sold price by type in the Bristol council area, October 2026. Provisional."),
       { p: "Some addresses with a Bristol postcode belong to South Gloucestershire or North Somerset. Filton, Kingswood and Portishead are examples. The change of council affects your tax bill, schools and parking, so confirm it before you compare." },
+    ] },
+    { id: "history", icon: "trend", title: "What has happened to Bristol prices since 2016?", blocks: [
+      { p: "Most of the growth came in a rush. The average jumped from £309,000 to £355,000 between October 2021 and October 2022, then slipped back a little and stayed there. The ten-year rise is 34%, slightly less than the UK managed." },
+      k.history("Bristol council area, average price each October, with 2026 provisional."),
     ] },
     { id: "older", icon: "ruler", title: "What should you check in an older house?", blocks: [
       { photo: "pastel" },

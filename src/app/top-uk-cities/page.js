@@ -13,19 +13,21 @@ import "@/components/guide/pages.css";
 export const revalidate = 60;
 
 export const metadata = withSeo("/top-uk-cities", {
-  title: "UK City House Prices and Rents Compared (2027)",
-  description: "Compare average house prices, private rents, yearly price change and pay in London, Manchester, Leeds, Newcastle, Nottingham, Glasgow, Edinburgh and Bristol.",
+  title: "Average House Prices by City UK 2027",
+  description: "Average house prices by city in the UK: compare prices, ten-year change, rents and local pay in London, Manchester, Leeds, Glasgow and four more cities.",
 });
 
 const times = (c) => c.stats.price / c.stats.pay;
 const change = (n) => (Math.abs(n) < 0.05 ? "0.0%" : `${n > 0 ? "+" : "−"}${Math.abs(n).toFixed(1)}%`);
+const decade = (c) => { const h = c.stats.history; return `+${Math.round((h[h.length - 1][1] / h[0][1] - 1) * 100)}%`; };
 const link = (c) => `[${c.name}](/top-uk-cities/${c.slug})`;
 const byPay = [...ukCities].sort((a, b) => times(a) - times(b));
 const near = (slug) => link(getCityBySlug(slug));
 
 const sections = [
   { id: "compare", icon: "list", title: "How do the eight cities compare?", blocks: [
-    { table: { head: ["City", "Average price", "In a year", "Rent a month"], rows: ukCities.map((c) => [link(c), formatCurrency(c.stats.price), change(c.stats.change), `${formatCurrency(c.stats.rent)}${c.rentArea ? "*" : ""}`]), note: "Prices are for October 2026 and provisional. Rents are for November 2026. * Scottish rents cover a wider area: Greater Glasgow and Lothian." } },
+    { p: `The average UK home cost ${formatCurrency(UK_AVERAGE.price)} in October 2026. Of these eight cities, ${near("nottingham")} is the cheapest and ${near("london")} the most expensive. ${near("glasgow")} has risen most in ten years, and London least.` },
+    { table: { head: ["City", "Average price", "In a year", "In ten years", "Rent a month"], rows: ukCities.map((c) => [link(c), formatCurrency(c.stats.price), change(c.stats.change), decade(c), `${formatCurrency(c.stats.rent)}${c.rentArea ? "*" : ""}`]), note: "Prices are for October 2026 and provisional. Rents are for November 2026. * Scottish rents cover a wider area: Greater Glasgow and Lothian." } },
   ] },
   { id: "afford", icon: "scale", title: "Where does local pay go furthest?", blocks: [
     { p: "A cheap home is only affordable if local jobs pay enough to buy it. Dividing the average price by typical full-time pay gives a fairer comparison than price alone." },
@@ -49,10 +51,10 @@ const sections = [
 export default function TopUkCitiesPage() {
   return (
     <>
-      <JsonLd data={[breadcrumbLd([["Top UK Cities", "/top-uk-cities"]]), itemListLd(ukCities.map((c) => [`${c.name} property guide`, `/top-uk-cities/${c.slug}`]))]} />
+      <JsonLd data={[breadcrumbLd([["Top UK Cities", "/top-uk-cities"]]), itemListLd(ukCities.map((c) => [`${c.name} house prices and rents`, `/top-uk-cities/${c.slug}`]))]} />
       <GuideHero
         crumbs={[["Top UK Cities", "/top-uk-cities"]]}
-        title="Compare UK cities with official figures"
+        title="Average house prices by UK city"
         lead="House prices, rents and local pay for eight cities, so you can see where your money goes furthest."
         stats={[["Average UK house price", formatCurrency(UK_AVERAGE.price), `October 2026, up ${UK_AVERAGE.change}% in a year`, "home"], ["Average UK rent", `${formatCurrency(UK_AVERAGE.rent)} a month`, "November 2026", "key"], ["Easiest on local pay", byPay[0].name, `${times(byPay[0]).toFixed(1)} years of pay`, "wallet"]]}
         scene="pastel"

@@ -14,9 +14,9 @@ import "./advisor.css";
 
 // Short names for the sections of each guide.
 const TOPIC_NAMES = {
-  buying: { steps: "The steps", tax: "Purchase tax", survey: "Surveys", budget: "Other costs", mistakes: "Mistakes" },
-  selling: { price: "Setting a price", paperwork: "Paperwork", agent: "Estate agents", offers: "Offers", steps: "After an offer", tax: "Tax" },
-  renting: { changes: "New rules", cost: "Up-front costs", steps: "Renting safely", increases: "Rent rises", repairs: "Repairs", nations: "Other nations" },
+  buying: { steps: "The steps", tax: "Purchase tax", survey: "Surveys", budget: "Buying costs", mistakes: "Mistakes" },
+  selling: { price: "Setting a price", paperwork: "Paperwork", agent: "Estate agents", costs: "Selling costs", ways: "Ways to sell", offers: "Offers", steps: "After an offer", tax: "Tax" },
+  renting: { need: "What you need", cost: "Up-front costs", steps: "Renting safely", changes: "New rules", increases: "Rent rises", repairs: "Repairs", nations: "Other nations" },
   investing: { yield: "Rental yield", tax: "Tax", rules: "Landlord rules", running: "Hidden costs", checks: "Before you buy" },
 };
 
@@ -28,7 +28,7 @@ export const metadata = withSeo("/advisor", {
   image: "/images/advisor/terrace-street.webp",
 });
 
-const TOPIC_ICONS = { offers: HandCoins, increases: TrendingUp, repairs: Wrench, running: Wallet, steps: ListChecks, survey: Ruler, tax: Percent, budget: Wallet, mistakes: TriangleAlert, price: PoundSterling, paperwork: FileText, agent: Store, changes: CalendarClock, cost: Wallet, nations: MapPin, yield: TrendingUp, rules: ScrollText, checks: ClipboardCheck };
+const TOPIC_ICONS = { offers: HandCoins, increases: TrendingUp, repairs: Wrench, running: Wallet, steps: ListChecks, survey: Ruler, tax: Percent, budget: Wallet, mistakes: TriangleAlert, price: PoundSterling, paperwork: FileText, agent: Store, costs: Wallet, ways: Scale, need: FileText, changes: CalendarClock, cost: Wallet, nations: MapPin, yield: TrendingUp, rules: ScrollText, checks: ClipboardCheck };
 const GUIDES = [
   { slug: "buying", Icon: KeyRound, name: "Buying a home", cta: "Read the buying guide", alt: "A couple outside a red-brick terraced house, one of them holding up a door key", text: "Seven steps from a budget to the keys, the tax in each nation, and the mistakes that cost buyers most.", fact: "First-time buyers pay no stamp duty up to £300,000 in England and Northern Ireland, on homes up to £500,000." },
   { slug: "selling", Icon: Tag, name: "Selling a home", cta: "Read the selling guide", alt: "Two people talking on the front path of a terraced house", text: "Price it from recent sold homes, order the energy certificate early and choose an agent on evidence.", fact: "Most people pay no tax when they sell the home they live in." },
@@ -71,7 +71,7 @@ export default function AdvisorPage() {
           <div className="container-site">
             <div className="hm-enter">
               <nav aria-label="Breadcrumb"><Link href="/">Home</Link> / <span aria-current="page">Advisor</span></nav>
-              <h1>Property advice for your next move</h1>
+              <h1>UK property advice for your next move</h1>
               <p>Each guide gives the steps, the costs and the current rules in plain English.</p>
               <div className="ad-hero-go">
                 <Link href="#guides" className="ad-btn ad-btn-main"><BookOpenCheck aria-hidden="true" /> See the four guides</Link>

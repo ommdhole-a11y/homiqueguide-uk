@@ -42,6 +42,7 @@ export const pageFaqs = {
   calculators: (names) => [
     { q: "Which calculators are available?", a: `${names.join(", ")}.` },
     { q: "Are the calculators free?", a: "Yes. All calculators are free and you do not need to sign up." },
+    { q: "Do you have a stamp duty calculator?", a: "Yes. It is on the Home Buying Advisor page and the homepage, and it compares Stamp Duty, LBTT and LTT on the same price." },
     { q: "Are the results exact?", a: "No. They are estimates based on the figures you enter. Lenders, HMRC and your own circumstances decide the final numbers." },
   ],
   blog: (cats) => [
@@ -51,6 +52,8 @@ export const pageFaqs = {
   ],
   cities: (names) => [
     { q: "Which UK cities do you cover?", a: `We have city guides for ${names.join(", ")}.` },
+    { q: "What is the cheapest city to buy a house in?", a: "Of the eight we compare, Nottingham, at an average of £193,000 in October 2026, with Glasgow next at £198,000. Some smaller cities and towns that we do not cover are cheaper." },
+    { q: "Where in the UK can I buy a house for £100,000?", a: "Not at average prices in any of our eight cities. The lowest average for a flat is £125,000, in Nottingham. Homes at £100,000 do sell, but ask why: a short lease, major repairs and non-standard construction are common reasons." },
     { q: "Where do the average prices and rents come from?", a: "House prices come from the UK House Price Index (ONS and HM Land Registry, October 2026) and rents from the ONS Price Index of Private Rents (November 2026)." },
     { q: "How do I choose the right city?", a: "Compare average prices and rents, transport links, jobs and the areas listed in each city guide, then visit before you commit." },
   ],

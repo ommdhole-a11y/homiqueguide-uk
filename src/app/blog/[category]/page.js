@@ -23,8 +23,8 @@ export async function generateMetadata({ params: paramsPromise }) {
   const category = findCategory(params.category);
   if (!category) return {};
   return pageMeta(`/blog/${category.slug}`, {
-    title: `${category.name} Guides`,
-    description: TOPICS[category.slug].intro,
+    title: TOPICS[category.slug].metaTitle,
+    description: TOPICS[category.slug].description,
   });
 }
 
@@ -40,7 +40,7 @@ export default async function BlogCategoryPage({ params: paramsPromise }) {
       <JsonLd data={[breadcrumbLd([["Blog", "/blog"], [category.name, `/blog/${category.slug}`]]), itemListLd(posts.map((p) => [p.title, `/blog/${p.category}/${p.slug}`]))]} />
       <BlogSearchHero
         crumbs={[["Blog", "/blog"], [category.name]]}
-        title={`${category.name} Guides`}
+        title={TOPICS[category.slug].h1}
         subtitle={TOPICS[category.slug].intro}
         active={category.slug}
         posts={all}

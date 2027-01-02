@@ -7,7 +7,7 @@ import FaqWithGuide from "@/components/faq/FaqWithGuide";
 import { indexFaqs } from "@/data/pageFaqs";
 
 export const metadata = withSeo("/blog", {
-  title: "Property Blog: Guides on Buying, Renting, Selling & Mortgages",
+  title: "UK Property Blog: Buying, Renting and Mortgages",
   description: blogSite.heroSubtitle,
 });
 
